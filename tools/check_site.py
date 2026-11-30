@@ -37,6 +37,7 @@ class Page(HTMLParser):
 
 def main():
     root = Path(__file__).resolve().parents[1] / "site"
+    projects = json.loads((root.parent / 'content/case_studies.json').read_text(encoding='utf-8'))
     parsed = {}
     for relative in ("index.html", "en/index.html"):
         path = root / relative
@@ -44,13 +45,13 @@ def main():
         page = Page()
         page.feed(source)
         assert not [key for key, count in Counter(page.ids).items() if count > 1]
-        assert page.cards == page.details == 16, relative
+        assert page.cards == page.details == len(projects), relative
         assert {"medical-imaging", "data-structures", "taipei-bus", "project-search", "pressible", "space-payload", "bioimage-analysis", "pva-pump"} <= set(page.ids)
         assert "early-work-title" not in page.ids
         assert not re.search(r"Rice-Variety|稻米品種|Wireless Robotic-Arm Carrier|無線機械手臂搬運載具", source)
         assert {"all", "imaging", "algorithms", "web", "research"} <= set(page.filters)
         assert len(page.filters) == len(set(page.filters))
-        assert re.search(r'id="visible-count">16<', source)
+        assert f'id="visible-count">{len(projects)}<' in source
         assert not re.search(r"INTERVIEW_GUIDE|面試|展現能力|REPOSITORIES MAPPED", source)
         assert any("NYCU-AFPGA-Labs" in link for link in page.links)
         assert {"featured", "coursework", "engineering-work"} <= set(page.ids)
@@ -81,7 +82,6 @@ def main():
         assert 'og:image' in source and 'hreflang="en"' in source
         assert not re.search(r'INTERVIEW_GUIDE|面試|展現能力|C:/Users|vno=', source)
         parsed[path.resolve()] = page
-    projects = json.loads((root.parent / 'content/case_studies.json').read_text(encoding='utf-8'))
     briefs = json.loads((root.parent / 'content/project_briefs.json').read_text(encoding='utf-8'))
     assert set(briefs) == {project['slug'] for project in projects}
     for slug, brief in briefs.items():
@@ -108,7 +108,7 @@ def main():
                 assert escape(link[lang]) in rendered and escape(link['url']) in rendered
             for related in brief['related']:
                 assert f'href="../{related}/"' in rendered
-    assert len(projects) == 16 and len(parsed) == 34
+    assert len(parsed) == 2 + 2 * len(projects)
     for project in projects:
         assert (root / 'img/projects' / (project['slug'] + '-share.png')).is_file()
         assert len(project['zh']['architecture']) == len(project['en']['architecture']) == 4

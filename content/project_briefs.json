@@ -1,4 +1,230 @@
 {
+  "biosignal-dashboard": {
+    "related": [
+      "pressible",
+      "thermopatch"
+    ],
+    "links": [],
+    "zh": {
+      "stage": "穿戴研究工具 / 原始碼未公開",
+      "card": "讓研究成員只看到獲授權的穿戴裝置，從裝置清單進入溫度、壓力等訊號的歷史圖表。",
+      "output": "登入、裝置指派、按裝置查詢及圖表檢視。",
+      "evidence": "本機版本以合成頁面檢查授權操作和圖表介面。",
+      "walkthrough": {
+        "title": "共用儀表板的第一張畫面",
+        "steps": [
+          [
+            "先列裝置，不先讀量測",
+            "研究成員開啟首頁，只需要知道可以選哪台裝置。平台以裝置索引和短期快取建立清單，省去為了列出名稱就讀取整段訊號歷史的工作。"
+          ],
+          [
+            "選了裝置，伺服器再確認",
+            "Firebase 登入建立使用者身分，Flask 以工作階段識別請求。伺服器依裝置授權限制資料範圍；在網頁上隱藏其他裝置，不能取代這一步。"
+          ],
+          [
+            "把一次指派變成看得懂的變更",
+            "管理者篩選帳號、展開指定對象，再預覽指派內容。預覽保留修改前後的脈絡，送出後仍由後端檢查，避免把編輯草稿當成生效的權限。"
+          ]
+        ],
+        "takeaway": "讀者看到的一張溫度圖，背後其實有兩個獨立決定：選的是哪個感測器，以及誰有權讀它。"
+      }
+    },
+    "en": {
+      "stage": "Wearable research software / private source",
+      "card": "Gives researchers a list of authorized wearable devices and a route from each device to its temperature or pressure history.",
+      "output": "Sign-in, device assignments, per-device queries and signal charts.",
+      "evidence": "Local checks of access workflows and layouts used synthetic pages.",
+      "walkthrough": {
+        "title": "The first screen of a shared dashboard",
+        "steps": [
+          [
+            "List devices before loading signals",
+            "A person opening the home page needs a list, not the entire recording. A device index and short-lived cache avoid fetching full signal histories just to populate the selector."
+          ],
+          [
+            "Check the selection on the server",
+            "Firebase establishes identity; Flask associates requests with a session. The server restricts records by device grant. Hiding another device in a menu would not enforce that restriction."
+          ],
+          [
+            "Make a grant reviewable",
+            "An administrator filters accounts, expands a recipient and previews the proposed assignment. The preview keeps the draft separate from the active grant; the backend still checks the submission."
+          ]
+        ],
+        "takeaway": "Behind a temperature chart are two separate decisions: which sensor produced the data, and who may read it."
+      }
+    }
+  },
+  "rpm-orientation": {
+    "related": [
+      "gravity-controller",
+      "spacecellcam"
+    ],
+    "links": [],
+    "zh": {
+      "stage": "太空研究 / 離線模型，原始碼未公開",
+      "card": "離線比較雙軸運動排程，把累積平均曲線和單位球方向圖放在一起讀，不需要連接馬達。",
+      "output": "轉速策略比較、逐步軌跡、平均曲線及方向分布。",
+      "evidence": "依離線模擬入口與既有輸出格式說明；不是硬體量測。",
+      "walkthrough": {
+        "title": "為什麼同一個平均值需要兩張圖？",
+        "steps": [
+          [
+            "先想像兩個方向",
+            "若等時間分別記下向上的 1 g 與向下的 1 g，兩筆向量平均為零，但每筆量值都是 1 g。這個簡例正是解讀累積平均時最容易忽略的差別。"
+          ],
+          [
+            "把轉速轉成方向歷史",
+            "模擬依選定的轉速規則推進兩軸角度，以固定時間步長記下三軸方向和累積向量。月球與火星模式的名稱描述比較目標，不表示模型改變了瞬時重力。"
+          ],
+          [
+            "一張圖看過程，一張圖看覆蓋",
+            "時間曲線說明平均值何時接近目標；球面圖顯示方向集中在哪裡。只看曲線末端，來回擺動與遍歷較多方向可能看起來相似。"
+          ]
+        ],
+        "takeaway": "原有的雙軸控制專案處理馬達如何追蹤指令；這個工具可以完全不接硬體，單獨判讀一組排程代表的方向歷史。"
+      }
+    },
+    "en": {
+      "stage": "Space research / offline model, private source",
+      "card": "Compares rotation schedules offline through a running-mean curve and a map of directions on the unit sphere. No motors are required.",
+      "output": "Speed-profile comparisons, trajectory records, running-mean curves and orientation distributions.",
+      "evidence": "Described from the offline entry point and existing output format, not a hardware measurement.",
+      "walkthrough": {
+        "title": "Why does one average need two plots?",
+        "steps": [
+          [
+            "Start with two directions",
+            "Imagine equal time at 1 g upwards and 1 g downwards. The two vectors average to zero even though each has magnitude 1 g. That distinction matters whenever the running mean approaches zero."
+          ],
+          [
+            "Turn a speed rule into an orientation history",
+            "The simulator advances two axis angles under a chosen speed rule and records three direction components at each time step. Moon and Mars refer to comparison targets, not a change in instantaneous gravity."
+          ],
+          [
+            "Read time and coverage together",
+            "The time curve shows when the mean approaches a target. The sphere plot shows where the directions clustered. Back-and-forth motion and wider exploration can have similar endpoints on the curve."
+          ]
+        ],
+        "takeaway": "The separate controller project asks how motors track commands. This model asks what a schedule means even when no hardware is connected."
+      }
+    }
+  },
+  "microchannel-cooling": {
+    "related": [
+      "pva-pump",
+      "stop-flow"
+    ],
+    "links": [],
+    "zh": {
+      "stage": "熱管理研究 / 原型與模型，原始碼未公開",
+      "card": "製作 PDMS 液冷模具，並以電氣模型與桌面估溫工具研究 GaN 接面溫度；通水觀察與散熱效能分開判讀。",
+      "output": "模具設計、初步組裝紀錄與可回放 CSV 的估溫工具。",
+      "evidence": "已有初步通水回報與等溫模型比對，尚無定量冷卻效能結論。",
+      "walkthrough": {
+        "title": "如何把製作問題和估溫問題拆開？",
+        "steps": [
+          [
+            "先讓各層能對準",
+            "晶片、流道和接頭分屬不同零件。模具用方向與定位標記保留裝配參考，讓一次組裝問題可以回到特定版次和位置，而不只留下一張外觀照片。"
+          ],
+          [
+            "用固定溫度檢查模型",
+            "估溫工具處理電氣工作點，並以不同固定接面溫度的原廠電氣模型作對照。固定溫度掃描的用途是檢查同條件下的計算，不是預測冷卻水帶走多少熱。"
+          ],
+          [
+            "再問該量哪一對條件",
+            "要比較有無液冷，功耗、電氣工作點與熱邊界需要能對照。否則即使兩次導通電阻不同，也無法把差異單獨歸因於流道。"
+          ]
+        ],
+        "takeaway": "目前可以分別追查流路組裝和估溫模型。只有接面溫度經獨立參考校正，再搭配同條件熱測試，才適合報告散熱改善量。"
+      }
+    },
+    "en": {
+      "stage": "Thermal research / prototype and model, private source",
+      "card": "Pairs a PDMS cooling mould with electrical modelling and a desktop junction-temperature estimator. A flow observation and a thermal-performance measurement answer different questions.",
+      "output": "Mould design, preliminary assembly records and an estimator with CSV replay.",
+      "evidence": "Preliminary flow was reported and isothermal model comparisons exist; quantitative cooling performance remains open.",
+      "walkthrough": {
+        "title": "Separate the fabrication question from the thermometry question",
+        "steps": [
+          [
+            "Give the layers a common reference",
+            "The chip, channel and connectors belong to different parts. Orientation and alignment marks preserve an assembly reference so a fit issue can be traced to a revision and location."
+          ],
+          [
+            "Test the model at a known temperature",
+            "The estimator handles electrical operating points and compares them with vendor-model results at fixed junction temperatures. An isothermal sweep checks like-for-like calculations; it does not measure heat removed by water."
+          ],
+          [
+            "Identify a fair thermal comparison",
+            "Comparing cooled and uncooled runs requires comparable dissipation, electrical operating points and thermal boundaries. A difference in on-resistance alone cannot isolate the effect of the channel."
+          ]
+        ],
+        "takeaway": "The assembly and electrical calculations can now be inspected separately. A numerical cooling gain still needs independent temperature calibration and matched thermal tests."
+      }
+    }
+  },
+  "open-ldac": {
+    "related": [
+      "galaxy-watch",
+      "thermopatch"
+    ],
+    "links": [
+      {
+        "zh": "鋼琴試播：短片段與完整樂章的紀錄",
+        "en": "Piano trials: excerpt and full movements",
+        "url": "https://github.com/peianchen/open-ldac-windows/blob/native-transport-m1/docs/validation/XM6_SCHEDULER_PIANO_2026-11-28.md"
+      }
+    ],
+    "zh": {
+      "stage": "藍牙音訊 / 公開實驗專案",
+      "card": "從離線 WAV 編碼走到隔離 Windows 虛擬機的實體耳機試播，追查為什麼短片段能播完、完整樂章卻提前停止。",
+      "output": "離線編碼器整合、開發分支的實驗傳輸與耳機試播報告。",
+      "evidence": "公開 11 月 28 日紀錄：990 kbps 的一段 30 秒鋼琴片段完成；完整樂章測試提早停止。",
+      "walkthrough": {
+        "title": "同一副耳機，三種不同的成功條件",
+        "steps": [
+          [
+            "先拿掉無線這個變數",
+            "主分支的離線里程碑讀取立體聲 WAV，使用 AOSP／Sony 的 libldac 編碼。產生音框能先檢查輸入與編碼整合，不需要假設藍牙傳輸已可用。"
+          ],
+          [
+            "再把音框送給真耳機",
+            "開發分支把實驗傳輸放在隔離 Windows 虛擬機，透過筆電藍牙與 WH-1000XM6 試播。報告分別記下發送端讀到哪裡，以及聆聽者是否從兩耳聽到聲音。"
+          ],
+          [
+            "讓較長曲目揭露時間問題",
+            "在一次排程調整後的試播中，30 秒片段以 990 kbps 完成，聆聽者未察覺中斷。完整樂章的測試仍提早停止，因此下一個問題是長時間的發送節奏，而非把短片段重播一次就算驗收。"
+          ]
+        ],
+        "takeaway": "離線音框、發送紀錄和人的聽感是三種證據。分開記錄，才知道該回頭查編碼、排程，還是耳機端。"
+      }
+    },
+    "en": {
+      "stage": "Bluetooth audio / public experiment",
+      "card": "Moves from offline WAV encoding to a real headset on an isolated Windows VM, investigating why a short excerpt finishes while a full movement stops early.",
+      "output": "Offline encoder integration, experimental transport on the development branch and headset trial reports.",
+      "evidence": "November 28 public record: one 30-second piano excerpt completed at 990 kbps; the full-movement trials stopped early.",
+      "walkthrough": {
+        "title": "One headset, three different meanings of success",
+        "steps": [
+          [
+            "Remove the radio from the first test",
+            "The default branch reads stereo WAV input and uses the AOSP/Sony libldac encoder. Generating transport frames checks the input and encoder integration without assuming the radio path works."
+          ],
+          [
+            "Put a real listener at the other end",
+            "The development branch tests transmission in an isolated Windows VM using the laptop radio and WH-1000XM6 headphones. The report records sender progress separately from whether the listener heard both channels."
+          ],
+          [
+            "Give timing errors a longer run",
+            "After a scheduling change, one 30-second excerpt finished at 990 kbps with no interruption perceived by the listener. The full-movement trials still ended early. Longer playback exposed a question a second short clip could not settle."
+          ]
+        ],
+        "takeaway": "Encoded frames, sender logs and a listener's observations are distinct evidence. Keeping them separate narrows the next investigation to encoding, timing or the headset path."
+      }
+    }
+  },
   "thermopatch": {
     "related": ["pressible", "nrf54l15-mlx90614"],
     "links": [

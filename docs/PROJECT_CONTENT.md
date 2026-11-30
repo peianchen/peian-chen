@@ -1,6 +1,6 @@
 # Project content guide
 
-The portfolio contains 16 projects, with a Chinese and English page for each.
+The portfolio contains 20 projects, with a Chinese and English page for each.
 The catalogue is not a list of equally mature products: research prototypes,
 focused firmware/RTL modules, applications and coursework are labelled separately.
 
@@ -52,7 +52,7 @@ python tools/check_design.py
 node tools/check_interactions.cjs
 ```
 
-The static checks cover all 16 brief entries, bilingual rendering, walkthroughs,
+The static checks cover all brief entries, bilingual rendering, walkthroughs,
 related-project links, one evidence line per card, image hashes and local links.
 The deployment workflow also checks that generation does not change the committed
 site. Inspect desktop and mobile layouts before publication.

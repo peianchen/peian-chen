@@ -41,7 +41,7 @@ for path in [SITE / 'index.html', SITE / 'en/index.html', *SITE.glob('**/project
     assert '<lumen-badge' in html
     if path.parent == SITE or path.parent == SITE / 'en':
         assert html.count('<lumen-card') == 3
-        assert html.count('class="project-state"') == 16
+        assert html.count('class="project-state"') == html.count('<article class="project-card')
 
 css = (SITE / 'portfolio-ui.css').read_text(encoding='utf-8')
 assert 'prefers-reduced-motion' in css and 'hover: hover' in css

@@ -6,7 +6,7 @@ The website introduces projects and their engineering decisions. GitHub reposito
 
 - `site/index.html` and `site/en/index.html`: the bilingual home pages, complete project index, research archive and profile.
 - `content/case_studies.json`: paired Chinese/English case-study content, source repository and optional verification record.
-- `tools/build_case_studies.py`: generates 32 static project pages for all sixteen projects, their explanatory SVG architecture diagrams and homepage detail links.
+- `tools/build_case_studies.py`: generates a static page in each language for every project, their explanatory SVG architecture diagrams and homepage detail links.
 - `tools/build_share_images.py`: generates PNG social previews from project names and system stages. Requires Pillow and a monospace font.
 - `site/style.css` and `site/case-studies.css`: shared space-blue design, accessible reading layouts and responsive components.
 - `site/design-tokens.css` and `site/portfolio-ui.css`: three-layer Lumen theme and product styling; see [Design system](DESIGN_SYSTEM.md).

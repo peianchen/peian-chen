@@ -1,6 +1,6 @@
 # Project images and editorial selection
 
-The project collection contains sixteen independent Chinese/English introductions.
+The project collection contains independent Chinese/English introductions.
 Each explains purpose, architecture, operating stages, results, analysis and scope.
 Only source images that remain useful and readable at page size are included.
 
@@ -137,7 +137,7 @@ signal transitions and final test counters.
 
 ## Maintenance
 
-`content/case_studies.json` is the editable source for all sixteen pages, their
+`content/case_studies.json` is the editable source for all project pages, their
 language pairs, source links and galleries. Run `python tools/build_case_studies.py`
 after changing content. It also adds a detail-page link to every homepage card.
 Use `python tools/build_share_images.py` after changing project names or tags.

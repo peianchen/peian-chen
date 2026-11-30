@@ -100,7 +100,9 @@ def render(p,lang):
     section('limits',f'<p>{e(c["limits"])}</p>','case-limits')
     source_links=''.join(f'<li><a href="{e(s["url"])}">{e(s["label"])} ↗</a></li>' for s in p['sources'])
     provenance=('Selected images retain their visual content. Captions distinguish prototype photographs, application interfaces, archived records, analysis and simulations.' if en else '入選圖像保留原始畫面內容，圖說分別註明原型照片、操作介面、歷史紀錄、分析輸出或模擬。') if gallery else ('This page documents source code, interfaces and existing records; it does not use illustrative images as result evidence.' if en else '本頁以原始碼、介面規格與既有紀錄說明，不以裝飾圖片代替成果證據。')
-    section('sources',f'<ul class="case-sources">{source_links}</ul><p>{provenance}</p>')
+    provenance=e(c.get('source_note',provenance))
+    listing=f'<ul class="case-sources">{source_links}</ul>' if source_links else ''
+    section('sources',f'{listing}<p>{provenance}</p>')
 
     by_slug={q['slug']:q for q in PROJECTS}
     candidates=[by_slug[slug] for slug in BRIEFS[p['slug']]['related']]
@@ -127,7 +129,7 @@ def render(p,lang):
 {brief_html}
 <div class="case-layout"><nav class="case-toc" aria-label="{'On this page' if en else '頁面目錄'}">{section_links}</nav><div class="case-body">{''.join(sections)}</div></div>
 <section class="case-related"><h2>{'Continue exploring' if en else '繼續探索'}</h2><div>{related}</div></section></main>
-<footer class="site-footer"><span>© 2026 PEI AN CHEN</span><a href="{home}#projects">{'All 16 projects' if en else '查看全部 16 個專案'} ↗</a></footer></body></html>'''
+<footer class="site-footer"><span>© 2026 PEI AN CHEN</span><a href="{home}#projects">{f'All {len(PROJECTS)} projects' if en else f'查看全部 {len(PROJECTS)} 個專案'} ↗</a></footer></body></html>'''
 
 
 def update_home():
@@ -158,6 +160,7 @@ def update_home():
             return card.replace('</article>',f'<a class="project-link project-link--case" href="{prefix}projects/{p["slug"]}/">{label} →</a>\n        </article>')
         text=re.sub(r'<article class="project-card\b.*?</article>',update,text,flags=re.S)
         assert index==len(PROJECTS)
+        text=re.sub(r'(<span id="visible-count">)\d+(</span>)',lambda m:f'{m[1]}{index}{m[2]}',text)
         text='\n'.join(line.rstrip() for line in text.splitlines())+'\n'
         path.write_text(text,encoding='utf-8')
 

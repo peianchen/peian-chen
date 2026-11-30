@@ -184,6 +184,14 @@
         <a class="project-link project-link--case" href="./projects/taipei-bus/">完整專案介紹 →</a>
 
         </article>
+        <article class="project-card reveal" data-category="embedded" id="open-ldac">
+          <div class="project-card__top"><span class="project-number">P.10</span><lumen-badge class="project-state" variant="outline">PUBLIC / EXPERIMENT</lumen-badge></div>
+          <div><p class="project-domain">WIRELESS AUDIO</p><h3>Open LDAC Windows</h3><p>從離線 WAV 編碼走到隔離 Windows 虛擬機的實體耳機試播，追查為什麼短片段能播完、完整樂章卻提前停止。</p></div>
+          <p class="project-proof"><strong>可看內容</strong>公開 11 月 28 日紀錄：990 kbps 的一段 30 秒鋼琴片段完成；完整樂章測試提早停止。</p>
+          <ul class="tag-list"><li>Windows</li><li>Bluetooth</li><li>LDAC</li></ul>
+          <details class="project-details"><summary>目的與範圍</summary><p>研究 Windows 原生藍牙堆疊上的 LDAC 播放，分別驗證音框產生、傳送節奏與耳機端聽感。 不宣稱具備發布版音訊端點、安裝程式、自動重連或經驗證的續航；本頁沒有重新操作耳機。</p></details>
+          <a class="project-link project-link--case" href="./projects/open-ldac/">閱讀專案故事 →</a>
+        </article>
         <article class="project-card project-card--system reveal" data-category="research bio">
           <div class="project-card__top"><span class="project-number">S.01</span><lumen-badge class="project-state" variant="outline">RESEARCH SYSTEM</lumen-badge></div>
           <div><p class="project-domain">ELECTROCHEMISTRY</p><h3>ECsnap 電化學儀器</h3><p>把 EmStat Pico 計時安培量測整合成單鍵儀器，協調穩定等待、UART 資料解析、TFT 狀態更新與 microSD CSV 紀錄。</p></div>
@@ -247,6 +255,30 @@
         <a class="project-link project-link--case" href="./projects/pva-pump/">完整專案介紹 →</a>
 
         </article>
+        <article class="project-card reveal" data-category="research web bio" id="biosignal-dashboard">
+          <div class="project-card__top"><span class="project-number">S.08</span><lumen-badge class="project-state" variant="outline">RESEARCH / PRIVATE CODE</lumen-badge></div>
+          <div><p class="project-domain">WEARABLE DATA SYSTEMS</p><h3>穿戴訊號研究儀表板</h3><p>讓研究成員只看到獲授權的穿戴裝置，從裝置清單進入溫度、壓力等訊號的歷史圖表。</p></div>
+          <p class="project-proof"><strong>可看內容</strong>本機版本以合成頁面檢查授權操作和圖表介面。</p>
+          <ul class="tag-list"><li>Flask</li><li>Firebase</li><li>Device access</li></ul>
+          <details class="project-details"><summary>目的與範圍</summary><p>供研究成員按裝置查看訊號歷史，並讓管理者在同一套平台維護存取範圍。 網站不提供登入入口、真實訊號、帳號或後端設定；本機檢查不代表正式部署驗收。</p></details>
+          <a class="project-link project-link--case" href="./projects/biosignal-dashboard/">閱讀專案故事 →</a>
+        </article>
+        <article class="project-card reveal" data-category="research algorithms" id="rpm-orientation">
+          <div class="project-card__top"><span class="project-number">S.09</span><lumen-badge class="project-state" variant="outline">RESEARCH / PRIVATE CODE</lumen-badge></div>
+          <div><p class="project-domain">SPACE EXPERIMENT MODELLING</p><h3>RPM 重力方向模擬</h3><p>離線比較雙軸運動排程，把累積平均曲線和單位球方向圖放在一起讀，不需要連接馬達。</p></div>
+          <p class="project-proof"><strong>可看內容</strong>依離線模擬入口與既有輸出格式說明；不是硬體量測。</p>
+          <ul class="tag-list"><li>Python</li><li>Simulation</li><li>Orientation</li></ul>
+          <details class="project-details"><summary>目的與範圍</summary><p>在操作硬體前比較雙軸轉速策略，判斷哪些差異來自觀察時間、哪些來自方向分布。 此頁只介紹模型，不發布未發表的研究曲線，也不宣稱已在地面重現月球或火星環境。</p></details>
+          <a class="project-link project-link--case" href="./projects/rpm-orientation/">閱讀專案故事 →</a>
+        </article>
+        <article class="project-card reveal" data-category="research embedded" id="microchannel-cooling">
+          <div class="project-card__top"><span class="project-number">S.10</span><lumen-badge class="project-state" variant="outline">RESEARCH / PRIVATE CODE</lumen-badge></div>
+          <div><p class="project-domain">THERMAL INSTRUMENTATION</p><h3>GaN 晶片微流道液冷</h3><p>製作 PDMS 液冷模具，並以電氣模型與桌面估溫工具研究 GaN 接面溫度；通水觀察與散熱效能分開判讀。</p></div>
+          <p class="project-proof"><strong>可看內容</strong>已有初步通水回報與等溫模型比對，尚無定量冷卻效能結論。</p>
+          <ul class="tag-list"><li>PDMS</li><li>SolidWorks</li><li>LTspice</li></ul>
+          <details class="project-details"><summary>目的與範圍</summary><p>把微流道封裝和接面估溫放進同一套研究流程，找出從通水展示走向散熱量測還缺哪些條件。 未公開內部尺寸、設計檔、製程文件或研究量測；不提供已驗證的降溫幅度或額定功率。</p></details>
+          <a class="project-link project-link--case" href="./projects/microchannel-cooling/">閱讀專案故事 →</a>
+        </article>
 <div class="catalog-heading course-heading" id="coursework"><img src="./img/projects/afpga-board.jpg" alt="Lab 01 原始實驗照片：DE1-SoC 七段顯示輸出" width="1172" height="878" loading="lazy"><div><h3>研究所課程實作 / 方法與結果</h3><p>FPGA、醫學影像與圖論演算法。從原始碼、測試方法到結果分析，保留可追蹤的實作紀錄。</p><small>圖：AFPGA Lab 01 歷史實驗照片，非本次重新上板。</small></div></div>
         <article class="project-card reveal" data-category="fpga" data-delay="1">
           <div class="project-card__top"><span class="project-number">P.05</span><lumen-badge class="project-state" variant="outline">PUBLIC / COURSEWORK</lumen-badge></div>
@@ -280,7 +312,7 @@
         </article>
       </div>
       <p class="search-empty" hidden>找不到符合條件的專案。試試其他關鍵字，或切回 ALL SYSTEMS。</p>
-      <p class="filter-result" role="status" aria-live="polite" aria-atomic="true">符合條件的專案：<span id="visible-count">16</span></p>
+      <p class="filter-result" role="status" aria-live="polite" aria-atomic="true">符合條件的專案：<span id="visible-count">20</span></p>
     </section>
 
     <section class="systems section-shell" id="systems" aria-labelledby="systems-title">
@@ -350,6 +382,7 @@
             <li>資料流程：本機紀錄、同步與趨勢呈現，依專案版本說明實作範圍。</li>
           </ul>
           <nav class="research-project-links" aria-label="穿戴式研究專案">
+            <a href="./projects/biosignal-dashboard/">穿戴訊號研究儀表板 →</a>
             <a href="./projects/thermopatch/">ThermoPatch 溫度貼片 →</a>
             <a href="./projects/pressible/">PressiBLE 汗壓平台 →</a>
             <a href="./projects/nrf54l15-mlx90614/">nRF54L15 感測韌體 →</a>
@@ -366,6 +399,7 @@
             <li>驗證紀錄：區分地面實驗、模型模擬與 RTL 功能檢查；目前不宣稱飛行驗證。</li>
           </ul>
           <nav class="research-project-links" aria-label="太空相關研究專案">
+            <a href="./projects/rpm-orientation/">RPM 重力方向模擬 →</a>
             <a href="./projects/space-payload/">太空微流體載荷 →</a>
             <a href="./projects/spacecellcam/">SpaceCellCam 取像 →</a>
             <a href="./projects/gravity-controller/">雙軸重力控制平台 →</a>

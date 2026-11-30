@@ -1252,6 +1252,160 @@
     ]
   },
   {
+    "slug": "open-ldac",
+    "name": "Open LDAC Windows",
+    "repo": "open-ldac-windows",
+    "domain": "WIRELESS AUDIO",
+    "tags": "Windows / Bluetooth / LDAC",
+    "nodes": [
+      "STEREO PCM",
+      "LDAC FRAMES",
+      "PACED SENDER",
+      "HEADPHONES"
+    ],
+    "group": "engineering",
+    "branch": "main",
+    "gallery": [],
+    "sources": [
+      {
+        "label": "Offline milestone / README",
+        "url": "https://github.com/peianchen/open-ldac-windows/blob/main/README.md"
+      },
+      {
+        "label": "Headset trial / November 28",
+        "url": "https://github.com/peianchen/open-ldac-windows/blob/native-transport-m1/docs/validation/XM6_SCHEDULER_PIANO_2026-11-28.md"
+      }
+    ],
+    "zh": {
+      "title": "編得出聲音，耳機就能連續播完整首曲子嗎？",
+      "summary": "離線程式把 WAV 轉成 LDAC 音框後，可以先確認檔案輸出。但耳機不會等著一整份檔案寫完才開始播：每一批音框都得及時送到。這個差異把實驗從編碼器帶到一段鋼琴錄音。",
+      "purpose": "研究 Windows 原生藍牙堆疊上的 LDAC 播放，分別驗證音框產生、傳送節奏與耳機端聽感。",
+      "results": [
+        [
+          "短樂段與完整樂章",
+          "公開報告保留成功的短片段，也保留未播完的長樂段。一段無感中斷的試聽不能推論所有素材、電腦或耳機皆穩定。"
+        ]
+      ],
+      "architecture": [
+        [
+          "輸入",
+          "讀取立體聲 PCM WAV。"
+        ],
+        [
+          "編碼",
+          "以既有 libldac 產生音框。"
+        ],
+        [
+          "傳輸",
+          "開發分支安排封包及發送時序。"
+        ],
+        [
+          "觀察",
+          "比對發送進度、終止原因與聽感。"
+        ]
+      ],
+      "analysis": [
+        [
+          "傳送端時間",
+          "讀完整段音源是發送端證據，不是逐音框的接收端量測。"
+        ],
+        [
+          "聽感",
+          "兩耳可聞是有用的功能觀察，不是客觀保真度評分。"
+        ],
+        [
+          "適用範圍",
+          "這是實驗分支，不是可直接安裝的日常 Windows 音訊產品。"
+        ]
+      ],
+      "steps": [
+        [
+          "辨別分支",
+          "從主分支先看離線編碼範圍。"
+        ],
+        [
+          "閱讀試播紀錄",
+          "到開發分支核對曲目長度、位元率與聽感紀錄。"
+        ],
+        [
+          "對照中止點",
+          "分別閱讀短片段和完整樂章，核對發送端的終止原因。"
+        ]
+      ],
+      "reproduce": [
+        "從下方公開說明辨認 main 與 native-transport-m1 的範圍。",
+        "在試播報告並排看來源長度、實際送出進度與聆聽回饋，不必安裝實驗驅動。"
+      ],
+      "limits": "不宣稱具備發布版音訊端點、安裝程式、自動重連或經驗證的續航；本頁沒有重新操作耳機。",
+      "caption": "依專案元件繪製的流程示意，不是實測圖。",
+      "source_note": "依公開分支與試播報告撰寫。"
+    },
+    "en": {
+      "title": "Encoding a song is one thing. Can the headphones play it to the end?",
+      "summary": "Writing a WAV file as LDAC frames establishes an offline result. Headphones cannot wait for the whole file: each batch has to arrive in time for playback. That difference took the experiment from inspecting encoded files to listening to a piano excerpt.",
+      "purpose": "Investigate LDAC playback on the native Windows Bluetooth stack by checking encoding, sender timing and headset audibility separately.",
+      "results": [
+        [
+          "A short passage and a full movement",
+          "The public record retains both the completed excerpt and the interrupted longer trials. One passage without a perceived interruption does not establish compatibility across recordings, radios or headphones."
+        ]
+      ],
+      "architecture": [
+        [
+          "Input",
+          "Read stereo PCM WAV."
+        ],
+        [
+          "Encoding",
+          "Produce frames with libldac."
+        ],
+        [
+          "Transport",
+          "Schedule packets on the development branch."
+        ],
+        [
+          "Observation",
+          "Compare sender progress, stop reason and listening notes."
+        ]
+      ],
+      "analysis": [
+        [
+          "Sender time",
+          "Consuming a whole source is sender-side evidence, not a per-frame receiver measurement."
+        ],
+        [
+          "Audibility",
+          "Hearing both ears is a functional observation, not an objective fidelity score."
+        ],
+        [
+          "Release scope",
+          "The development branch is an experiment rather than a daily-use Windows audio product."
+        ]
+      ],
+      "steps": [
+        [
+          "Identify the branch",
+          "Start with the offline scope of the default branch."
+        ],
+        [
+          "Read the trial record",
+          "Check duration, bitrate and listening notes in the development report."
+        ],
+        [
+          "Compare stopping points",
+          "Read the excerpt and full-movement trials separately and compare their sender termination reasons."
+        ]
+      ],
+      "reproduce": [
+        "Use the public records below to distinguish main from native-transport-m1.",
+        "Compare source duration, sender progress and listener notes in the trial report without installing an experimental driver."
+      ],
+      "limits": "No release audio endpoint, installer, automatic reconnect or verified battery endurance is claimed. No headset trial was repeated for this page.",
+      "caption": "Explanatory diagram of the project components, not a measurement.",
+      "source_note": "Based on the public branches and their headset test records."
+    }
+  },
+  {
     "slug": "ecsnap",
     "name": "ECsnap Electrochemical Instrument",
     "repo": null,
@@ -2654,6 +2808,441 @@
         "url": "https://github.com/peianchen/peianchen/blob/main/docs/ENGINEERING_BACKGROUND.md"
       }
     ]
+  },
+  {
+    "slug": "biosignal-dashboard",
+    "name": "Biosignal Study Dashboard",
+    "repo": null,
+    "domain": "WEARABLE DATA SYSTEMS",
+    "tags": "Flask / Firebase / Device access",
+    "nodes": [
+      "SIGN IN",
+      "DEVICE LIST",
+      "ACCESS CHECK",
+      "SIGNAL HISTORY"
+    ],
+    "group": "research",
+    "branch": null,
+    "gallery": [],
+    "sources": [],
+    "zh": {
+      "title": "登入之後，該看到哪一台貼片？",
+      "summary": "一台貼片可以把溫度送上來。換成多台貼片、多人共同做研究，首頁就得先回答另一個問題：這個人今天能看哪些裝置？這個專案從裝置清單著手，把帳號授權與訊號瀏覽接在一起。",
+      "purpose": "供研究成員按裝置查看訊號歷史，並讓管理者在同一套平台維護存取範圍。",
+      "results": [
+        [
+          "使用者和管理者各自完成什麼",
+          "研究成員可選取獲准裝置查看趨勢；管理者可處理申請及預覽指派。現有驗證記錄使用合成頁面檢查窄、寬畫面，沒有拿真實受試者畫面當示範。"
+        ]
+      ],
+      "architecture": [
+        [
+          "帳號",
+          "登入建立工作階段。"
+        ],
+        [
+          "裝置索引",
+          "為清單提供裝置識別。"
+        ],
+        [
+          "授權層",
+          "檢查使用者和裝置的對應。"
+        ],
+        [
+          "資料檢視",
+          "依選定裝置呈現訊號。"
+        ]
+      ],
+      "analysis": [
+        [
+          "索引和快取",
+          "縮小首頁需要讀取的範圍，不代表已測得固定的加速倍數。"
+        ],
+        [
+          "登入與授權",
+          "登入確定帳號；能讀哪台裝置仍由裝置授權決定。"
+        ],
+        [
+          "資料的意義",
+          "圖表保留裝置脈絡，不能用畫面正常推論資料都完整或具有診斷效力。"
+        ]
+      ],
+      "steps": [
+        [
+          "預覽裝置清單",
+          "先用測試帳號的預期指派核對首頁。"
+        ],
+        [
+          "選擇貼片",
+          "開啟允許的裝置，檢查頁面所示的訊號來源。"
+        ],
+        [
+          "對照時間",
+          "閱讀趨勢前確認時間區間與缺值。"
+        ]
+      ],
+      "reproduce": [
+        "以虛構帳號與兩台測試裝置重現清單：只指派其中一台，預期清單只出現該台。",
+        "切換帳號後再檢查圖表來源；重跑此案例不需任何研究資料。"
+      ],
+      "limits": "網站不提供登入入口、真實訊號、帳號或後端設定；本機檢查不代表正式部署驗收。",
+      "caption": "依專案元件繪製的流程示意，不是實測圖。",
+      "source_note": "依專案 README、授權模組與本機合成介面的檢查紀錄撰寫。"
+    },
+    "en": {
+      "title": "After sign-in, which patch should appear?",
+      "summary": "Getting a temperature reading off one patch solves acquisition. Give several researchers several patches, and the first question on the home screen changes: which devices can this person see today? The dashboard starts with device identity before it draws a signal.",
+      "purpose": "Let researchers inspect signal history by device and let administrators maintain device access in the same platform.",
+      "results": [
+        [
+          "Two working views",
+          "Researchers select authorized devices and inspect trends. Administrators review requests and preview grants. Existing local layout checks exercised narrow and wide synthetic pages without using participant screenshots."
+        ]
+      ],
+      "architecture": [
+        [
+          "Account",
+          "Sign-in establishes the session."
+        ],
+        [
+          "Device index",
+          "Supplies device identities for selection."
+        ],
+        [
+          "Access layer",
+          "Checks the user-to-device assignment."
+        ],
+        [
+          "Signal view",
+          "Presents history for the selected device."
+        ]
+      ],
+      "analysis": [
+        [
+          "Cost of listing",
+          "A smaller read scope avoids unnecessary work; it does not establish a measured speedup."
+        ],
+        [
+          "Identity versus access",
+          "An authenticated account still needs permission for the selected device."
+        ],
+        [
+          "Meaning of a chart",
+          "Rendering a trace does not establish recording completeness or diagnostic validity."
+        ]
+      ],
+      "steps": [
+        [
+          "Preview the list",
+          "Check the home screen against the intended test-account assignments."
+        ],
+        [
+          "Select a patch",
+          "Open an assigned device and identify the displayed signal source."
+        ],
+        [
+          "Read the time window",
+          "Check the time window and missing values before interpreting the trend."
+        ]
+      ],
+      "reproduce": [
+        "For a synthetic check, create two test devices and grant a test account just one. The list should contain only the assigned device.",
+        "Switch account context before checking the chart source again. No participant data is needed for this scenario."
+      ],
+      "limits": "No login endpoint, account data, real signal trace or backend settings are published here. Local checks do not establish production acceptance.",
+      "caption": "Explanatory diagram of the project components, not a measurement.",
+      "source_note": "Based on the project README, authorization module and local synthetic-interface check record."
+    }
+  },
+  {
+    "slug": "rpm-orientation",
+    "name": "RPM Orientation Lab",
+    "repo": null,
+    "domain": "SPACE EXPERIMENT MODELLING",
+    "tags": "Python / Simulation / Orientation",
+    "nodes": [
+      "SPEED PROFILE",
+      "TWO AXES",
+      "UNIT VECTORS",
+      "CURVE + SPHERE"
+    ],
+    "group": "research",
+    "branch": null,
+    "gallery": [],
+    "sources": [],
+    "zh": {
+      "title": "方向平均接近零，樣品就失重了嗎？",
+      "summary": "雙軸平台不停轉，樣品座標中的重力方向也跟著變。為了分清「方向互相抵銷」與「重力真的變小」，我把運動排程放進獨立的 Python 模型，讓同一次運算同時留下時間曲線與球面方向圖。",
+      "purpose": "在操作硬體前比較雙軸轉速策略，判斷哪些差異來自觀察時間、哪些來自方向分布。",
+      "results": [
+        [
+          "可比較的模型輸出",
+          "同一個入口能產生不同策略的結果。輸出同時保存設定和逐步方向，因此可以回查兩條相似曲線是否來自不同運動。"
+        ]
+      ],
+      "architecture": [
+        [
+          "轉速規則",
+          "設定策略、單位與觀察時長。"
+        ],
+        [
+          "角度推進",
+          "在離散時間步更新兩軸姿態。"
+        ],
+        [
+          "方向統計",
+          "累積向量後計算其模長。"
+        ],
+        [
+          "輸出",
+          "保存軌跡 CSV、摘要、曲線與球面圖。"
+        ]
+      ],
+      "analysis": [
+        [
+          "步長",
+          "同一配方更改時間步長，可用來觀察數值敏感度。"
+        ],
+        [
+          "時窗",
+          "短時測例適合檢查程式，不能直接代替長時平均。"
+        ],
+        [
+          "力學範圍",
+          "方向分布不能回答樣品偏離旋轉中心的作用力或生物反應。"
+        ]
+      ],
+      "steps": [
+        [
+          "選擇策略",
+          "先固定觀察時間及速度單位。"
+        ],
+        [
+          "跑離線案例",
+          "保留此次步長和設定，讓後續比較有共同基準。"
+        ],
+        [
+          "比對兩種輸出",
+          "將時間曲線和球面分布並排，回查逐步軌跡。"
+        ]
+      ],
+      "reproduce": [
+        "讀圖時先用等時向上、向下的例子核對向量平均。",
+        "比較兩種轉速規則時固定步長與時窗，再比較球面覆蓋。"
+      ],
+      "limits": "此頁只介紹模型，不發布未發表的研究曲線，也不宣稱已在地面重現月球或火星環境。",
+      "caption": "依專案元件繪製的流程示意，不是實測圖。",
+      "source_note": "依離線模擬程式、輸出欄位及獨立專案驗證說明撰寫。"
+    },
+    "en": {
+      "title": "Does a mean vector near zero mean weightlessness?",
+      "summary": "As a two-axis platform rotates, gravity changes direction in the sample frame. I used an offline Python model to separate cancellation of directions from a reduction in gravity. Each run leaves both a time curve and a map of directions on a sphere.",
+      "purpose": "Compare motion rules before operating hardware, separating observation-window effects from differences in orientation coverage.",
+      "results": [
+        [
+          "Comparable outputs",
+          "One entry point runs several profiles. Settings and individual directions are retained, so similar curves can be traced back to different underlying motions."
+        ]
+      ],
+      "architecture": [
+        [
+          "Speed rule",
+          "Set profile, units and observation window."
+        ],
+        [
+          "Angle update",
+          "Advance both axes at each step."
+        ],
+        [
+          "Vector statistics",
+          "Accumulate directions before taking magnitude."
+        ],
+        [
+          "Outputs",
+          "Save a trajectory CSV, summary and two views."
+        ]
+      ],
+      "analysis": [
+        [
+          "Time step",
+          "Rerunning the same profile with a different step tests numerical sensitivity."
+        ],
+        [
+          "Observation window",
+          "A short smoke run cannot substitute for a long-window average."
+        ],
+        [
+          "Mechanical scope",
+          "Orientation coverage does not measure loads away from the rotation centre or a biological response."
+        ]
+      ],
+      "steps": [
+        [
+          "Choose a rule",
+          "Keep observation duration and speed units fixed."
+        ],
+        [
+          "Run the offline case",
+          "Retain time step and settings for later comparisons."
+        ],
+        [
+          "Compare both outputs",
+          "Read the curve beside the sphere plot and trace differences to individual steps."
+        ]
+      ],
+      "reproduce": [
+        "Use the equal-time up/down example to check the meaning of vector averaging.",
+        "Hold step size and duration fixed when comparing the sphere coverage of two speed rules."
+      ],
+      "limits": "This page describes the model without publishing unpublished research curves or claiming lunar or Martian conditions on the ground.",
+      "caption": "Explanatory diagram of the project components, not a measurement.",
+      "source_note": "Based on the offline simulation entry point, trajectory fields and standalone validation notes."
+    }
+  },
+  {
+    "slug": "microchannel-cooling",
+    "name": "GaN Microchannel Cooling",
+    "repo": null,
+    "domain": "THERMAL INSTRUMENTATION",
+    "tags": "PDMS / SolidWorks / LTspice",
+    "nodes": [
+      "MOULD",
+      "FLUID PATH",
+      "ELECTRICAL MODEL",
+      "TJ ESTIMATE"
+    ],
+    "group": "research",
+    "branch": null,
+    "gallery": [],
+    "sources": [],
+    "zh": {
+      "title": "水流過晶片上方，接面溫度降了多少？",
+      "summary": "組裝後看見水通過，是製作微流道時很重要的一刻。但它只回答「流路通不通」。要回答「晶片冷了多少」，還得弄清楚電氣讀值如何對應 GaN 元件內部的接面溫度。這兩個問題成為專案的兩條工作線。",
+      "purpose": "把微流道封裝和接面估溫放進同一套研究流程，找出從通水展示走向散熱量測還缺哪些條件。",
+      "results": [
+        [
+          "已經能確認的事",
+          "製作紀錄有初步組裝及通水回報；軟體另有原廠模型與 LTspice 的同條件比對。兩種紀錄回答的是不同問題。"
+        ]
+      ],
+      "architecture": [
+        [
+          "機構",
+          "原生 CAD 定義模具、定位與組裝關係。"
+        ],
+        [
+          "液路",
+          "封裝後檢查液體是否通過。"
+        ],
+        [
+          "電氣模型",
+          "依固定接面溫度比較工作點。"
+        ],
+        [
+          "估溫工具",
+          "桌面介面保留輸入、估值與回放流程。"
+        ]
+      ],
+      "analysis": [
+        [
+          "接面與外殼",
+          "外部可接觸的位置不等於元件接面，溫度來源要一併說明。"
+        ],
+        [
+          "模型比對",
+          "兩種實作得到相近值，支持計算一致性，不等於量測準確度。"
+        ],
+        [
+          "流路驗證",
+          "一次通水不能推論長期密封、極限壓力或安全功率。"
+        ]
+      ],
+      "steps": [
+        [
+          "辨認版次",
+          "先確認製作紀錄描述哪一版流道。"
+        ],
+        [
+          "分開讀紀錄",
+          "區分通水觀察、固定溫度模擬與軟體估值。"
+        ],
+        [
+          "列出對照條件",
+          "比較兩組估值前先對齊工作點和溫度來源。"
+        ]
+      ],
+      "reproduce": [
+        "先問熱源功率和溫度參考點是否相同，再比較兩個估值。",
+        "將流路通水、模型交叉比對與實際熱測試分成不同紀錄。"
+      ],
+      "limits": "未公開內部尺寸、設計檔、製程文件或研究量測；不提供已驗證的降溫幅度或額定功率。",
+      "caption": "依專案元件繪製的流程示意，不是實測圖。",
+      "source_note": "依模具版本說明、初步製作紀錄摘要與估溫軟體驗證說明撰寫。"
+    },
+    "en": {
+      "title": "Water flows over the chip. How much cooler is its junction?",
+      "summary": "Seeing water pass through the assembly answers a fabrication question: is the fluid path open? It leaves a thermal question unanswered. To tell whether the GaN junction cooled, an electrical reading needs a defensible link to temperature. The project follows those two questions separately.",
+      "purpose": "Bring channel packaging and junction-temperature estimation into one study, identifying the checks still needed between a flow demonstration and a cooling measurement.",
+      "results": [
+        [
+          "What the record establishes",
+          "Fabrication notes report preliminary assembly and flow. Separate software notes compare the vendor model with LTspice under matched conditions. Neither record substitutes for the other."
+        ]
+      ],
+      "architecture": [
+        [
+          "Mechanics",
+          "Native CAD describes the mould and alignment."
+        ],
+        [
+          "Fluid path",
+          "Assembly checks establish whether liquid passes."
+        ],
+        [
+          "Electrical model",
+          "Compare operating points at fixed temperatures."
+        ],
+        [
+          "Estimator",
+          "Desktop tools preserve inputs, estimates and replay."
+        ]
+      ],
+      "analysis": [
+        [
+          "Junction versus case",
+          "A temperature measured on an accessible surface is not automatically junction temperature."
+        ],
+        [
+          "Model agreement",
+          "Agreement supports consistency between calculations, not thermometer accuracy."
+        ],
+        [
+          "Flow checks",
+          "A flow observation cannot establish long-term sealing, pressure limits or a safe operating power."
+        ]
+      ],
+      "steps": [
+        [
+          "Identify the revision",
+          "Identify the channel revision in the fabrication notes."
+        ],
+        [
+          "Classify the record",
+          "Separate flow observations, isothermal simulations and software estimates."
+        ],
+        [
+          "Match conditions",
+          "Match the electrical operating point and temperature reference before comparing estimates."
+        ]
+      ],
+      "reproduce": [
+        "Check that dissipated power and the temperature reference match before comparing estimates.",
+        "Keep flow observations, model cross-checks and thermal measurements in separate records."
+      ],
+      "limits": "Internal dimensions, design files, process documents and raw research measurements are not published. No validated cooling gain or power rating is claimed.",
+      "caption": "Explanatory diagram of the project components, not a measurement.",
+      "source_note": "Based on mould revision notes, the preliminary fabrication summary and estimator verification documentation."
+    }
   },
   {
     "slug": "afpga",
