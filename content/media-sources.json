@@ -127,5 +127,50 @@
     "project": "space-bmc",
     "source_sha256": "d022be47e51b80a6ba5528ee9741d2b76e90c3494bf936fd700b69148414a462",
     "archive_sha256": "109323dcc2e17cb07d06c68aef38f6030b8ef84ef0c3b1a4b0d49ea7521a44df"
+  },
+  {
+    "asset": "img/evidence/biosignal-synthetic-trends.png",
+    "project": "biosignal-dashboard",
+    "kind": "interface",
+    "source_label": "ThermoPatch web workspace / synthetic Chromium capture (2026-11-18)",
+    "source_context": "Pixel-preserving crop of the interval summary and trend panel from the isolated RAM-backed UI test. No real accounts, identifiers or participant samples.",
+    "sha256": "ebbd77b0c445483cef7fd62110f38bc2c502808df5eea294a55e0d4c0da35a9d",
+    "source_sha256": "d6b219dbab343fa7b112e3595202e54a524dfef7099669fa56c4552d01715e8e",
+    "crop_ltrb": [
+      24,
+      414,
+      1416,
+      1299
+    ]
+  },
+  {
+    "asset": "img/evidence/rpm-orientation-spheres.png",
+    "project": "rpm-orientation",
+    "kind": "simulation",
+    "source_label": "RPM simulation / orientation_spheres.png",
+    "source_context": "Standalone six-panel output from the archived November 13 simulation reproduction, not an instrument record. Source pixels retained; PNG metadata removed.",
+    "sha256": "ff2736b271907608329d28ec4a369769d74b8d7f780e788403a0f1128e134293",
+    "source_sha256": "1b8d24e95a7a08e44fdfbc80ec5194bcfac50fc43689693155f905f6ad3b49c7",
+    "metadata_removed": true
+  },
+  {
+    "asset": "img/evidence/gan-isothermal-3a.png",
+    "project": "microchannel-cooling",
+    "kind": "simulation",
+    "source_label": "EPC2206 isothermal LTspice comparison / comparison_3a.png",
+    "source_context": "Original standalone 3 A panel from the November 19 electrical-model comparison. Same bias and prescribed temperature for both calculations; not a thesis figure. Source pixels retained; PNG metadata removed.",
+    "sha256": "708d373029d405186354604a26a86e0c95e6c964b06986c59da8ab3645d1b0d0",
+    "source_sha256": "edc0eab5158a5002ea6817dce636fe2a966abc6a83cf33c0e3ac38cc942dc820",
+    "metadata_removed": true
+  },
+  {
+    "asset": "img/evidence/ldac-sender-trials.png",
+    "project": "open-ldac",
+    "kind": "analysis",
+    "source_label": "Public XM6 scheduler piano trial record / xm6-scheduler-piano-2026-11-28.json",
+    "source_context": "Replotted from the public trial rows without audio playback. Progress is source frames read over expected source frames; no-start is not zero. See tools/plot_ldac_trials.py.",
+    "sha256": "832efbcbb9c1bc3d942dc1c592ca5d68233f4eb94a9182c0e8114ed175207538",
+    "source_sha256": "56f3c4601fbf636d1b7de3f140a50b7357581329f9acae496046b67c33385729",
+    "source_url": "https://github.com/peianchen/open-ldac-windows/blob/native-transport-m1/docs/validation/xm6-scheduler-piano-2026-11-28.json"
   }
 ]

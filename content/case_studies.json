@@ -1265,7 +1265,22 @@
     ],
     "group": "engineering",
     "branch": "main",
-    "gallery": [],
+    "gallery": [
+      {
+        "src": "img/evidence/ldac-sender-trials.png",
+        "width": 2160,
+        "height": 1208,
+        "kind": "analysis",
+        "zh": {
+          "title": "990 kbps LDAC 試播：各次發送進度與停止原因",
+          "caption": "依 2026-11-28 的公開逐次紀錄製圖。長條表示發送端已讀取的 PCM 取樣影格占整段來源的比例，而非耳機收包率。30 秒片段僅一次完整讀入；299.52 秒的完整錄音兩次在讀到 3.387 秒與 11.344 秒時逾時。WPR 追蹤初始化失敗的試驗未開始播放，因此不列為 0%。"
+        },
+        "en": {
+          "title": "LDAC at 990 kbps: sender progress and termination by trial",
+          "caption": "Plotted from the public 28 Nov 2026 trial record. Bars show the fraction of source sample frames read by the sender, not the headset packet-delivery rate. Only one 30 s excerpt ran to completion. The 299.52 s recording timed out at source positions of 3.387 s and 11.344 s. The WPR setup attempt never started playback and is marked not started rather than 0%."
+        }
+      }
+    ],
     "sources": [
       {
         "label": "Offline milestone / README",
@@ -1274,6 +1289,10 @@
       {
         "label": "Headset trial / November 28",
         "url": "https://github.com/peianchen/open-ldac-windows/blob/native-transport-m1/docs/validation/XM6_SCHEDULER_PIANO_2026-11-28.md"
+      },
+      {
+        "label": "逐次試播資料 / Trial data behind the figure (JSON)",
+        "url": "https://github.com/peianchen/open-ldac-windows/blob/native-transport-m1/docs/validation/xm6-scheduler-piano-2026-11-28.json"
       }
     ],
     "zh": {
@@ -2831,7 +2850,22 @@
     ],
     "group": "research",
     "branch": null,
-    "gallery": [],
+    "gallery": [
+      {
+        "src": "img/evidence/biosignal-synthetic-trends.png",
+        "width": 1392,
+        "height": 885,
+        "kind": "interface",
+        "zh": {
+          "title": "六部位溫度趨勢與區間摘要（合成資料）",
+          "caption": "取自 2026-11-18 的本機介面測試。上方摘要顯示 6 個已配置部位與 108 筆合成樣本；下圖依臺北時間排列頭、胸、左右手與左右腿的物體溫度（°C）。這張圖展示同一時窗內的部位比較，不是受試者紀錄，也不是六台貼片同步量測的驗證。"
+        },
+        "en": {
+          "title": "Six-site temperature trends and interval summary (synthetic data)",
+          "caption": "Cropped from the local interface check on 18 Nov 2026. The summary reports six configured sites and 108 synthetic samples. The chart aligns object temperature (°C) for the head, chest, hands and legs on a Taipei-time axis. It demonstrates comparison across body sites, not participant measurements or synchronized acquisition from six patches."
+        }
+      }
+    ],
     "sources": [],
     "zh": {
       "title": "穿戴式生理訊號平台：裝置授權與歷史資料查詢",
@@ -2984,7 +3018,22 @@
     ],
     "group": "research",
     "branch": null,
-    "gallery": [],
+    "gallery": [
+      {
+        "src": "img/evidence/rpm-orientation-spheres.png",
+        "width": 1688,
+        "height": 1384,
+        "kind": "simulation",
+        "zh": {
+          "title": "雙軸轉速策略下的重力方向分布",
+          "caption": "每個點是樣品座標中的重力方向，每 100 筆模擬樣本取 1 筆繪圖。紅、藍分別代表 gy 為正、為負。定速模式可見極區聚集；Moon 和 Mars 模式偏向負 y 半球。後兩者與四種基準模式的轉速範圍不同，不宜直接排名。球面表示方向，瞬時向量模長仍為 1 g。"
+        },
+        "en": {
+          "title": "Gravity directions under six rotation profiles",
+          "caption": "Each point is a gravity direction in the sample frame; every 100th simulated sample is shown. Red and blue indicate positive and negative gy. Constant speed gives polar clustering, while the Moon and Mars profiles favor the negative-y hemisphere. The latter use a different speed range from the four baselines, so this is not a like-for-like ranking. The instantaneous magnitude remains 1 g."
+        }
+      }
+    ],
     "sources": [],
     "zh": {
       "title": "雙軸隨機定位機（RPM）的重力向量與方向分布模擬",
@@ -3050,7 +3099,7 @@
         "以單一固定方向向量作基準：各步均為相同的 1 g 向量時，累積平均模長應維持 1 g。",
         "固定轉速單位、步長及模擬時長比較兩組策略。若涉及隨機取樣，同時固定並記錄亂數種子。"
       ],
-      "limits": "此頁只介紹模型，不發布未發表的研究曲線，也不宣稱已在地面重現月球或火星環境。",
+      "limits": "本頁展示的是既有離線模型的方向分布，不是實機加速度量測，也不表示在地面重現月球或火星的重力環境。",
       "caption": "依專案元件繪製的流程示意，不是實測圖。",
       "source_note": "依離線模擬程式、輸出欄位及獨立專案驗證說明撰寫。"
     },
@@ -3118,7 +3167,7 @@
         "Use a fixed direction as a reference: identical 1 g vectors at every step must give a running mean magnitude of 1 g.",
         "Match speed units, time step and duration across profiles. For stochastic sampling, fix and record the random seed."
       ],
-      "limits": "This page describes the model without publishing unpublished research curves or claiming lunar or Martian conditions on the ground.",
+      "limits": "The plotted directions come from an archived offline model, not a physical accelerometer. They do not establish lunar or Martian gravity conditions on the ground.",
       "caption": "Explanatory diagram of the project components, not a measurement.",
       "source_note": "Based on the offline simulation entry point, trajectory fields and standalone validation notes."
     }
@@ -3137,7 +3186,22 @@
     ],
     "group": "research",
     "branch": null,
-    "gallery": [],
+    "gallery": [
+      {
+        "src": "img/evidence/gan-isothermal-3a.png",
+        "width": 3300,
+        "height": 1440,
+        "kind": "simulation",
+        "zh": {
+          "title": "EPC2206 在 3 A 下的等溫工作點：LTspice 與 Python",
+          "caption": "從 384 個工作點選出 ID = 3 A 的 64 點。橫軸是指定的接面溫度（25–100 °C）；左圖為 VDS，右圖為 VDS／ID。四種顏色表示不同閘極電壓；LTspice 實線與 Python 原廠 DC 模型的空心圈重合。這項比對檢查兩套計算是否一致，沒有量測晶片溫升或液冷效能。"
+        },
+        "en": {
+          "title": "EPC2206 isothermal operating points at 3 A: LTspice vs. Python",
+          "caption": "This figure shows the 64 points at ID = 3 A out of the 384-point sweep. The x-axis is prescribed junction temperature (25–100 °C); the panels show VDS and VDS/ID. Colors denote gate voltage. LTspice lines coincide with open circles from the Python implementation of the vendor DC model. Agreement checks the calculations, not measured junction heating or cooling performance."
+        }
+      }
+    ],
     "sources": [],
     "zh": {
       "title": "GaN HEMT 微流道液冷封裝與接面溫度估算",

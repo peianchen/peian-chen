@@ -23,10 +23,14 @@ Only source images that remain useful and readable at page size are included.
 | Smart Stop-Flow | Labeled open-enclosure integration photograph | Pumps, reservoirs, pressure chambers, valves and chip; not calibrated fluid performance |
 | Passive PVA Sponge Pump | Microchannel connected to sponge absorber | Physical passive-pump arrangement from a general progress report; not a flow-rate measurement |
 | Space BMC Core | Plot of a saved Questa waveform | Actual archived transitions with N=5 and a 10 ns clock; not a new simulation or board measurement |
+| Biosignal Study Dashboard | Six-site temperature summary and trend panel | Cropped from a synthetic local UI test; not participant data or a six-device acquisition test |
+| RPM Orientation Lab | Six unit-sphere orientation plots | Every 100th simulated sample; direction rather than acceleration magnitude; speed ranges differ across modes |
+| GaN Microchannel Cooling | EPC2206 LTspice and Python isothermal curves | 64 of 384 operating points at ID = 3 A, not a liquid-cooling or self-heating measurement |
+| Open LDAC Windows | Sender progress for seven archived trials | Plotted from source frames read; includes the no-start and timeouts, not a receiver-side metric |
 
-There are sixteen selected images across fourteen projects. The photographs and
-screenshots retain their source pixels. The BMC plot is a new presentation of
-stored simulation data, explicitly labeled as an archived run.
+There are twenty selected images across eighteen projects. The photographs and
+screenshots retain their source pixels; the dashboard uses a crop of the summary and chart.
+The BMC and LDAC plots present stored records rather than new trials.
 Three of the four images from the earlier Office review are byte-for-byte
 copies. The camera-platform JPEG contained GPS metadata: its EXIF/XMP/IPTC/comment
 segments were removed without re-encoding the JPEG scan. Decoded pixel equality

@@ -73,6 +73,8 @@ def render(p,lang):
         kind=kinds[im['kind']][1 if en else 0]
         path=prefix+im['src']
         image_class=' result-figure--interface' if im['kind']=='interface' else ''
+        if image_class and im['width'] > im['height']:
+            image_class+=' result-figure--wide'
         gallery.append(f'''<figure class="result-figure{image_class}"><a class="result-image" href="{path}" target="_blank" rel="noreferrer" aria-label="{e(text['title'])} — {'open full size' if en else '開啟原圖'}"><img src="{path}" width="{im['width']}" height="{im['height']}" loading="lazy" decoding="async" alt="{e(text['title'])}"></a><figcaption><lumen-badge variant="outline">{kind}</lumen-badge><h3>{e(text['title'])}</h3><p>{e(text['caption'])}</p><a href="{path}" target="_blank" rel="noreferrer">{'Open full size' if en else '查看原圖'} ↗</a></figcaption></figure>''')
     results=f'<div class="case-note-grid">{notes(c["results"])}</div>'
     if p.get('validation'):
