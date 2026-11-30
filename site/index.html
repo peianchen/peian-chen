@@ -186,11 +186,11 @@
         </article>
         <article class="project-card reveal" data-category="embedded" id="open-ldac">
           <div class="project-card__top"><span class="project-number">P.10</span><lumen-badge class="project-state" variant="outline">PUBLIC / EXPERIMENT</lumen-badge></div>
-          <div><p class="project-domain">WIRELESS AUDIO</p><h3>Open LDAC Windows</h3><p>從離線 WAV 編碼走到隔離 Windows 虛擬機的實體耳機試播，追查為什麼短片段能播完、完整樂章卻提前停止。</p></div>
-          <p class="project-proof"><strong>可看內容</strong>公開 11 月 28 日紀錄：990 kbps 的一段 30 秒鋼琴片段完成；完整樂章測試提早停止。</p>
+          <div><p class="project-domain">WIRELESS AUDIO</p><h3>Open LDAC Windows</h3><p>在 Windows 上整合 PCM 至 LDAC 編碼與藍牙媒體封包排程，以 WH-1000XM6 試播紀錄分析發送延遲與逾時。</p></div>
+          <p class="project-proof"><strong>可看內容</strong>2026-11-28 測試：990 kbps 下，一次 30 秒片段送完 5,626 包；兩次完整錄音試播均排程逾時。</p>
           <ul class="tag-list"><li>Windows</li><li>Bluetooth</li><li>LDAC</li></ul>
-          <details class="project-details"><summary>目的與範圍</summary><p>研究 Windows 原生藍牙堆疊上的 LDAC 播放，分別驗證音框產生、傳送節奏與耳機端聽感。 不宣稱具備發布版音訊端點、安裝程式、自動重連或經驗證的續航；本頁沒有重新操作耳機。</p></details>
-          <a class="project-link project-link--case" href="./projects/open-ldac/">閱讀專案故事 →</a>
+          <details class="project-details"><summary>目的、實作與使用範圍</summary><dl><div><dt>目的</dt><dd>研究 Windows 藍牙音訊的 LDAC 編碼與即時傳輸。</dd></div><div><dt>實作</dt><dd>主分支將 PCM WAV 編碼成音框；實驗分支依取樣數排定媒體封包期限，記錄排程遲到量與停止原因。</dd></div><div><dt>範圍</dt><dd>WH-1000XM6 短片段試播有一次完成，兩次全曲試播逾時；非一般使用者可安裝的音訊端點。</dd></div></dl></details>
+          <a class="project-link project-link--case" href="./projects/open-ldac/">完整專案介紹 →</a>
         </article>
         <article class="project-card project-card--system reveal" data-category="research bio">
           <div class="project-card__top"><span class="project-number">S.01</span><lumen-badge class="project-state" variant="outline">RESEARCH SYSTEM</lumen-badge></div>
@@ -257,27 +257,27 @@
         </article>
         <article class="project-card reveal" data-category="research web bio" id="biosignal-dashboard">
           <div class="project-card__top"><span class="project-number">S.08</span><lumen-badge class="project-state" variant="outline">RESEARCH / PRIVATE CODE</lumen-badge></div>
-          <div><p class="project-domain">WEARABLE DATA SYSTEMS</p><h3>穿戴訊號研究儀表板</h3><p>讓研究成員只看到獲授權的穿戴裝置，從裝置清單進入溫度、壓力等訊號的歷史圖表。</p></div>
-          <p class="project-proof"><strong>可看內容</strong>本機版本以合成頁面檢查授權操作和圖表介面。</p>
+          <div><p class="project-domain">WEARABLE DATA SYSTEMS</p><h3>穿戴訊號研究儀表板</h3><p>以 Flask、Firebase Authentication 與 Realtime Database 實作穿戴裝置授權、歷史訊號查詢和管理者指派介面。</p></div>
+          <p class="project-proof"><strong>可看內容</strong>本機合成案例涵蓋授權操作及 390 px、1440 px 圖表介面；未使用受試者資料。</p>
           <ul class="tag-list"><li>Flask</li><li>Firebase</li><li>Device access</li></ul>
-          <details class="project-details"><summary>目的與範圍</summary><p>供研究成員按裝置查看訊號歷史，並讓管理者在同一套平台維護存取範圍。 網站不提供登入入口、真實訊號、帳號或後端設定；本機檢查不代表正式部署驗收。</p></details>
-          <a class="project-link project-link--case" href="./projects/biosignal-dashboard/">閱讀專案故事 →</a>
+          <details class="project-details"><summary>目的、實作與使用範圍</summary><dl><div><dt>目的</dt><dd>供研究團隊依裝置權限查詢穿戴訊號。</dd></div><div><dt>實作</dt><dd>Firebase 驗證帳號，Flask 檢查裝置指派；以裝置索引與短期快取產生清單，選定裝置後再讀取時間序列。</dd></div><div><dt>範圍</dt><dd>合成資料檢查涵蓋管理操作與圖表版面，不包含正式環境驗收或受試者資料。</dd></div></dl></details>
+          <a class="project-link project-link--case" href="./projects/biosignal-dashboard/">完整專案介紹 →</a>
         </article>
         <article class="project-card reveal" data-category="research algorithms" id="rpm-orientation">
           <div class="project-card__top"><span class="project-number">S.09</span><lumen-badge class="project-state" variant="outline">RESEARCH / PRIVATE CODE</lumen-badge></div>
-          <div><p class="project-domain">SPACE EXPERIMENT MODELLING</p><h3>RPM 重力方向模擬</h3><p>離線比較雙軸運動排程，把累積平均曲線和單位球方向圖放在一起讀，不需要連接馬達。</p></div>
-          <p class="project-proof"><strong>可看內容</strong>依離線模擬入口與既有輸出格式說明；不是硬體量測。</p>
+          <div><p class="project-domain">SPACE EXPERIMENT MODELLING</p><h3>RPM 重力方向模擬</h3><p>以 Python 模擬雙軸轉速策略，將重力投影到樣品座標系，比較累積向量平均、方向覆蓋與步長敏感度。</p></div>
+          <p class="project-proof"><strong>可看內容</strong>離線輸出包括逐步軌跡 CSV、參數摘要、時間曲線與球面點圖；不含硬體重力實測。</p>
           <ul class="tag-list"><li>Python</li><li>Simulation</li><li>Orientation</li></ul>
-          <details class="project-details"><summary>目的與範圍</summary><p>在操作硬體前比較雙軸轉速策略，判斷哪些差異來自觀察時間、哪些來自方向分布。 此頁只介紹模型，不發布未發表的研究曲線，也不宣稱已在地面重現月球或火星環境。</p></details>
-          <a class="project-link project-link--case" href="./projects/rpm-orientation/">閱讀專案故事 →</a>
+          <details class="project-details"><summary>目的、實作與使用範圍</summary><dl><div><dt>目的</dt><dd>於硬體測試前比較雙軸轉速策略。</dd></div><div><dt>實作</dt><dd>在樣品座標系逐步計算三軸方向，以累積平均模長與單位球方向圖比較各策略及時窗。</dd></div><div><dt>範圍</dt><dd>輸出為理想運動模型，不是馬達回授、實際重力變小或生物等效性的證據。</dd></div></dl></details>
+          <a class="project-link project-link--case" href="./projects/rpm-orientation/">完整專案介紹 →</a>
         </article>
         <article class="project-card reveal" data-category="research embedded" id="microchannel-cooling">
           <div class="project-card__top"><span class="project-number">S.10</span><lumen-badge class="project-state" variant="outline">RESEARCH / PRIVATE CODE</lumen-badge></div>
-          <div><p class="project-domain">THERMAL INSTRUMENTATION</p><h3>GaN 晶片微流道液冷</h3><p>製作 PDMS 液冷模具，並以電氣模型與桌面估溫工具研究 GaN 接面溫度；通水觀察與散熱效能分開判讀。</p></div>
-          <p class="project-proof"><strong>可看內容</strong>已有初步通水回報與等溫模型比對，尚無定量冷卻效能結論。</p>
+          <div><p class="project-domain">THERMAL INSTRUMENTATION</p><h3>GaN 晶片微流道液冷</h3><p>整合 PDMS 微流道模具、EPC2206 導通電阻估溫與 LTspice 等溫比對，分別檢查封裝流路與 GaN 電性模型。</p></div>
+          <p class="project-proof"><strong>可看內容</strong>已有初步組裝與通水紀錄；另以 384 個等溫工作點交叉檢查電氣模型，尚未量得冷卻增益。</p>
           <ul class="tag-list"><li>PDMS</li><li>SolidWorks</li><li>LTspice</li></ul>
-          <details class="project-details"><summary>目的與範圍</summary><p>把微流道封裝和接面估溫放進同一套研究流程，找出從通水展示走向散熱量測還缺哪些條件。 未公開內部尺寸、設計檔、製程文件或研究量測；不提供已驗證的降溫幅度或額定功率。</p></details>
-          <a class="project-link project-link--case" href="./projects/microchannel-cooling/">閱讀專案故事 →</a>
+          <details class="project-details"><summary>目的、實作與使用範圍</summary><dl><div><dt>目的</dt><dd>研究 GaN 晶片微流道封裝及液冷評估方法。</dd></div><div><dt>實作</dt><dd>以 SolidWorks 定義定位特徵，從 Kelvin 汲源電壓和汲極電流求導通電阻，再估算等效接面溫度。</dd></div><div><dt>範圍</dt><dd>初步通水與等溫電氣模型檢查各自成立；尚未以獨立溫度參考驗證降溫幅度。</dd></div></dl></details>
+          <a class="project-link project-link--case" href="./projects/microchannel-cooling/">完整專案介紹 →</a>
         </article>
 <div class="catalog-heading course-heading" id="coursework"><img src="./img/projects/afpga-board.jpg" alt="Lab 01 原始實驗照片：DE1-SoC 七段顯示輸出" width="1172" height="878" loading="lazy"><div><h3>研究所課程實作 / 方法與結果</h3><p>FPGA、醫學影像與圖論演算法。從原始碼、測試方法到結果分析，保留可追蹤的實作紀錄。</p><small>圖：AFPGA Lab 01 歷史實驗照片，非本次重新上板。</small></div></div>
         <article class="project-card reveal" data-category="fpga" data-delay="1">

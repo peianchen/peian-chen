@@ -186,11 +186,11 @@
         </article>
         <article class="project-card reveal" data-category="embedded" id="open-ldac">
           <div class="project-card__top"><span class="project-number">P.10</span><lumen-badge class="project-state" variant="outline">PUBLIC / EXPERIMENT</lumen-badge></div>
-          <div><p class="project-domain">WIRELESS AUDIO</p><h3>Open LDAC Windows</h3><p>Moves from offline WAV encoding to a real headset on an isolated Windows VM, investigating why a short excerpt finishes while a full movement stops early.</p></div>
-          <p class="project-proof"><strong>Evidence</strong>November 28 public record: one 30-second piano excerpt completed at 990 kbps; the full-movement trials stopped early.</p>
+          <div><p class="project-domain">WIRELESS AUDIO</p><h3>Open LDAC Windows</h3><p>Integrates PCM-to-LDAC encoding and Bluetooth media scheduling on Windows. WH-1000XM6 trial logs expose sender latency and deadline failures.</p></div>
+          <p class="project-proof"><strong>Evidence</strong>28 Nov 2026: one 30-second run sent all 5,626 packets at 990 kbps. Both full-recording trials hit scheduling timeouts.</p>
           <ul class="tag-list"><li>Windows</li><li>Bluetooth</li><li>LDAC</li></ul>
-          <details class="project-details"><summary>Purpose and scope</summary><p>Investigate LDAC playback on the native Windows Bluetooth stack by checking encoding, sender timing and headset audibility separately. No release audio endpoint, installer, automatic reconnect or verified battery endurance is claimed. No headset trial was repeated for this page.</p></details>
-          <a class="project-link project-link--case" href="./projects/open-ldac/">Read the project story →</a>
+          <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Study LDAC encoding and real-time transmission on Windows Bluetooth.</dd></div><div><dt>Approach</dt><dd>The main branch encodes PCM WAV to LDAC frames; the experimental sender schedules packets by sample count and records lateness and termination reasons.</dd></div><div><dt>Scope</dt><dd>One WH-1000XM6 excerpt trial completed; both full-recording trials timed out. This is not an installable consumer audio endpoint.</dd></div></dl></details>
+          <a class="project-link project-link--case" href="./projects/open-ldac/">Explore the complete project →</a>
         </article>
         <article class="project-card project-card--system reveal" data-category="research bio">
           <div class="project-card__top"><span class="project-number">S.01</span><lumen-badge class="project-state" variant="outline">RESEARCH SYSTEM</lumen-badge></div>
@@ -257,27 +257,27 @@
         </article>
         <article class="project-card reveal" data-category="research web bio" id="biosignal-dashboard">
           <div class="project-card__top"><span class="project-number">S.08</span><lumen-badge class="project-state" variant="outline">RESEARCH / PRIVATE CODE</lumen-badge></div>
-          <div><p class="project-domain">WEARABLE DATA SYSTEMS</p><h3>Biosignal Study Dashboard</h3><p>Gives researchers a list of authorized wearable devices and a route from each device to its temperature or pressure history.</p></div>
-          <p class="project-proof"><strong>Evidence</strong>Local checks of access workflows and layouts used synthetic pages.</p>
+          <div><p class="project-domain">WEARABLE DATA SYSTEMS</p><h3>Biosignal Study Dashboard</h3><p>Uses Flask, Firebase Authentication and Realtime Database for per-device access, historical signal queries and administrative device assignments.</p></div>
+          <p class="project-proof"><strong>Evidence</strong>Local synthetic checks covered grant workflows and chart layouts at 390 and 1440 px without participant data.</p>
           <ul class="tag-list"><li>Flask</li><li>Firebase</li><li>Device access</li></ul>
-          <details class="project-details"><summary>Purpose and scope</summary><p>Let researchers inspect signal history by device and let administrators maintain device access in the same platform. No login endpoint, account data, real signal trace or backend settings are published here. Local checks do not establish production acceptance.</p></details>
-          <a class="project-link project-link--case" href="./projects/biosignal-dashboard/">Read the project story →</a>
+          <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Give researchers device-scoped access to wearable signals.</dd></div><div><dt>Approach</dt><dd>Firebase authenticates accounts and Flask checks device assignments. An index and a TTL cache supply the selector; time-series reads follow device selection.</dd></div><div><dt>Scope</dt><dd>Synthetic checks cover grant workflows and chart layouts, not production acceptance or participant data.</dd></div></dl></details>
+          <a class="project-link project-link--case" href="./projects/biosignal-dashboard/">Explore the complete project →</a>
         </article>
         <article class="project-card reveal" data-category="research algorithms" id="rpm-orientation">
           <div class="project-card__top"><span class="project-number">S.09</span><lumen-badge class="project-state" variant="outline">RESEARCH / PRIVATE CODE</lumen-badge></div>
-          <div><p class="project-domain">SPACE EXPERIMENT MODELLING</p><h3>RPM Orientation Lab</h3><p>Compares rotation schedules offline through a running-mean curve and a map of directions on the unit sphere. No motors are required.</p></div>
-          <p class="project-proof"><strong>Evidence</strong>Described from the offline entry point and existing output format, not a hardware measurement.</p>
+          <div><p class="project-domain">SPACE EXPERIMENT MODELLING</p><h3>RPM Orientation Lab</h3><p>Models two-axis speed profiles in Python, resolves gravity in the sample frame and compares running vector means, orientation coverage and time-step sensitivity.</p></div>
+          <p class="project-proof"><strong>Evidence</strong>Offline outputs include a trajectory CSV, run settings, a time curve and a sphere plot; no hardware gravity measurement is claimed.</p>
           <ul class="tag-list"><li>Python</li><li>Simulation</li><li>Orientation</li></ul>
-          <details class="project-details"><summary>Purpose and scope</summary><p>Compare motion rules before operating hardware, separating observation-window effects from differences in orientation coverage. This page describes the model without publishing unpublished research curves or claiming lunar or Martian conditions on the ground.</p></details>
-          <a class="project-link project-link--case" href="./projects/rpm-orientation/">Read the project story →</a>
+          <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Compare two-axis speed profiles before hardware testing.</dd></div><div><dt>Approach</dt><dd>Resolve gravity in the sample frame and compare running mean magnitudes and unit-sphere directions across profiles and observation windows.</dd></div><div><dt>Scope</dt><dd>Outputs describe ideal orientations, not motor feedback, reduced instantaneous gravity or biological equivalence.</dd></div></dl></details>
+          <a class="project-link project-link--case" href="./projects/rpm-orientation/">Explore the complete project →</a>
         </article>
         <article class="project-card reveal" data-category="research embedded" id="microchannel-cooling">
           <div class="project-card__top"><span class="project-number">S.10</span><lumen-badge class="project-state" variant="outline">RESEARCH / PRIVATE CODE</lumen-badge></div>
-          <div><p class="project-domain">THERMAL INSTRUMENTATION</p><h3>GaN Microchannel Cooling</h3><p>Pairs a PDMS cooling mould with electrical modelling and a desktop junction-temperature estimator. A flow observation and a thermal-performance measurement answer different questions.</p></div>
-          <p class="project-proof"><strong>Evidence</strong>Preliminary flow was reported and isothermal model comparisons exist; quantitative cooling performance remains open.</p>
+          <div><p class="project-domain">THERMAL INSTRUMENTATION</p><h3>GaN Microchannel Cooling</h3><p>Combines PDMS microchannel tooling, EPC2206 on-resistance thermometry and isothermal LTspice comparisons to evaluate the fluid path and electrical model separately.</p></div>
+          <p class="project-proof"><strong>Evidence</strong>Preliminary flow was reported. A separate cross-check covered 384 isothermal operating points; cooling gain has not been measured.</p>
           <ul class="tag-list"><li>PDMS</li><li>SolidWorks</li><li>LTspice</li></ul>
-          <details class="project-details"><summary>Purpose and scope</summary><p>Bring channel packaging and junction-temperature estimation into one study, identifying the checks still needed between a flow demonstration and a cooling measurement. Internal dimensions, design files, process documents and raw research measurements are not published. No validated cooling gain or power rating is claimed.</p></details>
-          <a class="project-link project-link--case" href="./projects/microchannel-cooling/">Read the project story →</a>
+          <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Investigate GaN chip packaging and methods for evaluating microchannel cooling.</dd></div><div><dt>Approach</dt><dd>SolidWorks defines tooling alignment. Kelvin drain-source voltage and drain current yield on-resistance for equivalent junction-temperature estimation.</dd></div><div><dt>Scope</dt><dd>Preliminary flow and isothermal electrical checks are separate results; cooling gain still requires independent temperature verification.</dd></div></dl></details>
+          <a class="project-link project-link--case" href="./projects/microchannel-cooling/">Explore the complete project →</a>
         </article>
 <div class="catalog-heading course-heading" id="coursework"><img src="../img/projects/afpga-board.jpg" alt="Original Lab 01 experiment photograph: DE1-SoC seven-segment output" width="1172" height="878" loading="lazy"><div><h3>Graduate coursework / Methods &amp; results</h3><p>FPGA, medical imaging and graph algorithms, with source, procedures and traceable results.</p><small>Image: archived AFPGA Lab 01 experiment, not a new board test.</small></div></div>
         <article class="project-card reveal" data-category="fpga" data-delay="1">

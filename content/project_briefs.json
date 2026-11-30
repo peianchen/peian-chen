@@ -7,50 +7,50 @@
     "links": [],
     "zh": {
       "stage": "穿戴研究工具 / 原始碼未公開",
-      "card": "讓研究成員只看到獲授權的穿戴裝置，從裝置清單進入溫度、壓力等訊號的歷史圖表。",
+      "card": "以 Flask、Firebase Authentication 與 Realtime Database 實作穿戴裝置授權、歷史訊號查詢和管理者指派介面。",
       "output": "登入、裝置指派、按裝置查詢及圖表檢視。",
-      "evidence": "本機版本以合成頁面檢查授權操作和圖表介面。",
+      "evidence": "本機合成案例涵蓋授權操作及 390 px、1440 px 圖表介面；未使用受試者資料。",
       "walkthrough": {
-        "title": "共用儀表板的第一張畫面",
+        "title": "伺服器端授權與裝置索引",
         "steps": [
           [
-            "先列裝置，不先讀量測",
-            "研究成員開啟首頁，只需要知道可以選哪台裝置。平台以裝置索引和短期快取建立清單，省去為了列出名稱就讀取整段訊號歷史的工作。"
+            "認證與授權分層",
+            "Firebase 驗證帳號，Flask 在伺服器端檢查工作階段；對個別裝置的讀取權則取決於帳號與裝置的指派關係。裝置從選單隱藏不等於後端拒絕存取。"
           ],
           [
-            "選了裝置，伺服器再確認",
-            "Firebase 登入建立使用者身分，Flask 以工作階段識別請求。伺服器依裝置授權限制資料範圍；在網頁上隱藏其他裝置，不能取代這一步。"
+            "索引與量測序列分開",
+            "裝置清單讀取索引，並用有期限的記憶體快取減少重複查詢；溫度或壓力序列待選定裝置後才讀取。這減少列清單時的資料量，沒有據此推算延遲改善幅度。"
           ],
           [
-            "把一次指派變成看得懂的變更",
-            "管理者篩選帳號、展開指定對象，再預覽指派內容。預覽保留修改前後的脈絡，送出後仍由後端檢查，避免把編輯草稿當成生效的權限。"
+            "指派變更",
+            "管理端可篩選帳號、檢視原有指派並預覽變更。尚未送出的草稿留在分頁內；提交時仍由後端檢查操作身分與原始版本。"
           ]
         ],
-        "takeaway": "讀者看到的一張溫度圖，背後其實有兩個獨立決定：選的是哪個感測器，以及誰有權讀它。"
+        "takeaway": "裝置索引用來降低清單查詢成本；授權紀錄決定可讀範圍。兩者的用途不同，索引與快取不能取代讀取時的權限檢查。"
       }
     },
     "en": {
       "stage": "Wearable research software / private source",
-      "card": "Gives researchers a list of authorized wearable devices and a route from each device to its temperature or pressure history.",
+      "card": "Uses Flask, Firebase Authentication and Realtime Database for per-device access, historical signal queries and administrative device assignments.",
       "output": "Sign-in, device assignments, per-device queries and signal charts.",
-      "evidence": "Local checks of access workflows and layouts used synthetic pages.",
+      "evidence": "Local synthetic checks covered grant workflows and chart layouts at 390 and 1440 px without participant data.",
       "walkthrough": {
-        "title": "The first screen of a shared dashboard",
+        "title": "Server-side authorization and device indexing",
         "steps": [
           [
-            "List devices before loading signals",
-            "A person opening the home page needs a list, not the entire recording. A device index and short-lived cache avoid fetching full signal histories just to populate the selector."
+            "Authentication and device grants",
+            "Firebase verifies the account, and Flask checks the session on the server. Access to a device depends on its assignment to that account, not on whether it appears in the selector."
           ],
           [
-            "Check the selection on the server",
-            "Firebase establishes identity; Flask associates requests with a session. The server restricts records by device grant. Hiding another device in a menu would not enforce that restriction."
+            "Index and time-series reads",
+            "An index supplies device identities and a TTL cache reduces repeated lookups. Temperature or pressure history is read only after device selection. This reduces the data needed to list devices; it is not a latency benchmark."
           ],
           [
-            "Make a grant reviewable",
-            "An administrator filters accounts, expands a recipient and previews the proposed assignment. The preview keeps the draft separate from the active grant; the backend still checks the submission."
+            "Assignment changes",
+            "The administration view filters accounts, shows existing assignments and previews changes. Drafts stay in the browser tab; the backend checks the submitting actor and original revision."
           ]
         ],
-        "takeaway": "Behind a temperature chart are two separate decisions: which sensor produced the data, and who may read it."
+        "takeaway": "The index reduces the cost of listing devices. The grant determines what the account may read. Neither the index nor its cache replaces authorization on a data request."
       }
     }
   },
@@ -62,50 +62,50 @@
     "links": [],
     "zh": {
       "stage": "太空研究 / 離線模型，原始碼未公開",
-      "card": "離線比較雙軸運動排程，把累積平均曲線和單位球方向圖放在一起讀，不需要連接馬達。",
+      "card": "以 Python 模擬雙軸轉速策略，將重力投影到樣品座標系，比較累積向量平均、方向覆蓋與步長敏感度。",
       "output": "轉速策略比較、逐步軌跡、平均曲線及方向分布。",
-      "evidence": "依離線模擬入口與既有輸出格式說明；不是硬體量測。",
+      "evidence": "離線輸出包括逐步軌跡 CSV、參數摘要、時間曲線與球面點圖；不含硬體重力實測。",
       "walkthrough": {
-        "title": "為什麼同一個平均值需要兩張圖？",
+        "title": "方向取樣與向量統計",
         "steps": [
           [
-            "先想像兩個方向",
-            "若等時間分別記下向上的 1 g 與向下的 1 g，兩筆向量平均為零，但每筆量值都是 1 g。這個簡例正是解讀累積平均時最容易忽略的差別。"
+            "取樣量",
+            "模型在各時間步保存兩軸角度及樣品座標下的三軸重力分量。每個瞬時向量的模長維持 1 g，只有方向隨姿態改變。"
           ],
           [
-            "把轉速轉成方向歷史",
-            "模擬依選定的轉速規則推進兩軸角度，以固定時間步長記下三軸方向和累積向量。月球與火星模式的名稱描述比較目標，不表示模型改變了瞬時重力。"
+            "累積平均模長",
+            "前 N 個等時間隔樣本的指標是向量和除以 N 後的模長，不是 N 個模長的平均。前者反映方向抵銷，後者在此模型中維持 1 g。"
           ],
           [
-            "一張圖看過程，一張圖看覆蓋",
-            "時間曲線說明平均值何時接近目標；球面圖顯示方向集中在哪裡。只看曲線末端，來回擺動與遍歷較多方向可能看起來相似。"
+            "覆蓋與收斂",
+            "時間曲線顯示平均模長相對目標的演變，單位球點圖則保留方向集中或缺少覆蓋的區域。比較不同排程須採用相同時窗。"
           ]
         ],
-        "takeaway": "原有的雙軸控制專案處理馬達如何追蹤指令；這個工具可以完全不接硬體，單獨判讀一組排程代表的方向歷史。"
+        "takeaway": "月球與火星模式的目標量是有限時間內的平均向量模長。此模型不含馬達追蹤誤差，不代表樣品承受的瞬時重力降低。"
       }
     },
     "en": {
       "stage": "Space research / offline model, private source",
-      "card": "Compares rotation schedules offline through a running-mean curve and a map of directions on the unit sphere. No motors are required.",
+      "card": "Models two-axis speed profiles in Python, resolves gravity in the sample frame and compares running vector means, orientation coverage and time-step sensitivity.",
       "output": "Speed-profile comparisons, trajectory records, running-mean curves and orientation distributions.",
-      "evidence": "Described from the offline entry point and existing output format, not a hardware measurement.",
+      "evidence": "Offline outputs include a trajectory CSV, run settings, a time curve and a sphere plot; no hardware gravity measurement is claimed.",
       "walkthrough": {
-        "title": "Why does one average need two plots?",
+        "title": "Orientation sampling and vector statistics",
         "steps": [
           [
-            "Start with two directions",
-            "Imagine equal time at 1 g upwards and 1 g downwards. The two vectors average to zero even though each has magnitude 1 g. That distinction matters whenever the running mean approaches zero."
+            "Sampled state",
+            "Each step records both axis angles and three gravity components in the sample frame. The instantaneous vector has magnitude 1 g; rotation changes its direction."
           ],
           [
-            "Turn a speed rule into an orientation history",
-            "The simulator advances two axis angles under a chosen speed rule and records three direction components at each time step. Moon and Mars refer to comparison targets, not a change in instantaneous gravity."
+            "Running mean magnitude",
+            "For N equally spaced samples, the metric is the norm of the vector sum divided by N, not the mean of N individual norms. The first captures directional cancellation; the second stays at 1 g in this model."
           ],
           [
-            "Read time and coverage together",
-            "The time curve shows when the mean approaches a target. The sphere plot shows where the directions clustered. Back-and-forth motion and wider exploration can have similar endpoints on the curve."
+            "Coverage and convergence",
+            "The time curve tracks the running mean magnitude against the target. The unit-sphere plot reveals clusters and gaps in orientation coverage. Comparisons require matched observation windows."
           ]
         ],
-        "takeaway": "The separate controller project asks how motors track commands. This model asks what a schedule means even when no hardware is connected."
+        "takeaway": "The lunar and Martian targets apply to the magnitude of a finite-window mean. The model excludes motor tracking error and does not imply a reduction in instantaneous gravity."
       }
     }
   },
@@ -117,50 +117,50 @@
     "links": [],
     "zh": {
       "stage": "熱管理研究 / 原型與模型，原始碼未公開",
-      "card": "製作 PDMS 液冷模具，並以電氣模型與桌面估溫工具研究 GaN 接面溫度；通水觀察與散熱效能分開判讀。",
+      "card": "整合 PDMS 微流道模具、EPC2206 導通電阻估溫與 LTspice 等溫比對，分別檢查封裝流路與 GaN 電性模型。",
       "output": "模具設計、初步組裝紀錄與可回放 CSV 的估溫工具。",
-      "evidence": "已有初步通水回報與等溫模型比對，尚無定量冷卻效能結論。",
+      "evidence": "已有初步組裝與通水紀錄；另以 384 個等溫工作點交叉檢查電氣模型，尚未量得冷卻增益。",
       "walkthrough": {
-        "title": "如何把製作問題和估溫問題拆開？",
+        "title": "EPC2206 電性估溫與等溫模型驗證",
         "steps": [
           [
-            "先讓各層能對準",
-            "晶片、流道和接頭分屬不同零件。模具用方向與定位標記保留裝配參考，讓一次組裝問題可以回到特定版次和位置，而不只留下一張外觀照片。"
+            "由電壓、電流取得導通電阻",
+            "在適用的閘極偏壓與導通條件下，以 Kelvin 量得的 VDS 除以同步 ID 計算 RDS(on)。桌面工具可讀取 CSV 回放同一組輸入；時間未對齊的電壓與電流不適合直接相除。"
           ],
           [
-            "用固定溫度檢查模型",
-            "估溫工具處理電氣工作點，並以不同固定接面溫度的原廠電氣模型作對照。固定溫度掃描的用途是檢查同條件下的計算，不是預測冷卻水帶走多少熱。"
+            "由正規化電阻估算 Tj",
+            "以 25 °C 的參考電阻 R25 將 RDS(on) 正規化，再反解溫度曲線。曲線係數是依資料表曲線擬合的近似值；採用典型 R25 不等於完成該顆元件的校正。"
           ],
           [
-            "再問該量哪一對條件",
-            "要比較有無液冷，功耗、電氣工作點與熱邊界需要能對照。否則即使兩次導通電阻不同，也無法把差異單獨歸因於流道。"
+            "與獨立參考區分",
+            "固定模型接面溫度，可檢查軟體與原廠 LTspice 工作點是否一致。要驗證實體組裝的散熱效能，仍須有獨立溫度參考及相同耗散功率的冷卻對照。"
           ]
         ],
-        "takeaway": "目前可以分別追查流路組裝和估溫模型。只有接面溫度經獨立參考校正，再搭配同條件熱測試，才適合報告散熱改善量。"
+        "takeaway": "電阻法得到的是等效電性接面溫度，不是熱點的直接量測；通水和等溫模型比對也不能直接給出封裝熱阻。"
       }
     },
     "en": {
       "stage": "Thermal research / prototype and model, private source",
-      "card": "Pairs a PDMS cooling mould with electrical modelling and a desktop junction-temperature estimator. A flow observation and a thermal-performance measurement answer different questions.",
+      "card": "Combines PDMS microchannel tooling, EPC2206 on-resistance thermometry and isothermal LTspice comparisons to evaluate the fluid path and electrical model separately.",
       "output": "Mould design, preliminary assembly records and an estimator with CSV replay.",
-      "evidence": "Preliminary flow was reported and isothermal model comparisons exist; quantitative cooling performance remains open.",
+      "evidence": "Preliminary flow was reported. A separate cross-check covered 384 isothermal operating points; cooling gain has not been measured.",
       "walkthrough": {
-        "title": "Separate the fabrication question from the thermometry question",
+        "title": "EPC2206 electrical thermometry and isothermal verification",
         "steps": [
           [
-            "Give the layers a common reference",
-            "The chip, channel and connectors belong to different parts. Orientation and alignment marks preserve an assembly reference so a fit issue can be traced to a revision and location."
+            "Derive on-resistance",
+            "At a supported gate bias in the on-state, divide Kelvin-sensed VDS by synchronized drain current ID to obtain RDS(on). CSV replay retains identical inputs for comparison; misaligned voltage and current samples do not give a valid resistance."
           ],
           [
-            "Test the model at a known temperature",
-            "The estimator handles electrical operating points and compares them with vendor-model results at fixed junction temperatures. An isothermal sweep checks like-for-like calculations; it does not measure heat removed by water."
+            "Estimate junction temperature",
+            "Normalize RDS(on) against its 25 °C reference, R25, and invert the fitted temperature curve. Its coefficients approximate a datasheet curve. A typical R25 does not calibrate an individual device."
           ],
           [
-            "Identify a fair thermal comparison",
-            "Comparing cooled and uncooled runs requires comparable dissipation, electrical operating points and thermal boundaries. A difference in on-resistance alone cannot isolate the effect of the channel."
+            "Distinguish model checks from thermal validation",
+            "Prescribing junction temperature allows a like-for-like comparison against vendor-model LTspice operating points. Cooling performance requires an independent temperature reference and cooled and uncooled runs at matched dissipation."
           ]
         ],
-        "takeaway": "The assembly and electrical calculations can now be inspected separately. A numerical cooling gain still needs independent temperature calibration and matched thermal tests."
+        "takeaway": "Resistance thermometry estimates an equivalent electrical junction temperature, not a directly measured hotspot. Flow continuity and isothermal agreement do not establish package thermal resistance."
       }
     }
   },
@@ -178,50 +178,50 @@
     ],
     "zh": {
       "stage": "藍牙音訊 / 公開實驗專案",
-      "card": "從離線 WAV 編碼走到隔離 Windows 虛擬機的實體耳機試播，追查為什麼短片段能播完、完整樂章卻提前停止。",
+      "card": "在 Windows 上整合 PCM 至 LDAC 編碼與藍牙媒體封包排程，以 WH-1000XM6 試播紀錄分析發送延遲與逾時。",
       "output": "離線編碼器整合、開發分支的實驗傳輸與耳機試播報告。",
-      "evidence": "公開 11 月 28 日紀錄：990 kbps 的一段 30 秒鋼琴片段完成；完整樂章測試提早停止。",
+      "evidence": "2026-11-28 測試：990 kbps 下，一次 30 秒片段送完 5,626 包；兩次完整錄音試播均排程逾時。",
       "walkthrough": {
-        "title": "同一副耳機，三種不同的成功條件",
+        "title": "即時封包排程與逾時分析",
         "steps": [
           [
-            "先拿掉無線這個變數",
-            "主分支的離線里程碑讀取立體聲 WAV，使用 AOSP／Sony 的 libldac 編碼。產生音框能先檢查輸入與編碼整合，不需要假設藍牙傳輸已可用。"
+            "媒體時鐘",
+            "96 kHz 測試的主要區段每包涵蓋 512 個取樣影格，對應約 5.33 ms 的傳送間隔。預定時間依取樣數推進，不以每次寫入返回的時間重新起算。"
           ],
           [
-            "再把音框送給真耳機",
-            "開發分支把實驗傳輸放在隔離 Windows 虛擬機，透過筆電藍牙與 WH-1000XM6 試播。報告分別記下發送端讀到哪裡，以及聆聽者是否從兩耳聽到聲音。"
+            "寫入與喚醒延遲",
+            "同一執行緒處理藍牙寫入及下一包的期限檢查。寫入耗時或等待後未能及時獲得 CPU，都會壓縮下一包的餘裕；遲到超過 40 ms 時，該版本停止傳送。"
           ],
           [
-            "讓較長曲目揭露時間問題",
-            "在一次排程調整後的試播中，30 秒片段以 990 kbps 完成，聆聽者未察覺中斷。完整樂章的測試仍提早停止，因此下一個問題是長時間的發送節奏，而非把短片段重播一次就算驗收。"
+            "追蹤判讀",
+            "既有 WPR 追蹤觀察到播放執行緒處於就緒但未執行的狀態。紀錄未將排程事件與每個封包逐一對時，不能把逾時歸因於特定主機程序。"
           ]
         ],
-        "takeaway": "離線音框、發送紀錄和人的聽感是三種證據。分開記錄，才知道該回頭查編碼、排程，還是耳機端。"
+        "takeaway": "本次測試顯示此組態可短時送出 990 kbps 音訊，但不保證能持續滿足封包期限。判讀穩定度需同時檢查截止時間、寫入耗時與停止原因。"
       }
     },
     "en": {
       "stage": "Bluetooth audio / public experiment",
-      "card": "Moves from offline WAV encoding to a real headset on an isolated Windows VM, investigating why a short excerpt finishes while a full movement stops early.",
+      "card": "Integrates PCM-to-LDAC encoding and Bluetooth media scheduling on Windows. WH-1000XM6 trial logs expose sender latency and deadline failures.",
       "output": "Offline encoder integration, experimental transport on the development branch and headset trial reports.",
-      "evidence": "November 28 public record: one 30-second piano excerpt completed at 990 kbps; the full-movement trials stopped early.",
+      "evidence": "28 Nov 2026: one 30-second run sent all 5,626 packets at 990 kbps. Both full-recording trials hit scheduling timeouts.",
       "walkthrough": {
-        "title": "One headset, three different meanings of success",
+        "title": "Media packet deadlines and timeout analysis",
         "steps": [
           [
-            "Remove the radio from the first test",
-            "The default branch reads stereo WAV input and uses the AOSP/Sony libldac encoder. Generating transport frames checks the input and encoder integration without assuming the radio path works."
+            "Media clock",
+            "In the main section of the 96 kHz trial, each packet spans 512 sample frames, giving an interval of about 5.33 ms. Deadlines advance by sample count rather than restarting after each write returns."
           ],
           [
-            "Put a real listener at the other end",
-            "The development branch tests transmission in an isolated Windows VM using the laptop radio and WH-1000XM6 headphones. The report records sender progress separately from whether the listener heard both channels."
+            "Write and wake latency",
+            "The same thread handles Bluetooth writes and checks the next deadline. A slow write or delayed wake consumes the next packet’s margin. This version stops transmission when lateness exceeds 40 ms."
           ],
           [
-            "Give timing errors a longer run",
-            "After a scheduling change, one 30-second excerpt finished at 990 kbps with no interruption perceived by the listener. The full-movement trials still ended early. Longer playback exposed a question a second short clip could not settle."
+            "Trace interpretation",
+            "An existing WPR trace shows the playback thread ready but waiting for CPU time. The trace is not synchronized to each packet, so it does not identify a particular host process as the cause."
           ]
         ],
-        "takeaway": "Encoded frames, sender logs and a listener's observations are distinct evidence. Keeping them separate narrows the next investigation to encoding, timing or the headset path."
+        "takeaway": "The tested configuration sustained 990 kbps for one short run but missed deadlines on longer material. Write duration, deadline lateness and termination reason distinguish timing failures from a successful send."
       }
     }
   },
