@@ -235,7 +235,7 @@
       "stage": "穿戴研究 / 系統整合",
       "card": "以 BLE 取回多台貼片的離線歷史，透過 Room 與待傳佇列分開管理手機端紀錄、裝置替換與雲端上傳。",
       "output": "貼片歷史擷取、Android 離線資料庫、背景同步與回執核對。",
-      "evidence": "本機軟體測試與既有手機升級保留紀錄；未使用受試者原始訊號。",
+      "evidence": "Android 測試畫面以合成資料呈現上次讀值與未設定部位的差異，另附本機軟體測試與手機升級後的資料保留結果。",
       "walkthrough": {
         "title": "裝置替換時保留資料來源",
         "steps": [
@@ -259,7 +259,7 @@
       "stage": "Wearables / system integration",
       "card": "Retrieves offline histories from several BLE patches. Room and a pending queue separate phone storage, sensor replacement and cloud upload.",
       "output": "Patch history retrieval, a local Android database, background sync and acknowledgement checks.",
-      "evidence": "Local test records and a separate phone upgrade retention check. No participant traces are shown.",
+      "evidence": "An Android screenshot uses synthetic data to distinguish a previous reading from an unassigned site. Local tests and data retention after a phone app upgrade are documented separately.",
       "walkthrough": {
         "title": "Preserving provenance during patch replacement",
         "steps": [
@@ -290,7 +290,7 @@
       "stage": "數位 IC / 佈線後驗證",
       "card": "在 ARM64 平台完成 4 位元計數器的 RTL 合成、擺放與繞線，交叉檢查網表功能、GDSII 幾何和九角落時序。",
       "output": "SKY130HD 標準元件實作、GDSII 與佈線後檢查摘要。",
-      "evidence": "三種功能模型各通過 42 項檢查；附 DRC、LVS 及 OpenSTA 既有結果。",
+      "evidence": "三種功能模型各通過 42 項檢查。從 KLayout 佈線全圖與電源網局部圖，對照 DRC、LVS 結果與九組 OpenSTA 時序餘裕。",
       "walkthrough": {
         "title": "從幾何一致性追到電路連接",
         "steps": [
@@ -314,7 +314,7 @@
       "stage": "Digital IC / post-route verification",
       "card": "Implemented a four-bit counter on ARM64 with the SKY130HD library and cross-checked functional netlists, GDSII geometry and timing at nine corners.",
       "output": "SKY130HD implementation, GDSII generation and a post-route verification summary.",
-      "evidence": "Each of three models passed 42 functional checks. The page reports archived DRC, LVS and OpenSTA results.",
+      "evidence": "Each of three models passed 42 functional checks. KLayout views show the routing and power grid alongside DRC and LVS results and an OpenSTA chart covering nine timing corners.",
       "walkthrough": {
         "title": "Checking geometry and circuit connectivity",
         "steps": [

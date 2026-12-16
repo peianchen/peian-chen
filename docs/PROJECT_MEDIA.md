@@ -27,10 +27,14 @@ Only source images that remain useful and readable at page size are included.
 | RPM Orientation Lab | Six unit-sphere orientation plots | Every 100th simulated sample; direction rather than acceleration magnitude; speed ranges differ across modes |
 | GaN Microchannel Cooling | EPC2206 LTspice and Python isothermal curves | 64 of 384 operating points at ID = 3 A, not a liquid-cooling or self-heating measurement |
 | Open LDAC Windows | Sender progress for seven archived trials | Plotted from source frames read; includes the no-start and timeouts, not a receiver-side metric |
+| ThermoPatch V2 | Isolated Android QA overview | Synthetic data for one configured site; a retained reading is distinct from an unassigned site |
+| SKY130 Counter | KLayout metal and via plan view | Full 80 by 80 micrometre layout, not a die photograph |
+| SKY130 Counter | KLayout 2.5D power grid detail | Via arrays connect five metal layers; this is not an IR drop analysis |
+| SKY130 Counter | Post-route OpenSTA chart | Worst setup and hold slack per corner at 20 ns, plotted from the archived report |
 
-There are twenty selected images across eighteen projects. The photographs and
+There are twenty-four selected images across twenty projects. The photographs and
 screenshots retain their source pixels; the dashboard uses a crop of the summary and chart.
-The BMC and LDAC plots present stored records rather than new trials.
+The BMC, LDAC and SKY130 plots present stored records rather than new trials.
 Three of the four images from the earlier Office review are byte-for-byte
 copies. The camera-platform JPEG contained GPS metadata: its EXIF/XMP/IPTC/comment
 segments were removed without re-encoding the JPEG scan. Decoded pixel equality
@@ -38,7 +42,7 @@ was checked against the source. No GPS metadata is published in that asset.
 
 `content/media-sources.json` records source labels, slide/document context and
 published SHA-256 hashes. It additionally records source hashes for
-metadata-cleaned images and the archived BMC waveform. Full local paths, extracted contact sheets, review manifests
+metadata-cleaned images and the archived inputs to the plots. Full local paths, extracted contact sheets, review manifests
 and complete research documents remain outside the published repository.
 
 ## Deeper Office review
@@ -90,8 +94,8 @@ time scale is not the default 500 ms hardware configuration.
 
 ## Remaining image gaps
 
-Four pages have no selected photograph or screenshot: ThermoPatch V2, SKY130 Counter,
-nRF54L15/MLX90614 and Taipei Bus Live. Their purpose, architecture, workflow, results, analysis and scope
+Two pages have no selected photograph or screenshot: nRF54L15/MLX90614 and
+Taipei Bus Live. Their purpose, architecture, workflow, results, analysis and scope
 remain available in both languages. nRF54 candidates were mainly dense wiring,
 very long UI captures, stale companion-app states and later CAD candidates that
 do not match the documented public firmware revision. No suitable own-project

@@ -172,5 +172,40 @@
     "sha256": "832efbcbb9c1bc3d942dc1c592ca5d68233f4eb94a9182c0e8114ed175207538",
     "source_sha256": "56f3c4601fbf636d1b7de3f140a50b7357581329f9acae496046b67c33385729",
     "source_url": "https://github.com/peianchen/open-ldac-windows/blob/native-transport-m1/docs/validation/xm6-scheduler-piano-2026-11-28.json"
+  },
+  {
+    "asset": "img/evidence/thermopatch-v2-qa-overview.png",
+    "project": "thermopatch-v2",
+    "kind": "interface",
+    "source_label": "Android isolated QA / qa-overview-verified.png",
+    "source_context": "Synthetic overview from the isolated QA build, 28 Oct 2026. One configured site. Separate from team app upgrade checks and BLE acquisition.",
+    "sha256": "0984d4f01045a4adf5d3f56f4bc234cd2e8ef657bffc10468c08794551e25775"
+  },
+  {
+    "asset": "img/evidence/sky130-routing.png",
+    "project": "sky130-counter",
+    "kind": "analysis",
+    "source_label": "KLayout / counter4-2d.png",
+    "source_context": "Full 80 by 80 micrometre metal and via view from the SKY130 counter layout. PNG text chunks removed without changing the image data.",
+    "sha256": "89952e990a1d20ac5a501dae17920665b5e9fa6905bbe471c902327e794037b9",
+    "source_sha256": "0dd089bee3431c2bd50fb9f07358556de41c6a4927f06afdd3c539133fb1ea68",
+    "metadata_removed": true
+  },
+  {
+    "asset": "img/evidence/sky130-power-stack.png",
+    "project": "sky130-counter",
+    "kind": "analysis",
+    "source_label": "KLayout / counter4-25d-full-stack.png",
+    "source_context": "Local power grid detail from the same layout. KLayout 2.5D view of Metal1 through Metal5 and the connecting via arrays.",
+    "sha256": "22679fe08d0bcc1755c5c0d56101707827d7d314a98f966532df7bd1e9664d4b"
+  },
+  {
+    "asset": "img/evidence/sky130-post-route-slack.png",
+    "project": "sky130-counter",
+    "kind": "analysis",
+    "source_label": "Post-route OpenSTA / summary.rpt",
+    "source_context": "Plotted from the archived worst setup and hold slack per corner (ns) at a 20 ns clock period. Three PVT conditions and three RC corners. No new timing run or silicon measurement.",
+    "sha256": "51f624d0540d3cac63e2608142d96e6a8989d250e3ba56e174a996a2314a570f",
+    "source_sha256": "d2a18da59b3b083a008fa45e3b1737aec8d807edcdb27aa2321ff03d420bc807"
   }
 ]

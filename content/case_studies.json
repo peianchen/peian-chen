@@ -3328,7 +3328,22 @@
     ],
     "group": "research",
     "branch": null,
-    "gallery": [],
+    "gallery": [
+      {
+        "src": "img/evidence/thermopatch-v2-qa-overview.png",
+        "width": 1080,
+        "height": 2220,
+        "kind": "interface",
+        "zh": {
+          "title": "貼片總覽：上次讀值與未設定部位",
+          "caption": "這張 Android 測試畫面使用合成資料。頭部卡片保留 10 分鐘前的 36.00 °C，並標示「上次資料」與「待更新」；胸部尚未設定，因此不顯示數值。使用者可以分辨資料尚未更新，還是該部位尚未配置貼片。六個欄位不代表六台裝置同步量測。"
+        },
+        "en": {
+          "title": "Patch overview: last reading vs. unassigned site",
+          "caption": "In this Android QA screen with synthetic data, the head card retains a 36.00 °C reading from ten minutes earlier and flags it as awaiting an update. The chest card has no assigned patch and shows no value. This distinction keeps an old reading from looking live. The six slots do not imply simultaneous acquisition from six devices."
+        }
+      }
+    ],
     "sources": [],
     "zh": {
       "title": "多貼片離線記錄與 Android 斷線續傳",
@@ -3400,7 +3415,7 @@
       ],
       "limits": "本頁介紹研究版本的設計及既有檢查。未開放程式、帳號或量測資料。軟體測試不等於長期配戴、溫度精度或正式雲端驗收。",
       "caption": "記錄與同步流程示意。貼片取回與伺服器確認各有自己的進度。",
-      "source_note": "依 Android 團隊版 1.2.0 的資料保留紀錄、2026-11-18 本機驗收摘要及 R2 開發說明整理。"
+      "source_note": "畫面取自 2026-10-28 的隔離測試版，使用合成資料。軟體驗證另依 Android 團隊版 1.2.0 的資料保留紀錄、2026-11-18 本機驗收摘要及 R2 開發說明整理。"
     },
     "en": {
       "title": "Offline logging and resumable sync for multiple wearable patches",
@@ -3472,7 +3487,7 @@
       ],
       "limits": "This research overview excludes implementation files, accounts and recordings. Software checks do not establish long-term wear performance, temperature accuracy or production cloud acceptance.",
       "caption": "Logging and synchronization flow. Device retrieval and server acknowledgement have separate progress markers.",
-      "source_note": "Based on Android team build 1.2.0 upgrade records, the local verification summary dated 18 Nov 2026 and R2 development notes."
+      "source_note": "The screenshot comes from the isolated QA build with synthetic data on 28 Oct 2026. Separate engineering records include Android team build 1.2.0 upgrade checks, the local verification summary dated 18 Nov 2026 and R2 development notes."
     }
   },
   {
@@ -3489,7 +3504,50 @@
     ],
     "group": "engineering",
     "branch": null,
-    "gallery": [],
+    "gallery": [
+      {
+        "src": "img/evidence/sky130-routing.png",
+        "width": 1200,
+        "height": 1200,
+        "kind": "analysis",
+        "zh": {
+          "title": "4 位元計數器的金屬層佈線全圖",
+          "caption": "KLayout 俯視圖顯示 80 × 80 µm 版圖的金屬走線與層間導通孔。沿著較寬的電源幹線，可以看到它們如何跨越規則排列的水平軌道。右側較密集的細線則是局部訊號互連。左下角比例尺為 10 µm。"
+        },
+        "en": {
+          "title": "Metal routing across the 4-bit counter",
+          "caption": "This KLayout plan view shows metal tracks and vias across the 80 × 80 µm layout. Wide power straps cross the regular horizontal rails, while finer local signal routes cluster on the right. The scale bar at lower left represents 10 µm."
+        }
+      },
+      {
+        "src": "img/evidence/sky130-power-stack.png",
+        "width": 1050,
+        "height": 830,
+        "kind": "analysis",
+        "zh": {
+          "title": "電源網局部：從 Metal5 到 Metal1",
+          "caption": "從最上方的 Metal5 寬電源線往下看，兩組堆疊的導通孔陣列透過中間金屬層，連到下方的 Metal1 軌道。這張 KLayout 2.5D 視圖用來辨認層間連接，不能據此判斷電源壓降。"
+        },
+        "en": {
+          "title": "Power grid detail: from Metal5 to Metal1",
+          "caption": "Follow the wide Metal5 strap at the top down through two stacks of via arrays and intermediate metal layers to the Metal1 rails below. This KLayout 2.5D view shows how the layers connect, not the voltage drop across the grid."
+        }
+      },
+      {
+        "src": "img/evidence/sky130-post-route-slack.png",
+        "width": 1800,
+        "height": 1080,
+        "kind": "analysis",
+        "zh": {
+          "title": "佈線後時序：九組條件下的 setup 與 hold 餘裕",
+          "caption": "OpenSTA 以 20 ns 時脈週期分析三組製程、電壓、溫度條件與三組互連 RC，九組皆無 setup 或 hold 違規。橘色菱形標出各欄最小餘裕：setup 為 +13.5726 ns（SS、100 °C、1.60 V、RC MAX），hold 為 +0.1210 ns（FF、−40 °C、1.95 V、RC MIN）。兩欄刻度不同，請比較數值而非點的位置。"
+        },
+        "en": {
+          "title": "Post-route setup and hold slack across nine corners",
+          "caption": "OpenSTA combined three process, voltage and temperature conditions with three interconnect RC corners. All nine met setup and hold constraints at a 20 ns clock period. Orange diamonds mark the minima: +13.5726 ns for setup (SS, 100 °C, 1.60 V, RC MAX) and +0.1210 ns for hold (FF, −40 °C, 1.95 V, RC MIN). The columns use different scales; compare the numbers, not the dot positions."
+        }
+      }
+    ],
     "sources": [],
     "zh": {
       "title": "SKY130 數位電路：從 RTL 到版圖驗證",
@@ -3561,7 +3619,7 @@
       ],
       "limits": "完成的是設計工具流程，未流片。50 MHz 是此次約束目標，不是實測最高頻率；規則檢查限於這次啟用的項目。",
       "caption": "數位設計與驗證流程示意；不含版圖檔、網表或硬體描述原始碼。",
-      "source_note": "依既有 LibreLane 3.0.17、SKY130A 設計與驗證摘要整理。"
+      "source_note": "兩張 KLayout 視圖來自同一份 SKY130A 計數器版圖。時序圖依 LibreLane 3.0.17 流程留存的 OpenSTA 佈線後報告重繪，並非晶片實測。"
     },
     "en": {
       "title": "SKY130 digital design from RTL to layout verification",
@@ -3633,7 +3691,7 @@
       ],
       "limits": "This is a design flow, not fabricated silicon. The 50 MHz clock is a constraint, not a measured maximum. DRC results apply only to the enabled checks.",
       "caption": "Design and verification flow only. No layout files, netlists or HDL source are distributed.",
-      "source_note": "Based on the archived LibreLane 3.0.17 and SKY130A implementation and verification summary."
+      "source_note": "Both KLayout views use the same SKY130A counter layout. The timing chart plots the archived post-route OpenSTA report from the LibreLane 3.0.17 flow, not measurements from fabricated silicon."
     }
   },
   {

@@ -296,7 +296,7 @@
         <article class="project-card reveal" id="thermopatch-v2" data-category="research embedded bio wearables">
           <div class="project-card__top"><span class="project-number">18</span><lumen-badge class="project-state" variant="outline">研究概要</lumen-badge></div>
           <div><p class="project-domain">OFFLINE WEARABLE SYSTEMS</p><h3>ThermoPatch V2</h3><p>以 BLE 取回多台貼片的離線歷史，透過 Room 與待傳佇列分開管理手機端紀錄、裝置替換與雲端上傳。</p></div>
-          <p class="project-proof"><strong>可看內容</strong>本機軟體測試與既有手機升級保留紀錄；未使用受試者原始訊號。</p>
+          <p class="project-proof"><strong>可看內容</strong>Android 測試畫面以合成資料呈現上次讀值與未設定部位的差異，另附本機軟體測試與手機升級後的資料保留結果。</p>
           <ul class="tag-list"><li>Android</li><li>Room</li><li>BLE</li><li>Zephyr</li></ul>
           <a class="focus-link" href="./projects/thermopatch-v2/#engineering">回執遺失與重複上傳 <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>目的、實作與使用範圍</summary><dl><div><dt>目的</dt><dd>貼片離線保存溫度歷史，手機重連後接續同步。</dd></div><div><dt>實作</dt><dd>依裝置保存 BLE 讀取位置，以 Room 維持記錄與待傳狀態。</dd></div><div><dt>範圍</dt><dd>軟體回歸、升級保留與 R2 感測開發分開記錄。</dd></div></dl></details>
@@ -305,7 +305,7 @@
         <article class="project-card reveal" id="sky130-counter" data-category="research digital">
           <div class="project-card__top"><span class="project-number">19</span><lumen-badge class="project-state" variant="outline">研究概要</lumen-badge></div>
           <div><p class="project-domain">DIGITAL IC DESIGN</p><h3>SKY130 數位 IC 設計</h3><p>在 ARM64 平台完成 4 位元計數器的 RTL 合成、擺放與繞線，交叉檢查網表功能、GDSII 幾何和九角落時序。</p></div>
-          <p class="project-proof"><strong>可看內容</strong>三種功能模型各通過 42 項檢查；附 DRC、LVS 及 OpenSTA 既有結果。</p>
+          <p class="project-proof"><strong>可看內容</strong>三種功能模型各通過 42 項檢查。從 KLayout 佈線全圖與電源網局部圖，對照 DRC、LVS 結果與九組 OpenSTA 時序餘裕。</p>
           <ul class="tag-list"><li>Verilog</li><li>LibreLane</li><li>KLayout</li><li>OpenSTA</li></ul>
           <a class="focus-link" href="./projects/sky130-counter/#engineering">全設計與暫存器回授路徑 <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>目的、實作與使用範圍</summary><dl><div><dt>目的</dt><dd>比較 RTL、合成後和佈線後電路。</dd></div><div><dt>實作</dt><dd>以 LibreLane 產生 GDSII，執行幾何、連接與靜態時序檢查。</dd></div><div><dt>範圍</dt><dd>20 ns 為設計約束；沒有流片或晶片量測。</dd></div></dl></details>
