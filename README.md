@@ -34,7 +34,7 @@ Live site: <https://peianchen.github.io/peian-chen/>
 
 All homepage projects have independent Chinese and English pages, with architecture diagrams, purpose, workflows, results, analysis, source links and limitations. Selected original result images include clear captions and full-size links. The three featured systems remain:
 
-- [ThermoPatch](https://peianchen.github.io/peian-chen/en/projects/thermopatch/)
+- [PressiBLE](https://peianchen.github.io/peian-chen/en/projects/pressible/)
 - [SpaceCellCam](https://peianchen.github.io/peian-chen/en/projects/spacecellcam/)
 - [Space Microfluidic Payload](https://peianchen.github.io/peian-chen/en/projects/space-payload/)
 

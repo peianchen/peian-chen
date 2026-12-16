@@ -61,19 +61,18 @@
     <section class="hero section-shell" aria-labelledby="hero-title">
       <div class="hero-copy reveal">
         <div class="eyebrow"><span class="status-dot"></span> ENGINEERING PORTFOLIO <span id="taipei-time">UTC+08:00</span></div>
-        <p class="hero-kicker">WEARABLE DEVICES / SPACE RESEARCH SYSTEMS</p>
-        <h1 id="hero-title">Wearable sensing.<br><span>Space research.</span></h1>
-        <p class="hero-lead">I am Pei An Chen, an Electrical Engineering Ph.D. student at NYCU. My research centers on wearable devices and systems for space biomedical experiments, connecting sensing hardware, low-power firmware, applications and experimental data.</p>
-        <p class="hero-note">Wearable devices · Space biomedical experiments · Hardware-software integration</p>
+        <p class="hero-kicker">PEI AN CHEN   /   ELECTRICAL ENGINEERING, NYCU</p>
+        <h1 id="hero-title">Wearable sensing<br><span>and space systems</span></h1>
+        <p class="hero-lead">I’m Pei An Chen, a Ph.D. student at NYCU. I build wearable temperature and sweat-pressure systems, along with ground prototypes for imaging and microfluidic control in space experiments. I work across electronics, firmware and analysis to trace each reading to its device, time and test conditions.</p>
         <div class="hero-actions">
-          <a class="button button--primary" href="#featured">EXPLORE SELECTED WORK <span aria-hidden="true">↘</span></a>
-          <a class="button button--ghost" href="https://github.com/peianchen" target="_blank" rel="noreferrer">GitHub / peianchen</a>
+          <a class="button button--primary" href="#featured">Selected work <span aria-hidden="true">↓</span></a>
+          <a class="button button--ghost" href="#projects">Browse projects</a>
         </div>
-        <dl class="hero-stats" aria-label="Website topics">
-          <div><dt>BUILD</dt><dd>DEVICES + SOFTWARE</dd></div>
-          <div><dt>STUDY</dt><dd>MODELS + ALGORITHMS</dd></div>
-          <div><dt>RECORD</dt><dd>METHODS + RESULTS</dd></div>
-        </dl>
+        <nav class="research-jumps" aria-label="Browse by field">
+          <a href="?filter=wearables#projects">Wearables ↗</a>
+          <a href="?filter=space#projects">Space systems ↗</a>
+          <a href="?filter=digital#projects">IC &amp; FPGA ↗</a>
+        </nav>
       </div>
 
       <div class="hero-visual reveal" data-delay="1">
@@ -84,23 +83,18 @@
           <div class="portrait-caption"><span>PROFILE</span><strong>PEI AN CHEN</strong></div>
         </div>
         <a class="portrait-full" href="../img/peian-chen-campus-2026.jpg" target="_blank" rel="noreferrer">View full campus photo <span aria-hidden="true">↗</span></a>
-        <div class="telemetry-card telemetry-card--a"><span>CORE</span><strong>EMBEDDED</strong><small>nRF / ESP32 / Zephyr</small></div>
-        <div class="telemetry-card telemetry-card--b"><span>LINK</span><strong>BLE + CLOUD</strong><small>Android / Firebase</small></div>
+        <a class="profile-source" href="https://github.com/peianchen" target="_blank" rel="noreferrer">GitHub / peianchen ↗</a>
       </div>
     </section>
 
-    <section class="signal-strip" aria-label="Technology stack">
-      <div class="signal-strip__track">
-        <span>VERILOG</span><i></i><span>ZEPHYR</span><i></i><span>NORDIC nRF</span><i></i><span>ESP32</span><i></i><span>KOTLIN</span><i></i><span>JETPACK COMPOSE</span><i></i><span>PYTHON</span><i></i><span>FIREBASE</span><i></i><span>QUARTUS</span><i></i><span>MICROFLUIDICS</span>
-      </div>
-    </section>
+
 
     <section id="featured" class="featured-work section-shell" aria-labelledby="featured-title">
-      <div class="section-heading"><p class="section-index">01 / SELECTED WORK</p><h2 id="featured-title">From wearable devices<br>to space experiment systems.</h2><p>Explore devices, workflows and results across two research directions: connected sensor patches, experimental imaging and microfluidic payload integration.</p></div>
+      <div class="section-heading"><p class="section-index">01 / SELECTED WORK</p><h2 id="featured-title">Devices and experimental platforms</h2></div>
       <div class="featured-grid">
-        <lumen-card class="featured-surface" variant="default"><a class="featured-card" href="./projects/thermopatch/"><img src="../img/projects/thermopatch.svg" width="1200" height="450" loading="lazy" alt="ThermoPatch: sensor patches, BLE, Android and Firebase"><div class="featured-card__copy"><small>01 / CONNECTED SENSING</small><h3>ThermoPatch</h3><p>How can multiple BLE sensor patches share a clear monitoring and maintenance workflow?</p><strong>READ CASE STUDY →</strong></div></a></lumen-card>
-        <lumen-card class="featured-surface" variant="default"><a class="featured-card" href="./projects/spacecellcam/"><img src="../img/projects/spacecellcam.svg" width="1200" height="450" loading="lazy" alt="SpaceCellCam: lighting, focus, capture and storage"><div class="featured-card__copy"><small>02 / EXPERIMENTAL IMAGING</small><h3>SpaceCellCam</h3><p>How should lighting, focus, memory and SD writes fit into a repeatable capture cycle?</p><strong>READ CASE STUDY →</strong></div></a></lumen-card>
-        <lumen-card class="featured-surface" variant="default"><a class="featured-card" href="./projects/space-payload/"><img src="../img/projects/space-payload.svg" width="1200" height="450" loading="lazy" alt="Space microfluidic payload: experiment chamber, fluid control, sensing and records"><div class="featured-card__copy"><small>03 / SPACE MICROFLUIDICS</small><h3>Space Microfluidic Payload</h3><p>How can microfluidics, sensing and control form a ground research prototype with a defined operating sequence?</p><strong>READ CASE STUDY →</strong></div></a></lumen-card>
+        <lumen-card class="featured-surface" variant="default"><a class="featured-card" href="./projects/pressible/"><img src="../img/evidence/pressible-archived-electronics.jpg" width="1893" height="1420" loading="lazy" decoding="async" alt="Electronics, battery and mounts inside the pressure prototype"><div class="featured-card__copy"><small>01 / WEARABLE SENSING</small><h3>PressiBLE</h3><p>The nRF52840 records pressure-related signals with temperature and baseline context. Compare baseline offsets with changes in sensitivity.</p><strong>Technical overview →</strong></div></a></lumen-card>
+        <lumen-card class="featured-surface" variant="default"><a class="featured-card" href="./projects/spacecellcam/"><img src="../img/evidence/spacecellcam-archived-integration.jpg" width="4000" height="3000" loading="lazy" decoding="async" alt="Archived camera installation on the rotating platform"><div class="featured-card__copy"><small>02 / EXPERIMENTAL IMAGING</small><h3>SpaceCellCam</h3><p>An archived platform installation and a breakdown of focus reuse, image buffering and SD write latency in the ESP32-S3 capture cycle.</p><strong>Technical overview →</strong></div></a></lumen-card>
+        <lumen-card class="featured-surface" variant="default"><a class="featured-card" href="./projects/space-payload/"><img src="../img/evidence/payload-ground-valve-manifold.jpg" width="2009" height="1506" loading="lazy" decoding="async" alt="Valve manifold and fluid connections on the ground prototype"><div class="featured-card__copy"><small>03 / SPACE MICROFLUIDICS</small><h3>Microfluidic payload</h3><p>The ground prototype links valve commands to physical connections. Electrical output, fluid response and logging have separate verification criteria.</p><strong>Technical overview →</strong></div></a></lumen-card>
       </div>
     </section>
 
@@ -114,205 +108,246 @@
         <div><input id="project-search" type="search" placeholder="Search BLE, FPGA, imaging, algorithms…" autocomplete="off" aria-controls="project-grid"><button class="search-clear" type="button" hidden>Clear search</button></div>
       </div>
       <div class="project-toolbar reveal" role="group" aria-label="Filter projects by category">
-        <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">ALL SYSTEMS</button>
-        <button class="filter-button" type="button" data-filter="bio" aria-pressed="false">BIOSENSING</button>
-        <button class="filter-button" type="button" data-filter="embedded" aria-pressed="false">EMBEDDED</button>
+        <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-button" type="button" data-filter="wearables" aria-pressed="false">Wearables</button>
+        <button class="filter-button" type="button" data-filter="space" aria-pressed="false">Space</button>
+        <button class="filter-button" type="button" data-filter="digital" aria-pressed="false">IC &amp; FPGA</button>
+        <button class="filter-button" type="button" data-filter="bio" aria-pressed="false">Biosensing</button>
+        <button class="filter-button" type="button" data-filter="embedded" aria-pressed="false">Embedded</button>
         <button class="filter-button" type="button" data-filter="fpga" aria-pressed="false">FPGA</button>
-        <button class="filter-button" type="button" data-filter="imaging" aria-pressed="false">AI / IMAGING</button>
-        <button class="filter-button" type="button" data-filter="algorithms" aria-pressed="false">ALGORITHMS</button>
-        <button class="filter-button" type="button" data-filter="web" aria-pressed="false">WEB / DATA</button>
-        <button class="filter-button" type="button" data-filter="research" aria-pressed="false">RESEARCH</button>
+        <button class="filter-button" type="button" data-filter="imaging" aria-pressed="false">Imaging &amp; AI</button>
+        <button class="filter-button" type="button" data-filter="algorithms" aria-pressed="false">Algorithms</button>
+        <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web &amp; data</button>
+        <button class="filter-button" type="button" data-filter="research" aria-pressed="false">Research</button>
       </div>
 
-      <p class="project-reading-note">Start with each card's implementation and evidence, then open the full page for result images, a technical walkthrough and analysis. Public source links lead to GitHub; private research shows reviewed material only.</p>
+      <p class="filter-result" role="status" aria-live="polite" aria-atomic="true">Matching projects: <span id="visible-count">22</span></p>
       <div class="project-grid" id="project-grid">
 <h3 class="catalog-heading" id="engineering-work">Engineering &amp; research systems</h3>
-        <article class="project-card project-card--feature reveal" data-category="bio embedded">
-          <div class="project-card__top"><span class="project-number">P.01</span><lumen-badge class="project-state" variant="outline">PUBLIC / ANDROID</lumen-badge></div>
+        <article class="project-card project-card--feature reveal" data-category="bio embedded wearables">
+          <div class="project-card__top"><span class="project-number">01</span><lumen-badge class="project-state" variant="outline">PUBLIC / ANDROID</lumen-badge></div>
           <div><p class="project-domain">WEARABLE BIOSENSING</p><h3>ThermoPatch</h3><p>Maps BLE temperature sensors to six body locations, shows readings and connection state on Android, and connects Firebase records with device-specific DFU workflows.</p></div>
           <p class="project-proof"><strong>Evidence</strong>Archived app screen and v1.0.1 checks. One populated location does not establish simultaneous six-point acquisition.</p>
           <ul class="tag-list"><li>Kotlin</li><li>BLE</li><li>Firebase</li><li>nRF52840</li></ul>
+          <a class="focus-link" href="./projects/thermopatch/#engineering">Temperature freshness by body site <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Observe temperature at multiple body locations and maintain sensing patches from a phone.</dd></div><div><dt>Approach</dt><dd>Jetpack Compose, ViewModels, and a BLE client manage device state and readings. Nordic DFU requires explicit target-device selection before an update.</dd></div><div><dt>Scope</dt><dd>The public version includes live readings, body-location mapping, and updates. Long-term history and firmware-version compatibility checks remain limited. Research use, not diagnosis.</dd></div></dl></details>
           <a class="project-link" href="https://github.com/peianchen/ThermoPatch" target="_blank" rel="noreferrer" aria-label="View ThermoPatch on GitHub">VIEW SOURCE <span>↗</span></a>
         <a class="project-link" href="./projects/thermopatch/">READ CASE STUDY →</a>
         </article>
-        <article class="project-card reveal" data-category="research embedded" data-delay="1">
-          <div class="project-card__top"><span class="project-number">P.02</span><lumen-badge class="project-state" variant="outline">PUBLIC / IMAGING</lumen-badge></div>
+        <article class="project-card reveal" data-category="research embedded space" data-delay="1">
+          <div class="project-card__top"><span class="project-number">02</span><lumen-badge class="project-state" variant="outline">PUBLIC / IMAGING</lumen-badge></div>
           <div><p class="project-domain">BIOLOGICAL IMAGING</p><h3>SpaceCellCam</h3><p>Schedules QSXGA JPEG capture with an ESP32-S3 and OV5640, coordinating illumination, first-frame focus locking, sensor standby and microSD storage.</p></div>
           <p class="project-proof"><strong>Evidence</strong>Public capture sequence and an archived integration photograph. The period is a setting, not a new endurance measurement.</p>
           <ul class="tag-list"><li>C++</li><li>ESP32-S3</li><li>OV5640</li><li>microSD</li></ul>
+          <a class="focus-link" href="./projects/spacecellcam/#engineering">Capture cadence and SD write latency <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Record biological experiments while reducing repeated autofocus and extended illumination.</dd></div><div><dt>Approach</dt><dd>Reuse the initial focus lock, copy JPEG data to PSRAM, release the frame buffer, and enter camera standby before writing a temporary file, renaming it, and checking its size.</dd></div><div><dt>Scope</dt><dd>The public core is capture and storage firmware. Focus, heat, and power behavior depend on the actual optical setup; no completed flight or environmental qualification is claimed.</dd></div></dl></details>
           <a class="project-link" href="https://github.com/peianchen/SpaceCellCam" target="_blank" rel="noreferrer" aria-label="View SpaceCellCam on GitHub">VIEW SOURCE <span>↗</span></a>
         <a class="project-link" href="./projects/spacecellcam/">READ CASE STUDY →</a>
         </article>
-        <article class="project-card reveal" data-category="fpga" data-delay="2">
-          <div class="project-card__top"><span class="project-number">P.03</span><lumen-badge class="project-state" variant="outline">PUBLIC / RTL</lumen-badge></div>
+        <article class="project-card reveal" data-category="fpga space digital" data-delay="2">
+          <div class="project-card__top"><span class="project-number">03</span><lumen-badge class="project-state" variant="outline">PUBLIC / RTL</lumen-badge></div>
           <div><p class="project-domain">RELIABILITY LOGIC</p><h3>Space BMC Core</h3><p>Implements a parameterized Verilog heartbeat timeout monitor with a self-checking testbench for timeout, heartbeat clearing, explicit clearing and asynchronous reset.</p></div>
           <p class="project-proof"><strong>Evidence</strong>The saved simulation reports 15 checks and 0 errors. A Recovery FSM is not implemented.</p>
           <ul class="tag-list"><li>Verilog</li><li>Questa</li><li>DE10</li></ul>
+          <a class="focus-link" href="./projects/space-bmc/#engineering">Level sampling and stuck-high heartbeats <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Define heartbeat-loss timeouts in clock cycles as a foundation for system monitoring logic.</dd></div><div><dt>Approach</dt><dd>Latch the timeout output; reset, a sampled heartbeat, or clear_timeout clears it and restarts the interval. Run small-parameter, cycle-accurate automated checks in Questa.</dd></div><div><dt>Scope</dt><dd>The current milestone excludes recovery sequencing and a Recovery FSM. Functional simulation does not establish board operation, timing closure, or space-grade validation.</dd></div></dl></details>
           <a class="project-link" href="https://github.com/peianchen/Space-BMC-Core-SEMC" target="_blank" rel="noreferrer" aria-label="View Space BMC Core on GitHub">VIEW SOURCE <span>↗</span></a>
         <a class="project-link" href="./projects/space-bmc/">READ CASE STUDY →</a>
         </article>
-        <article class="project-card reveal" data-category="embedded bio">
-          <div class="project-card__top"><span class="project-number">P.04</span><lumen-badge class="project-state" variant="outline">PUBLIC / ZEPHYR</lumen-badge></div>
+        <article class="project-card reveal" data-category="embedded bio wearables">
+          <div class="project-card__top"><span class="project-number">04</span><lumen-badge class="project-state" variant="outline">PUBLIC / ZEPHYR</lumen-badge></div>
           <div><p class="project-domain">LOW-POWER SENSING</p><h3>nRF54L15 × MLX90614</h3><p>Reads MLX90614 object and ambient temperature in Zephyr and sends readings over BLE, combining a 60-second sampling interval with phone-triggered immediate sampling.</p></div>
           <p class="project-proof"><strong>Evidence</strong>The public README documents wiring, the GATT contract and immediate sampling, with a separate power-budget analysis.</p>
           <ul class="tag-list"><li>C</li><li>Zephyr</li><li>nRF54L15</li></ul>
+          <a class="focus-link" href="./projects/nrf54l15-mlx90614/#engineering">On-demand reads and sampling cadence <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Schedule intermittent sensing and low-power waiting while retaining phone connectivity and control.</dd></div><div><dt>Approach</dt><dd>Read ambient and object temperatures over I²C, expose BLE read/notify and measurement-control characteristics, and wait on semaphore timeouts. UART and diagnostic LEDs are disabled by default.</dd></div><div><dt>Scope</dt><dd>System ON idle retains BLE; this is not System OFF. Battery-life estimates, measured current, and measurement accuracy must be interpreted separately.</dd></div></dl></details>
           <a class="project-link" href="https://github.com/peianchen/nRF54L15_MLX90614" target="_blank" rel="noreferrer" aria-label="View nRF54L15 MLX90614 on GitHub">VIEW SOURCE <span>↗</span></a>
         <a class="project-link project-link--case" href="./projects/nrf54l15-mlx90614/">Explore the complete project →</a>
 
         </article>
-        <article class="project-card reveal" data-category="bio embedded" data-delay="2">
-          <div class="project-card__top"><span class="project-number">P.06</span><lumen-badge class="project-state" variant="outline">PUBLIC / WEAR OS</lumen-badge></div>
+        <article class="project-card reveal" data-category="bio embedded wearables" data-delay="2">
+          <div class="project-card__top"><span class="project-number">05</span><lumen-badge class="project-state" variant="outline">PUBLIC / WEAR OS</lumen-badge></div>
           <div><p class="project-domain">PHYSIOLOGICAL DATA</p><h3>Galaxy Watch Sensor Monitor</h3><p>Turns Samsung&#x27;s skin-temperature SDK into an operable watch app: start a measurement, receive one callback, stop the tracker and show readings or failure reasons.</p></div>
           <p class="project-proof"><strong>Evidence</strong>An archived screen shows 33.7 °C / 32.8 °C and Tracker stopped, not continuous monitoring or medical performance.</p>
           <ul class="tag-list"><li>Kotlin</li><li>Wear OS</li><li>Sensor SDK</li></ul>
+          <a class="focus-link" href="./projects/galaxy-watch/#engineering">Late callbacks after a timeout <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Provide a watch-side measurement workflow with visible readings, callbacks, and errors.</dd></div><div><dt>Approach</dt><dd>Start an on-demand tracker on request, stop after one callback, and update the display. Green/red/infrared PPG interfaces remain present but disabled by default.</dd></div><div><dt>Scope</dt><dd>The README targets Galaxy Watch6 or newer physical devices. The SDK AAR, permissions, and platform policy requirements must be satisfied separately. Not for medical diagnosis.</dd></div></dl></details>
           <a class="project-link" href="https://github.com/peianchen/GalaxyWatchSensorMonitor" target="_blank" rel="noreferrer" aria-label="View Galaxy Watch Sensor Monitor on GitHub">VIEW SOURCE <span>↗</span></a>
         <a class="project-link project-link--case" href="./projects/galaxy-watch/">Explore the complete project →</a>
 
         </article>
         <article class="project-card reveal" id="taipei-bus" data-category="web algorithms">
-          <div class="project-card__top"><span class="project-number">P.09</span><lumen-badge class="project-state" variant="outline">PUBLIC / BETA</lumen-badge></div>
+          <div class="project-card__top"><span class="project-number">06</span><lumen-badge class="project-state" variant="outline">PUBLIC / BETA</lumen-badge></div>
           <div><p class="project-domain">LIVE TRANSPORT DATA</p><h3>Taipei Bus Live</h3><p>Combines official vehicle, route and stop data into a searchable map with favorites and arrival estimates, distinguishing reported positions from animation estimates capped at 15 seconds.</p></div>
           <p class="project-proof"><strong>Evidence</strong>Source code, position-model documentation and a 61-test record for revision 6d9db5e.</p>
           <ul class="tag-list"><li>JavaScript</li><li>Node.js</li><li>MapLibre GL JS</li></ul>
+          <a class="focus-link" href="./projects/taipei-bus/#engineering">Ambiguity on overlapping routes <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Bring official vehicle snapshots, route geometry, and stops into an interactive map.</dd></div><div><dt>Approach</dt><dd>Share server caches and timeout handling, match vehicles to official BusShape geometry, and smoothly correct positions. Update changed map points with mobile cards and reduced-motion support.</dd></div><div><dt>Scope</dt><dd>Beta. Position extrapolation is capped at 15 seconds and depends on report age and matching confidence. Arrival estimates do not give an exact arrival time for the selected vehicle.</dd></div></dl></details>
           <a class="project-link" href="https://github.com/peianchen/taipei-bus-live" target="_blank" rel="noreferrer" aria-label="View Taipei Bus Live source and documentation">VIEW SOURCE <span aria-hidden="true">↗</span></a>
         <a class="project-link project-link--case" href="./projects/taipei-bus/">Explore the complete project →</a>
 
         </article>
         <article class="project-card reveal" data-category="embedded" id="open-ldac">
-          <div class="project-card__top"><span class="project-number">P.10</span><lumen-badge class="project-state" variant="outline">PUBLIC / EXPERIMENT</lumen-badge></div>
+          <div class="project-card__top"><span class="project-number">07</span><lumen-badge class="project-state" variant="outline">PUBLIC / EXPERIMENT</lumen-badge></div>
           <div><p class="project-domain">WIRELESS AUDIO</p><h3>Open LDAC Windows</h3><p>Integrates PCM-to-LDAC encoding and Bluetooth media scheduling on Windows. WH-1000XM6 trial logs expose sender latency and deadline failures.</p></div>
           <p class="project-proof"><strong>Evidence</strong>28 Nov 2026: one 30-second run sent all 5,626 packets at 990 kbps. Both full-recording trials hit scheduling timeouts.</p>
           <ul class="tag-list"><li>Windows</li><li>Bluetooth</li><li>LDAC</li></ul>
+          <a class="focus-link" href="./projects/open-ldac/#engineering">How a write consumes the next deadline <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Study LDAC encoding and real-time transmission on Windows Bluetooth.</dd></div><div><dt>Approach</dt><dd>The main branch encodes PCM WAV to LDAC frames; the experimental sender schedules packets by sample count and records lateness and termination reasons.</dd></div><div><dt>Scope</dt><dd>One WH-1000XM6 excerpt trial completed; both full-recording trials timed out. This is not an installable consumer audio endpoint.</dd></div></dl></details>
           <a class="project-link project-link--case" href="./projects/open-ldac/">Explore the complete project →</a>
         </article>
         <article class="project-card project-card--system reveal" data-category="research bio">
-          <div class="project-card__top"><span class="project-number">S.01</span><lumen-badge class="project-state" variant="outline">RESEARCH SYSTEM</lumen-badge></div>
+          <div class="project-card__top"><span class="project-number">08</span><lumen-badge class="project-state" variant="outline">RESEARCH SYSTEM</lumen-badge></div>
           <div><p class="project-domain">ELECTROCHEMISTRY</p><h3>ECsnap Electrochemical Instrument</h3><p>Integrates EmStat Pico chronoamperometry into a single-button instrument, coordinating stabilization, UART parsing, TFT feedback and microSD CSV records.</p></div>
           <p class="project-proof"><strong>Evidence</strong>Instrument prototype photograph and public engineering description, not a claim of completed concentration calibration.</p>
           <ul class="tag-list"><li>EmStat Pico</li><li>CA</li><li>SD Logging</li></ul>
+          <a class="focus-link" href="./projects/ecsnap/#engineering">Saving the final partial batch <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Make electrochemical current measurements easier to operate and record in a portable research instrument.</dd></div><div><dt>Approach</dt><dd>Parse MethodSCRIPT/UART responses in C/C++, use RAM-buffered batch writes and shared-SPI management to coordinate TFT and SD activity, and migrate the firmware from SAMD21 to nRF52840.</dd></div><div><dt>Scope</dt><dd>Research code is private. Current acquisition and concentration conversion are separate tasks; complete analyte calibration and diagnostic performance are not claimed.</dd></div></dl></details>
         <a class="project-link project-link--case" href="./projects/ecsnap/">Explore the complete project →</a>
 
         </article>
         <article class="project-card project-card--system reveal" data-category="research embedded" data-delay="1">
-          <div class="project-card__top"><span class="project-number">S.02</span><lumen-badge class="project-state" variant="outline">RESEARCH SYSTEM</lumen-badge></div>
+          <div class="project-card__top"><span class="project-number">09</span><lumen-badge class="project-state" variant="outline">RESEARCH SYSTEM</lumen-badge></div>
           <div><p class="project-domain">MICROFLUIDIC CONTROL</p><h3>Smart Stop-Flow</h3><p>Connects pump/valve sequencing, Android method setup, phone imaging and ROI analysis, retaining method snapshots, control events and media indexes for each experiment.</p></div>
           <p class="project-proof"><strong>Evidence</strong>An integrated hardware photograph is available. Flow, mixing ratio and actual stopping time still require wet calibration.</p>
           <ul class="tag-list"><li>Micropumps</li><li>Valves</li><li>Android</li></ul>
+          <a class="focus-link" href="./projects/stop-flow/#engineering">Event time versus frame time <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Align sample delivery, stop-flow observation, and stored records on one experimental timeline.</dd></div><div><dt>Approach</dt><dd>Use state machines for precharge, delivery, flushing, and fault stops. Android coordinates BLE/Serial, illumination, video, and frame analysis; Room stores method snapshots, events, and media indexes, alongside KiCad, SolidWorks, and COMSOL design inputs.</dd></div><div><dt>Scope</dt><dd>Private and in development. Flow, ratios, and physical stopping times require wet calibration. Awards for the biomimetic platform are not attributed to this project.</dd></div></dl></details>
         <a class="project-link project-link--case" href="./projects/stop-flow/">Explore the complete project →</a>
 
         </article>
-        <article class="project-card project-card--system reveal" data-category="research embedded" data-delay="2">
-          <div class="project-card__top"><span class="project-number">S.03</span><lumen-badge class="project-state" variant="outline">CONTROL SYSTEM</lumen-badge></div>
+        <article class="project-card project-card--system reveal" data-category="research embedded space" data-delay="2">
+          <div class="project-card__top"><span class="project-number">10</span><lumen-badge class="project-state" variant="outline">CONTROL SYSTEM</lumen-badge></div>
           <div><p class="project-domain">REDUCED-GRAVITY MOTION</p><h3>Dual-Axis Gravity Controller</h3><p>Runs rotation schedules using two feedback servos, speed estimation and feedforward/PID control, then analyzes time-averaged direction vectors without equating rotation with weightlessness.</p></div>
           <p class="project-proof"><strong>Evidence</strong>An archived running-mean simulation is shown. Its values are model outputs, not measurements of reduced physical gravity.</p>
           <ul class="tag-list"><li>ESP32-C3</li><li>Feedback 360</li><li>PID</li></ul>
+          <a class="focus-link" href="./projects/gravity-controller/#engineering">Speed estimation across angle wraparound <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Control dual-axis rotation for research involving time-averaged gravity-vector orientation.</dd></div><div><dt>Approach</dt><dd>Independently integrate motor feedback, angle/velocity estimation, PID/feedforward, scheduling, and startup zero checks. Microgravity and partial-gravity control are related versions, not separate duplicate achievements.</dd></div><div><dt>Scope</dt><dd>Research code is private. Rotation is not true weightlessness, and control settings do not establish measured gravity conditions.</dd></div></dl></details>
         <a class="project-link project-link--case" href="./projects/gravity-controller/">Explore the complete project →</a>
 
         </article>
-        <article class="project-card project-card--system reveal" id="pressible" data-category="research bio embedded">
-          <div class="project-card__top"><span class="project-number">S.04</span><lumen-badge class="project-state" variant="outline">RESEARCH / PRIVATE CODE</lumen-badge></div>
+        <article class="project-card project-card--system reveal" id="pressible" data-category="research bio embedded wearables">
+          <div class="project-card__top"><span class="project-number">11</span><lumen-badge class="project-state" variant="outline">RESEARCH / PRIVATE CODE</lumen-badge></div>
           <div><p class="project-domain">WEARABLE SWEAT PRESSURE</p><h3>PressiBLE Sweat-Pressure Platform</h3><p>Connects nRF52840 sensing, BLE, Android trends and CSV export, retaining pressure-related electrical signals and baselines for calibration and between-run comparisons.</p></div>
           <p class="project-proof"><strong>Evidence</strong>Archived electronics and a ver2 interface are shown as different versions, not one tested system.</p>
           <ul class="tag-list"><li>nRF52840</li><li>BLE</li><li>Android</li><li>Calibration</li></ul>
+          <a class="focus-link" href="./projects/pressible/#engineering">Baseline offset and pressure sensitivity <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Connect sweat-pressure-related measurements to an observable, exportable phone data workflow.</dd></div><div><dt>Approach</dt><dd>Independently develop sensing firmware, BLE control/data formats, timing, signal validity, and baseline normalization, with trends, Firebase, Nordic DFU, and optional Health Connect integration.</dd></div><div><dt>Scope</dt><dd>Code is private. Pressure categories require calibration for the patch, sweat, and test conditions; working communication does not establish sensing performance.</dd></div></dl></details>
         <a class="project-link project-link--case" href="./projects/pressible/">Explore the complete project →</a>
 
         </article>
-        <article class="project-card project-card--system reveal" id="space-payload" data-category="research embedded">
-          <div class="project-card__top"><span class="project-number">S.05</span><lumen-badge class="project-state" variant="outline">IN DEVELOPMENT</lumen-badge></div>
+        <article class="project-card project-card--system reveal" id="space-payload" data-category="research embedded space">
+          <div class="project-card__top"><span class="project-number">12</span><lumen-badge class="project-state" variant="outline">IN DEVELOPMENT</lumen-badge></div>
           <div><p class="project-domain">SPACE MICROFLUIDICS</p><h3>Space Microfluidic Payload</h3><p>Integrates sample-handling requirements, pump/valve sequences, fluid and electrical interfaces, and chip/mechanical CAD for space biology experiments. Public evidence covers ground prototypes.</p></div>
           <p class="project-proof"><strong>Evidence</strong>A ground-manifold photograph is public. Mission parameters and claims of flight qualification are excluded.</p>
           <ul class="tag-list"><li>System Interfaces</li><li>Fluid Sequencing</li><li>CAD</li></ul>
+          <a class="focus-link" href="./projects/space-payload/#engineering">Valve commands and connector mapping <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Separate ground preparation, sample containment, and mission-data requirements into a prototype design baseline.</dd></div><div><dt>Approach</dt><dd>Independently develop architecture/interface documents, fluid-control test code, chip/mechanical integration, and verification plans, distinguishing ground equipment from flight-side requirements by version.</dd></div><div><dt>Scope</dt><dd>Private and in development. No completed launch, orbital operation, or vibration/environmental qualification is claimed. Mission details and design parameters are not disclosed.</dd></div></dl></details>
         <a class="project-link project-link--case" href="./projects/space-payload/">Explore the complete project →</a>
 
         </article>
         <article class="project-card project-card--system reveal" id="bioimage-analysis" data-category="research imaging">
-          <div class="project-card__top"><span class="project-number">S.06</span><lumen-badge class="project-state" variant="outline">RESEARCH WORKFLOW</lumen-badge></div>
+          <div class="project-card__top"><span class="project-number">13</span><lumen-badge class="project-state" variant="outline">RESEARCH WORKFLOW</lumen-badge></div>
           <div><p class="project-domain">BIOLOGICAL IMAGE ANALYSIS</p><h3>Bioimage &amp; Motion Analysis</h3><p>Uses OpenCV preprocessing, segmentation and registration with a PyQt5 interface to connect source images, contours and quantitative outputs in one reviewable workflow.</p></div>
           <p class="project-proof"><strong>Evidence</strong>A plant-contour and area-annotation example, not a generalized accuracy claim across biological images.</p>
           <ul class="tag-list"><li>Python</li><li>OpenCV</li><li>PyQt5</li></ul>
+          <a class="focus-link" href="./projects/bioimage-analysis/#engineering">Scale errors in area measurements <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Organize experimental images, observe biological motion, and compare analysis outputs.</dd></div><div><dt>Approach</dt><dd>Connect preprocessing, segmentation, image registration, motion quantification, and a user interface, checking behavior against manual annotation and output comparisons.</dd></div><div><dt>Scope</dt><dd>This research workflow is separate from the public SpaceCellCam capture firmware. Unpublished images and research code are not provided.</dd></div></dl></details>
         <a class="project-link project-link--case" href="./projects/bioimage-analysis/">Explore the complete project →</a>
 
         </article>
         <article class="project-card project-card--system reveal" id="pva-pump" data-category="research bio">
-          <div class="project-card__top"><span class="project-number">S.07</span><lumen-badge class="project-state" variant="outline">MASTER'S RESEARCH / 2022</lumen-badge></div>
+          <div class="project-card__top"><span class="project-number">14</span><lumen-badge class="project-state" variant="outline">MASTER'S RESEARCH / 2022</lumen-badge></div>
           <div><p class="project-domain">PASSIVE MICROFLUIDICS</p><h3>Passive PVA Sponge Pump</h3><p>Combines finger-actuated loading, PDMS channels and PVA sponge absorption, using capillary action and height differences to investigate transport without an electric pump.</p></div>
           <p class="project-proof"><strong>Evidence</strong>Fluid-connection photograph and passive-drive explanation, using general research progress material.</p>
           <ul class="tag-list"><li>PVA</li><li>PDMS</li><li>Capillary Flow</li></ul>
+          <a class="focus-link" href="./projects/pva-pump/#engineering">Wetting-front motion and flow <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Reduce dependence on large external electric pumps and assess a portable fluid-driving prototype.</dd></div><div><dt>Approach</dt><dd>Build the pump and packaging, compare sponge preparation/geometry and channel/height conditions, observe and measure flow, and integrate with an existing laboratory sorting chip.</dd></div><div><dt>Scope</dt><dd>A prototype and master's thesis were completed. This resume-based summary adds no flow-rate or clinical-benefit claims and does not attribute later biomimetic-platform awards to this study.</dd></div></dl></details>
         <a class="project-link project-link--case" href="./projects/pva-pump/">Explore the complete project →</a>
 
         </article>
-        <article class="project-card reveal" data-category="research web bio" id="biosignal-dashboard">
-          <div class="project-card__top"><span class="project-number">S.08</span><lumen-badge class="project-state" variant="outline">RESEARCH / PRIVATE CODE</lumen-badge></div>
+        <article class="project-card reveal" data-category="research web bio wearables" id="biosignal-dashboard">
+          <div class="project-card__top"><span class="project-number">15</span><lumen-badge class="project-state" variant="outline">RESEARCH / PRIVATE CODE</lumen-badge></div>
           <div><p class="project-domain">WEARABLE DATA SYSTEMS</p><h3>Biosignal Study Dashboard</h3><p>Uses Flask, Firebase Authentication and Realtime Database for per-device access, historical signal queries and administrative device assignments.</p></div>
           <p class="project-proof"><strong>Evidence</strong>Local synthetic checks covered grant workflows and chart layouts at 390 and 1440 px without participant data.</p>
           <ul class="tag-list"><li>Flask</li><li>Firebase</li><li>Device access</li></ul>
+          <a class="focus-link" href="./projects/biosignal-dashboard/#engineering">Revision conflicts in device assignments <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Give researchers device-scoped access to wearable signals.</dd></div><div><dt>Approach</dt><dd>Firebase authenticates accounts and Flask checks device assignments. An index and a TTL cache supply the selector; time-series reads follow device selection.</dd></div><div><dt>Scope</dt><dd>Synthetic checks cover grant workflows and chart layouts, not production acceptance or participant data.</dd></div></dl></details>
           <a class="project-link project-link--case" href="./projects/biosignal-dashboard/">Explore the complete project →</a>
         </article>
-        <article class="project-card reveal" data-category="research algorithms" id="rpm-orientation">
-          <div class="project-card__top"><span class="project-number">S.09</span><lumen-badge class="project-state" variant="outline">RESEARCH / PRIVATE CODE</lumen-badge></div>
+        <article class="project-card reveal" data-category="research algorithms space" id="rpm-orientation">
+          <div class="project-card__top"><span class="project-number">16</span><lumen-badge class="project-state" variant="outline">RESEARCH / PRIVATE CODE</lumen-badge></div>
           <div><p class="project-domain">SPACE EXPERIMENT MODELLING</p><h3>RPM Orientation Lab</h3><p>Models two-axis speed profiles in Python, resolves gravity in the sample frame and compares running vector means, orientation coverage and time-step sensitivity.</p></div>
           <p class="project-proof"><strong>Evidence</strong>Offline outputs include a trajectory CSV, run settings, a time curve and a sphere plot; no hardware gravity measurement is claimed.</p>
           <ul class="tag-list"><li>Python</li><li>Simulation</li><li>Orientation</li></ul>
+          <a class="focus-link" href="./projects/rpm-orientation/#engineering">Directional dwell and short-window averages <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Compare two-axis speed profiles before hardware testing.</dd></div><div><dt>Approach</dt><dd>Resolve gravity in the sample frame and compare running mean magnitudes and unit-sphere directions across profiles and observation windows.</dd></div><div><dt>Scope</dt><dd>Outputs describe ideal orientations, not motor feedback, reduced instantaneous gravity or biological equivalence.</dd></div></dl></details>
           <a class="project-link project-link--case" href="./projects/rpm-orientation/">Explore the complete project →</a>
         </article>
         <article class="project-card reveal" data-category="research embedded" id="microchannel-cooling">
-          <div class="project-card__top"><span class="project-number">S.10</span><lumen-badge class="project-state" variant="outline">RESEARCH / PRIVATE CODE</lumen-badge></div>
+          <div class="project-card__top"><span class="project-number">17</span><lumen-badge class="project-state" variant="outline">RESEARCH / PRIVATE CODE</lumen-badge></div>
           <div><p class="project-domain">THERMAL INSTRUMENTATION</p><h3>GaN Microchannel Cooling</h3><p>Combines PDMS microchannel tooling, EPC2206 on-resistance thermometry and isothermal LTspice comparisons to evaluate the fluid path and electrical model separately.</p></div>
           <p class="project-proof"><strong>Evidence</strong>Preliminary flow was reported. A separate cross-check covered 384 isothermal operating points; cooling gain has not been measured.</p>
           <ul class="tag-list"><li>PDMS</li><li>SolidWorks</li><li>LTspice</li></ul>
+          <a class="focus-link" href="./projects/microchannel-cooling/#engineering">Voltage offset in resistance thermometry <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Investigate GaN chip packaging and methods for evaluating microchannel cooling.</dd></div><div><dt>Approach</dt><dd>SolidWorks defines tooling alignment. Kelvin drain-source voltage and drain current yield on-resistance for equivalent junction-temperature estimation.</dd></div><div><dt>Scope</dt><dd>Preliminary flow and isothermal electrical checks are separate results; cooling gain still requires independent temperature verification.</dd></div></dl></details>
           <a class="project-link project-link--case" href="./projects/microchannel-cooling/">Explore the complete project →</a>
         </article>
+        <article class="project-card reveal" id="thermopatch-v2" data-category="research embedded bio wearables">
+          <div class="project-card__top"><span class="project-number">18</span><lumen-badge class="project-state" variant="outline">RESEARCH OVERVIEW</lumen-badge></div>
+          <div><p class="project-domain">OFFLINE WEARABLE SYSTEMS</p><h3>ThermoPatch V2</h3><p>Retrieves offline histories from several BLE patches. Room and a pending queue separate phone storage, sensor replacement and cloud upload.</p></div>
+          <p class="project-proof"><strong>Evidence</strong>Local test records and a separate phone upgrade retention check. No participant traces are shown.</p>
+          <ul class="tag-list"><li>Android</li><li>Room</li><li>BLE</li><li>Zephyr</li></ul>
+          <a class="focus-link" href="./projects/thermopatch-v2/#engineering">Lost acknowledgements and duplicate uploads <span aria-hidden="true">→</span></a>
+          <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Retrieve patch logs after a disconnected session.</dd></div><div><dt>Approach</dt><dd>Keep per-device read positions and persist pending records in Room.</dd></div><div><dt>Scope</dt><dd>Software tests, upgrade retention and R2 sensor development are separate milestones.</dd></div></dl></details>
+          <a class="project-link project-link--case" href="./projects/thermopatch-v2/">Explore the complete project →</a>
+        </article>
+        <article class="project-card reveal" id="sky130-counter" data-category="research digital">
+          <div class="project-card__top"><span class="project-number">19</span><lumen-badge class="project-state" variant="outline">RESEARCH OVERVIEW</lumen-badge></div>
+          <div><p class="project-domain">DIGITAL IC DESIGN</p><h3>SKY130 digital IC design</h3><p>Implemented a four-bit counter on ARM64 with the SKY130HD library and cross-checked functional netlists, GDSII geometry and timing at nine corners.</p></div>
+          <p class="project-proof"><strong>Evidence</strong>Each of three models passed 42 functional checks. The page reports archived DRC, LVS and OpenSTA results.</p>
+          <ul class="tag-list"><li>Verilog</li><li>LibreLane</li><li>KLayout</li><li>OpenSTA</li></ul>
+          <a class="focus-link" href="./projects/sky130-counter/#engineering">Full design versus register feedback <span aria-hidden="true">→</span></a>
+          <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Compare RTL, synthesized and routed logic.</dd></div><div><dt>Approach</dt><dd>Use LibreLane for GDSII export, geometry, connectivity and timing checks.</dd></div><div><dt>Scope</dt><dd>20 ns is a design constraint. No fabrication or silicon measurements.</dd></div></dl></details>
+          <a class="project-link project-link--case" href="./projects/sky130-counter/">Explore the complete project →</a>
+        </article>
 <div class="catalog-heading course-heading" id="coursework"><img src="../img/projects/afpga-board.jpg" alt="Original Lab 01 experiment photograph: DE1-SoC seven-segment output" width="1172" height="878" loading="lazy"><div><h3>Graduate coursework / Methods &amp; results</h3><p>FPGA, medical imaging and graph algorithms, with source, procedures and traceable results.</p><small>Image: archived AFPGA Lab 01 experiment, not a new board test.</small></div></div>
-        <article class="project-card reveal" data-category="fpga" data-delay="1">
-          <div class="project-card__top"><span class="project-number">P.05</span><lumen-badge class="project-state" variant="outline">PUBLIC / COURSEWORK</lumen-badge></div>
+        <article class="project-card reveal" data-category="fpga digital" data-delay="1">
+          <div class="project-card__top"><span class="project-number">20</span><lumen-badge class="project-state" variant="outline">PUBLIC / COURSEWORK</lumen-badge></div>
           <div><p class="project-domain">DIGITAL SYSTEM DESIGN</p><h3>NYCU-AFPGA</h3><p>Eight labs progress from combinational logic, counters and FSMs to RAM, a simple processor and HPS/Qsys integration, with source projects, test explanations and archived results.</p></div>
           <p class="project-proof"><strong>Evidence</strong>Lab 8 board photographs and a Lab 01 Part 01 rebuild record, not a fresh hardware run of all eight labs.</p>
           <ul class="tag-list"><li>Verilog</li><li>Quartus</li><li>Qsys</li></ul>
+          <a class="focus-link" href="./projects/afpga/#engineering">A register write versus a complete sweep <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Study digital logic, memory and processors before exploring HPS-to-FPGA interfaces.</dd></div><div><dt>Approach</dt><dd>Eight labs document purpose, methods, results and analysis, alongside Quartus projects, original experiment photographs and reproduction notes.</dd></div><div><dt>Scope</dt><dd>The public edition excludes full assignment reports and personal details. Archived photographs, a representative build and verification still to be repeated are distinguished.</dd></div></dl></details>
           <a class="project-link" href="https://github.com/peianchen/NYCU-AFPGA-Labs">EXPLORE EIGHT LABS AND RESULTS ↗</a>
         <a class="project-link project-link--case" href="./projects/afpga/">Explore the complete project →</a>
 
         </article>
         <article class="project-card reveal" id="medical-imaging" data-category="research imaging">
-          <div class="project-card__top"><span class="project-number">P.07</span><lumen-badge class="project-state" variant="outline">PUBLIC / COURSEWORK</lumen-badge></div>
+          <div class="project-card__top"><span class="project-number">21</span><lumen-badge class="project-state" variant="outline">PUBLIC / COURSEWORK</lumen-badge></div>
           <div><p class="project-domain">MEDICAL IMAGE ANALYSIS</p><h3>Deep Learning for Medical Imaging</h3><p>Implements PyTorch classification, ultrasound segmentation and X-ray detection assignments, with sanitized notebooks, learning curves and analysis of data splits and generalization limits.</p></div>
           <p class="project-proof"><strong>Evidence</strong>Archived aggregate metrics and learning curves without patient images; no new training or external clinical validation is claimed.</p>
           <ul class="tag-list"><li>PyTorch</li><li>MRI / SPECT</li><li>U-Net</li><li>Faster R-CNN</li></ul>
+          <a class="focus-link" href="./projects/medical-imaging/#engineering">Overall accuracy versus class-wise performance <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Explore how classification, segmentation, and object detection address different medical-imaging tasks.</dd></div><div><dt>Approach</dt><dd>Organize preprocessing, models, training curves, and evaluations from five assignments covering SPECT/MRI, ultrasound, and chest X-rays.</dd></div><div><dt>Scope</dt><dd>Results are based on retained coursework records, not a claim of fresh training or clinical validation. Public material contains no patient data.</dd></div></dl></details>
           <a class="project-link" href="https://github.com/peianchen/NYCU-Deep-Learning-Medical-Image-Analysis" target="_blank" rel="noreferrer" aria-label="View medical imaging project code and documentation">VIEW PROJECT <span aria-hidden="true">↗</span></a>
         <a class="project-link project-link--case" href="./projects/medical-imaging/">Explore the complete project →</a>
 
         </article>
         <article class="project-card reveal" id="data-structures" data-category="algorithms">
-          <div class="project-card__top"><span class="project-number">P.08</span><lumen-badge class="project-state" variant="outline">PUBLIC / COURSEWORK</lumen-badge></div>
+          <div class="project-card__top"><span class="project-number">22</span><lumen-badge class="project-state" variant="outline">PUBLIC / COURSEWORK</lumen-badge></div>
           <div><p class="project-domain">DATA STRUCTURES + GRAPHS</p><h3>Data Structures &amp; Graph Algorithms</h3><p>Implements sorting, BFS, sparse matrices, segment trees, Huffman coding and graph algorithms in C, preserving main versions, drafts, output figures and complexity analysis.</p></div>
           <p class="project-proof"><strong>Evidence</strong>2026-10-05 record: 14/14 main builds and 18/18 representative checks passed, not full specification coverage.</p>
           <ul class="tag-list"><li>C</li><li>BFS</li><li>Huffman</li><li>Graph Algorithms</li></ul>
+          <a class="focus-link" href="./projects/data-structures/#engineering">A counterexample for two tree objectives <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>Understand how data structures affect memory usage, operation costs, and algorithm choices.</dd></div><div><dt>Approach</dt><dd>Document each problem, main implementation, historical results, complexity, and use cases, with compilation and representative behavior checks.</dd></div><div><dt>Scope</dt><dd>Earlier code and known limitations remain visible. Historical timings are not new measurements, and passing samples does not establish complete specification coverage.</dd></div></dl></details>
           <a class="project-link" href="https://github.com/peianchen/NYCU-Data-Structures-Graph-Algorithms" target="_blank" rel="noreferrer" aria-label="View data structures and graph algorithms code and documentation">VIEW PROJECT <span aria-hidden="true">↗</span></a>
         <a class="project-link project-link--case" href="./projects/data-structures/">Explore the complete project →</a>
 
         </article>
       </div>
-      <p class="search-empty" hidden>No projects match. Try another keyword or switch to ALL SYSTEMS.</p>
-      <p class="filter-result" role="status" aria-live="polite" aria-atomic="true">Matching projects: <span id="visible-count">20</span></p>
+      <p class="search-empty" hidden>No matches. Try another keyword or clear the search and select All.</p>
+
     </section>
 
     <section class="systems section-shell" id="systems" aria-labelledby="systems-title">
@@ -382,6 +417,7 @@
             <li>Data workflows: local records, synchronization and trends, with implementation scope identified by project revision.</li>
           </ul>
           <nav class="research-project-links" aria-label="Wearable research projects">
+            <a href="./projects/thermopatch-v2/">ThermoPatch V2 offline sync →</a>
             <a href="./projects/biosignal-dashboard/">Wearable signal dashboard →</a>
             <a href="./projects/thermopatch/">ThermoPatch temperature patches →</a>
             <a href="./projects/pressible/">PressiBLE sweat-pressure platform →</a>
@@ -525,7 +561,7 @@
         <div class="education-stack reveal" data-delay="1" aria-label="Education">
           <article><time>2022—Present</time><span>Ph.D. Student</span><h3>Electrical Engineering</h3><p>National Yang Ming Chiao Tung University<br>Expected completion: June 2027</p></article>
           <article><time>2020—2022</time><span>Master</span><h3>Biomedical Engineering</h3><p>National Yang Ming Chiao Tung University</p></article>
-          <article><time>2016—2020</time><span>Bachelor</span><h3>Biomechatronic Engineering</h3><p>National Ilan University</p></article>
+
         </div>
       </div>
     </section>

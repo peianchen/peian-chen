@@ -49,7 +49,7 @@ def main():
         assert {"medical-imaging", "data-structures", "taipei-bus", "project-search", "pressible", "space-payload", "bioimage-analysis", "pva-pump"} <= set(page.ids)
         assert "early-work-title" not in page.ids
         assert not re.search(r"Rice-Variety|稻米品種|Wireless Robotic-Arm Carrier|無線機械手臂搬運載具", source)
-        assert {"all", "imaging", "algorithms", "web", "research"} <= set(page.filters)
+        assert {"all", "imaging", "algorithms", "web", "research", "wearables", "space", "digital"} <= set(page.filters)
         assert len(page.filters) == len(set(page.filters))
         assert f'id="visible-count">{len(projects)}<' in source
         assert not re.search(r"INTERVIEW_GUIDE|面試|展現能力|REPOSITORIES MAPPED", source)
@@ -76,6 +76,8 @@ def main():
         assert not [key for key, count in Counter(page.ids).items() if count > 1]
         assert {'purpose', 'architecture', 'workflow', 'evidence', 'walkthrough', 'analysis', 'reproduce', 'limits', 'sources'} <= set(page.ids)
         assert page.ids.index('evidence') < page.ids.index('walkthrough') < page.ids.index('architecture')
+        assert page.ids.index('evidence') < page.ids.index('engineering') < page.ids.index('walkthrough')
+        assert source.count('class="engineering-note"') == 1
         assert source.count('class="case-brief"') == 1
         assert source.count('class="implementation-case"') == 1
         assert source.count('<h1>') == 1
@@ -83,6 +85,18 @@ def main():
         assert not re.search(r'INTERVIEW_GUIDE|面試|展現能力|C:/Users|vno=', source)
         parsed[path.resolve()] = page
     briefs = json.loads((root.parent / 'content/project_briefs.json').read_text(encoding='utf-8'))
+    focus = {}
+    for file in (root.parent / 'content').glob('engineering-*.json'):
+        notes = json.loads(file.read_text(encoding='utf-8'))
+        assert not notes.keys() & focus.keys(), file
+        focus.update(notes)
+    assert focus.keys() == briefs.keys()
+    public = {p["repo"] for p in projects if p["repo"]} | {"peianchen"}
+    for path, page in parsed.items():
+        for link in page.links:
+            parts = urlsplit(link)
+            if parts.netloc == "github.com" and parts.path.startswith("/peianchen/"):
+                assert parts.path.split("/")[2] in public, (path, link)
     assert set(briefs) == {project['slug'] for project in projects}
     for slug, brief in briefs.items():
         assert len(brief['related']) == len(set(brief['related'])) == 2
@@ -98,6 +112,9 @@ def main():
             assert len(example['steps']) == 3 and example['title'] and example['takeaway']
             assert len({title for title, _ in example['steps']}) == 3
             rendered = (root / folder / 'projects' / slug / 'index.html').read_text(encoding='utf-8')
+            for field in ('title', 'decision', 'check'):
+                value = focus[slug][lang][field]
+                assert value.strip() and escape(value) in rendered, (slug,lang,field)
             for field in ('output', 'evidence', 'stage'):
                 assert escape(content[field]) in rendered, (slug, lang, field)
             for title, body in example['steps']:
@@ -137,6 +154,11 @@ def main():
         cards = re.findall(r'<article class="project-card\b.*?</article>', homepage, re.S)
         for project, card in zip(projects,cards):
             assert card.count(f'href="./projects/{project["slug"]}/"') == 1, project['slug']
+            assert card.count(f'href="./projects/{project["slug"]}/#engineering"') == 1
+            if not project['repo']:
+                assert 'github.com/' not in card
+                case = root / Path(relative).parent / 'projects' / project['slug'] / 'index.html'
+                assert not re.search(r'<(?:pre|code)\b|/raw/|/archive/|/releases/download/|\.zip\b',case.read_text(encoding='utf-8'))
             lang = 'en' if relative.startswith('en/') else 'zh'
             assert card.count('class="project-proof"') == 1
             assert escape(briefs[project['slug']][lang]['card']) in card

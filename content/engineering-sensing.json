@@ -1,0 +1,74 @@
+{
+  "thermopatch": {
+    "zh": {
+      "title": "各部位溫度的更新時間",
+      "decision": "公開版 Android 應用程式透過不同的 BLE 服務接收 nRF52840 貼片的溫度與電量。若每個部位只記最後一筆通知的時間，即使貼片已停止回報溫度，電量更新仍可能讓舊溫度看似剛量得。",
+      "check": "建議驗證：先模擬一筆左臂溫度，再依序送入左臂電量、右臂溫度，以及與前次數值相同的左臂溫度。後三筆通知中，只有最後一筆應更新左臂溫度的接收時間。"
+    },
+    "en": {
+      "title": "Temperature freshness by body site",
+      "decision": "The public nRF52840 Android app receives temperature and battery updates through separate BLE services. If each site has just one timestamp for the latest notification, a battery update can make an old temperature look fresh even after temperature reporting has stopped.",
+      "check": "Proposed check: Simulate a left-arm temperature reading, then send a left-arm battery update, a right-arm temperature reading and a repeat of the original left-arm temperature. Of those three notifications, only the last should advance the receipt time for the left-arm temperature."
+    }
+  },
+  "pressible": {
+    "zh": {
+      "title": "基線偏移與壓力靈敏度",
+      "decision": "扣除各自的基線，可以讓兩片貼片的電訊號在起始壓力下對齊。但若相同的壓力增量引起不同幅度的訊號變化，兩片套用同一個分級門檻，就可能在不同壓力下跨過門檻。",
+      "check": "建議驗證：固定溫度與液體條件，讓兩片貼片反覆承受相同的低、中、高三階參考壓力。將低點對齊後，若兩片的訊號差距隨壓力擴大且超出重複量測的波動範圍，單靠基線平移便不足以解釋差異。"
+    },
+    "en": {
+      "title": "Baseline offset and pressure sensitivity",
+      "decision": "Subtracting each patch’s baseline can align the electrical signals at the starting pressure. If the same pressure increment produces different signal changes, the two patches could cross a shared classification threshold at different pressures.",
+      "check": "Proposed check: Hold temperature and fluid conditions constant and repeat the same low, medium and high reference pressures on both patches. After aligning the low points, look for a gap that grows with pressure and exceeds the variation across repeats. A baseline offset alone would not explain that pattern."
+    }
+  },
+  "biosignal-dashboard": {
+    "zh": {
+      "title": "裝置指派的版本衝突",
+      "decision": "若以整份清單儲存裝置指派，最後送出的草稿未必包含最新的授權變更。提交時比對草稿所依據的版本，雖然遇到衝突得重新預覽，卻能避免新增一台裝置時順帶恢復另一台已撤銷的權限。",
+      "check": "建議驗證：用合成資料在兩個分頁開啟同一帳號的指派清單。先在一頁移除原有裝置並儲存，再從另一頁提交新增裝置的舊草稿。後者應提示版本衝突，重讀清單時原裝置應仍在授權範圍之外。"
+    },
+    "en": {
+      "title": "Revision conflicts in device assignments",
+      "decision": "When a device assignment is saved as a complete list, a stale draft can restore access that was just revoked. Checking the revision the draft was based on means reviewing changes again after a conflict, but keeps a routine addition from undoing an earlier removal.",
+      "check": "Proposed check: With synthetic data, open the same account’s assignments in two tabs. Remove a device and save in the first tab. Without refreshing the second tab, add a different device there and submit. Expect a revision conflict. Reload the list to confirm that the removed device is still excluded."
+    }
+  },
+  "ecsnap": {
+    "zh": {
+      "title": "最後一批電流資料的寫入時機",
+      "decision": "將電流讀值分批寫入記憶卡可減少寫入次數，但 EmStat Pico 回報量測結束時，記憶體裡可能還有不足一批的資料。若此時就顯示存檔完成，畫面上的末筆讀值可能還不在檔案中。",
+      "check": "建議驗證：模擬兩次串列輸入，一次剛好填滿一批，另一次多送一筆再結束。重新開啟兩份 CSV，核對筆數與末筆內容。若只漏掉多出的那一筆，優先檢查結束時是否寫出緩衝區的剩餘資料。"
+    },
+    "en": {
+      "title": "Saving the final partial batch",
+      "decision": "Batching current readings reduces the number of writes to the memory card, but RAM may still hold a partial batch when the EmStat Pico signals the end of acquisition. A save confirmation at that point could appear while the last reading is visible on screen but not yet in the CSV.",
+      "check": "Proposed check: Simulate two serial input streams. End one exactly at a batch boundary and the other one reading later. Reopen both CSV files and compare the row counts and final readings against the inputs. If only the extra reading is missing, check whether the end-of-run sequence writes out the remaining buffer contents."
+    }
+  },
+  "nrf54l15-mlx90614": {
+    "zh": {
+      "title": "即時取樣與週期排程",
+      "decision": "XIAO nRF54L15 的取樣間隔維持 60 秒，不代表下一次例行取樣的時刻不變。若手機要求即時量測後重新計時，例行取樣就會延後；若保留原排程，兩次讀取則可能相隔很短。",
+      "check": "建議驗證：以一次例行取樣為起點，模擬手機在第 50 秒要求即時量測。比較取樣工作啟動時間，而非手機收到通知的時間。下次例行取樣若接近第 60 秒，符合原排程；接近第 110 秒則符合重新計時。"
+    },
+    "en": {
+      "title": "On-demand reads and sampling cadence",
+      "decision": "Keeping the XIAO nRF54L15 sampling interval at 60 seconds does not fix the timing of the next scheduled read. Restarting the timer after a phone requests a sample delays that read. Keeping the original schedule can put two readings close together.",
+      "check": "Proposed check: Take a scheduled read as time zero and simulate a phone request 50 seconds later. Compare sampling task start times rather than notification arrival times on the phone. A scheduled read near 60 seconds would fit the original schedule; one near 110 seconds would fit a restarted timer."
+    }
+  },
+  "galaxy-watch": {
+    "zh": {
+      "title": "逾時後的回呼歸屬",
+      "decision": "單次量測的 30 秒上限界定了畫面要等多久。若逾時後立即重試，只憑回呼到達的先後判斷資料歸屬，即使回傳狀態有效，也可能把前一次的手腕與環境溫度當成本次結果。",
+      "check": "建議驗證：用模擬時鐘讓第一次量測逾時，重試後依序送入前次與本次的有效回呼，兩者使用不同的溫度組合。收到前者時畫面應仍在等待，收到後者才應顯示本次的兩個讀值並停止追蹤。"
+    },
+    "en": {
+      "title": "Late callbacks after a timeout",
+      "decision": "The 30-second limit sets how long the watch waits for a single reading. If a retry starts immediately after a timeout, relying on callback arrival order alone could assign the previous wrist and ambient temperatures to the new request, even when the callback reports valid data.",
+      "check": "Proposed check: Use a simulated clock to time out the first request. Start a retry, then deliver valid callbacks for the old and new requests in that order, each with a distinct temperature pair. The watch should keep waiting after the first callback. Only the second should display the new pair and stop the tracker."
+    }
+  }
+}

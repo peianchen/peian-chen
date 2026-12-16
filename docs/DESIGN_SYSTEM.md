@@ -2,7 +2,7 @@
 
 The visual direction is a precise engineering portfolio: deep space blue, readable
 technical typography, quiet surfaces and source-backed project explanations. This
-iteration preserves the portrait, sixteen project entries, bilingual case studies
+iteration preserves the portrait, 22 project entries, bilingual case studies
 and research archive. It does not change research claims or repository visibility.
 
 ## Four complementary tools

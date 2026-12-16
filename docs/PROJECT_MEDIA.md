@@ -90,8 +90,8 @@ time scale is not the default 500 ms hardware configuration.
 
 ## Remaining image gaps
 
-Two pages still have no selected photograph or screenshot: nRF54L15/MLX90614 and
-Taipei Bus Live. Their purpose, architecture, workflow, results, analysis and scope
+Four pages have no selected photograph or screenshot: ThermoPatch V2, SKY130 Counter,
+nRF54L15/MLX90614 and Taipei Bus Live. Their purpose, architecture, workflow, results, analysis and scope
 remain available in both languages. nRF54 candidates were mainly dense wiring,
 very long UI captures, stale companion-app states and later CAD candidates that
 do not match the documented public firmware revision. No suitable own-project

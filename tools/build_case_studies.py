@@ -9,6 +9,21 @@ SITE = ROOT / 'site'
 BASE = 'https://peianchen.github.io/peian-chen/'
 PROJECTS = json.loads((ROOT / 'content/case_studies.json').read_text(encoding='utf-8'))
 BRIEFS = json.loads((ROOT / 'content/project_briefs.json').read_text(encoding='utf-8'))
+FOCUS = {}
+for file in sorted((ROOT / 'content').glob('engineering-*.json')):
+    studies = json.loads(file.read_text(encoding='utf-8'))
+    if FOCUS.keys() & studies.keys():
+        raise ValueError(f'Duplicate engineering note in {file.name}')
+    FOCUS.update(studies)
+if FOCUS.keys() != BRIEFS.keys():
+    raise ValueError(f'Unmatched engineering notes: {FOCUS.keys() ^ BRIEFS.keys()}')
+
+TRACKS = {
+    'wearables': {'thermopatch', 'thermopatch-v2', 'pressible', 'nrf54l15-mlx90614',
+                  'galaxy-watch', 'biosignal-dashboard'},
+    'space': {'spacecellcam', 'space-payload', 'gravity-controller', 'space-bmc', 'rpm-orientation'},
+    'digital': {'afpga', 'space-bmc', 'sky130-counter'},
+}
 
 
 def svg_text(text, x, y, size=20, fill='#eff6ff', width=22):
@@ -47,9 +62,10 @@ def render(p,lang):
         'architecture':'System architecture' if en else '系統架構',
         'workflow':'Operating workflow' if en else '操作流程',
         'decisions':'Design decisions' if en else '設計選擇',
-        'evidence':'Results and images' if en else '成果與圖像',
+        'evidence':'Results' if en else '成果與驗證',
+        'engineering':'Engineering analysis' if en else '工程分析',
         'walkthrough':'Implementation in focus' if en else '實作拆解',
-        'analysis':'Analysis and interpretation' if en else '分析與判讀',
+        'analysis':'Interpreting results' if en else '結果判讀',
         'reproduce':'Explore and reproduce' if en else '閱讀與重現',
         'limits':'Scope and limitations' if en else '範圍與限制',
         'sources':'Sources' if en else '資料來源'
@@ -84,6 +100,12 @@ def render(p,lang):
     if gallery:
         results='<div class="result-gallery">'+''.join(gallery)+'</div>'+results
     section('evidence',results)
+    focus = FOCUS[p['slug']][lang]
+    section('engineering', f'''<article class="engineering-note">
+<h3>{e(focus["title"])}</h3>
+<p>{e(focus["decision"])}</p>
+<p class="engineering-check">{e(focus["check"])}</p>
+</article>''')
     example=brief['walkthrough']
     stages=''.join(f'<li><h4>{e(title)}</h4><p>{e(body)}</p></li>' for title,body in example['steps'])
     reading=''.join(f'<li><a href="{e(link["url"])}">{e(link[lang])} ↗</a></li>' for link in BRIEFS[p['slug']]['links'])
@@ -112,6 +134,11 @@ def render(p,lang):
     tags=''.join(f'<lumen-badge variant="outline">{e(tag.strip())}</lumen-badge>' for tag in p['tags'].split('/'))
     repo_url=f'https://github.com/peianchen/{p["repo"]}' if p['repo'] else home+'#contact'
     action=('Explore source code' if en else '查看公開原始碼') if p['repo'] else ('Discuss this project' if en else '聯絡討論專案')
+    if not p['repo'] and (reading or 'github.com/' in source_links):
+        # Private projects can reference only the public profile, never their repositories.
+        for link in BRIEFS[p['slug']]['links'] + p['sources']:
+            if 'github.com/' in link['url'] and not link['url'].startswith('https://github.com/peianchen/peianchen/'):
+                raise ValueError(f'Check private reference for {p["slug"]}')
     status=e(brief['stage'])
     brief_html=f'<dl class="case-brief"><div><dt>{"Built output" if en else "實作產出"}</dt><dd>{e(brief["output"])}</dd></div><div><dt>{"Available evidence" if en else "可查核內容"}</dt><dd>{e(brief["evidence"])}</dd></div></dl>'
     section_links=''.join(f'<a href="#{anchor}">{label}</a>' for anchor,label in toc)
@@ -139,12 +166,23 @@ def update_home():
     for lang,relative,prefix in [('zh','index.html','./'),('en','en/index.html','./')]:
         path=SITE/relative
         text=path.read_text(encoding='utf-8')
-        index=0
+        by_slug = {p['slug']:p for p in PROJECTS}
+        seen = set()
         def update(match):
-            nonlocal index
             card=match[0]
-            p=PROJECTS[index]
-            index+=1
+            slug=re.search(r'href="\./projects/([a-z0-9-]+)/"',card)[1]
+            p=by_slug[slug]
+            assert slug not in seen, slug
+            seen.add(slug)
+            categories = re.search(r'data-category="([^"]+)"',card)[1].split()
+            categories = [k for k in categories if k not in TRACKS]
+            categories.extend(k for k, members in TRACKS.items() if slug in members)
+            card=re.sub(r'data-category="[^"]+"',f'data-category="{" ".join(categories)}"',card,count=1)
+            card=re.sub(r'<span class="project-number">.*?</span>',f'<span class="project-number">{len(seen):02}</span>',card)
+            focus=FOCUS[slug][lang]
+            topic=f'<a class="focus-link" href="./projects/{slug}/#engineering">{e(focus["title"])} <span aria-hidden="true">→</span></a>'
+            card=re.sub(r'<a class="focus-link".*?</a>\s*','',card,flags=re.S)
+            card=card.replace('<details class="project-details">',topic+'\n          <details class="project-details">')
             brief=BRIEFS[p['slug']][lang]
             card,count=re.subn(r'(<h3>.*?</h3>)<p>.*?</p>',lambda m:m[1]+f'<p>{e(brief["card"])}</p>',card,count=1,flags=re.S)
             assert count==1, p['slug']
@@ -161,8 +199,8 @@ def update_home():
             label='Explore the complete project' if lang=='en' else '完整專案介紹'
             return card.replace('</article>',f'<a class="project-link project-link--case" href="{prefix}projects/{p["slug"]}/">{label} →</a>\n        </article>')
         text=re.sub(r'<article class="project-card\b.*?</article>',update,text,flags=re.S)
-        assert index==len(PROJECTS)
-        text=re.sub(r'(<span id="visible-count">)\d+(</span>)',lambda m:f'{m[1]}{index}{m[2]}',text)
+        assert set(by_slug)==seen
+        text=re.sub(r'(<span id="visible-count">)\d+(</span>)',lambda m:f'{m[1]}{len(seen)}{m[2]}',text)
         text='\n'.join(line.rstrip() for line in text.splitlines())+'\n'
         path.write_text(text,encoding='utf-8')
 

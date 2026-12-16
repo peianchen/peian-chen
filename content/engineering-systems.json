@@ -1,0 +1,122 @@
+{
+  "thermopatch-v2": {
+    "zh": {
+      "title": "回執遺失與重複上傳",
+      "decision": "送出一批資料後若連線中斷，手機無法從逾時得知伺服器是否已寫入。直接刪除可能遺失樣本，無條件新增又可能重複計算。",
+      "check": "既有合成案例分別檢查回執遺失、部分失敗後續傳及重試去重。核對時除了筆數，也要檢查來源與樣本內容，避免一筆重複剛好抵銷一筆遺漏。"
+    },
+    "en": {
+      "title": "Lost acknowledgements and duplicate uploads",
+      "decision": "A timeout after submission does not tell the phone whether the server committed the batch. Deleting pending data risks loss; blindly appending it again risks duplicates.",
+      "check": "Existing synthetic cases cover lost receipts, partial failure and retry deduplication. Compare source identity and sample contents as well as counts: a duplicate can conceal a missing record."
+    }
+  },
+  "sky130-counter": {
+    "zh": {
+      "title": "全設計與暫存器回授路徑",
+      "decision": "同一組時脈約束下，全設計最差 setup 餘裕是 +13.5726 ns，只看暫存器回授則為 +17.1103 ns。縮小檢查範圍會改變最差路徑，並沒有讓電路變快。",
+      "check": "比對九個角落時，兩組最差 hold 皆為 +0.1210 ns。若要定位瓶頸，還須核對起訖點、路徑類型與角落，不能單憑相同的餘裕認定是同一條路徑。"
+    },
+    "en": {
+      "title": "Full design versus register feedback",
+      "decision": "Under the same clock constraint the worst setup slack is +13.5726 ns overall and +17.1103 ns for register feedback alone. Narrowing the path set changes the worst case without making the circuit faster.",
+      "check": "Both reports give a minimum hold slack of +0.1210 ns across nine corners. Identical slack alone cannot identify a path. Compare endpoints, path class and corner before attributing the bottleneck."
+    }
+  },
+  "taipei-bus": {
+    "zh": {
+      "title": "路線折返時的位置歧義",
+      "decision": "同一條道路可能同時承載去、回程。只選最近的路線線段，位置雖貼合道路，前後兩次快照卻可能被分到相反方向，使標記沿錯誤站序移動。",
+      "check": "建議測例：保留相同經緯度，僅改變行駛方向與下一站。比較候選路段及站序；缺少方向資訊時，應將位置推估和最後一筆官方回報分開顯示。"
+    },
+    "en": {
+      "title": "Ambiguity on overlapping routes",
+      "decision": "Outbound and inbound trips can share a road. Snapping to the closest segment may look geometrically correct yet send consecutive positions along opposite stop sequences.",
+      "check": "Proposed test: hold coordinates fixed and change only the direction and next stop. Compare candidate segments and stop order. If direction is unknown, keep the last reported position distinguishable from an estimate."
+    }
+  },
+  "open-ldac": {
+    "zh": {
+      "title": "前一包寫入如何耗盡下一包的時間",
+      "decision": "基準輪在前一包已遲到 29.057 ms 時開始寫入，寫入費時 28.894 ms。寫入成功只代表操作完成，已耗去的時間仍會反映在下一次排程。",
+      "check": "依試播紀錄，加上 0.132 ms 的檢查間隔，再扣除 5.333 ms 的封包週期，得到 52.750 ms。與紀錄的 52.752 ms 相近，超過 40 ms 的排程門檻；此輪並未發生 I/O 逾時。"
+    },
+    "en": {
+      "title": "How a write consumes the next deadline",
+      "decision": "In the baseline trial a send began 29.057 ms late and took 28.894 ms. The write succeeded, but its elapsed time carried into the next scheduling check.",
+      "check": "Adding the 0.132 ms check interval and subtracting the 5.333 ms packet period gives 52.750 ms, close to the recorded 52.752 ms. This crossed the 40 ms scheduling limit without an I/O timeout."
+    }
+  },
+  "stop-flow": {
+    "zh": {
+      "title": "事件時間與影格時間",
+      "decision": "手機收到停止通知的時間、閥門切換的時間，以及畫面中訊號開始變化的時間分屬不同環節。若直接把通知時間當成光學變化起點，通訊延遲也會被算入。",
+      "check": "建議以同一段有可見時間標記的測試影片，分別用影格序號和影格時間戳對齊。若有掉幀，兩種換算會逐漸分離，先排除這項偏差再討論流體延遲。"
+    },
+    "en": {
+      "title": "Event time versus frame time",
+      "decision": "A phone notification, a valve transition and a visible change in a region of interest occur at different stages. Using notification time as optical onset folds communication delay into the estimate.",
+      "check": "Proposed check: align a marked test video using both frame indices and frame timestamps. Dropped frames can separate the two time bases. Rule out this bias before attributing the offset to fluid transport."
+    }
+  },
+  "bioimage-analysis": {
+    "zh": {
+      "title": "尺度誤差如何傳到面積",
+      "decision": "輪廓面積由像素換成實際單位時，要乘上每像素長度的平方。若長度尺度高估 5%，即使每個輪廓都完全相同，面積也會高估約 10.25%。",
+      "check": "建議將同一張圖等比例放大兩倍，並把每像素長度減半。理想情況下像素面積變成四倍，換算後面積應保持不變。剩餘差異可再檢查內插與邊緣分割。"
+    },
+    "en": {
+      "title": "Scale errors in area measurements",
+      "decision": "Pixel area is multiplied by the square of the length per pixel. A 5% overestimate in length scale produces a 10.25% overestimate in area even when every contour stays identical.",
+      "check": "Proposed check: double both image dimensions and halve the length per pixel. Pixel area should quadruple while physical area stays constant. Inspect interpolation and segmentation at boundaries if the two results disagree."
+    }
+  },
+  "pva-pump": {
+    "zh": {
+      "title": "吸液前緣與瞬時流量",
+      "decision": "在截面固定、流道未分岔、前緣清晰的區段，液柱前進距離乘以截面積可近似排開體積。比較相鄰時段的體積變化，能辨識單次總吸液量掩蓋的減速。",
+      "check": "建議追蹤相同長度的連續區段，在固定液面高度下比較通過時間。若後段耗時增加，先核對截面是否改變及入口是否有氣泡，再判讀吸液端的影響。"
+    },
+    "en": {
+      "title": "Wetting-front motion and flow",
+      "decision": "In a straight channel of constant cross-section with a distinct front, the displaced volume is approximately the cross-sectional area times the advance. Interval volumes reveal slowing that the total uptake can hide.",
+      "check": "Proposed check: time consecutive equal-length segments at fixed head. If later segments take longer, check for changes in geometry and inlet bubbles before attributing the difference to the sponge."
+    }
+  },
+  "afpga": {
+    "zh": {
+      "title": "單次寫入與完整掃描的差別",
+      "decision": "Lab 8 的照片能辨認當下的 LED 位置和顯示值，卻無法證明折返次數正確。端點若被兩個迴圈重複輸出，肉眼仍可能看到正常的來回移動。",
+      "check": "建議比對連續兩次換向前後的 LED 位元與七段顯示值。正常掃描每步只亮一位；另外核對折返時的計數變化，將位元映射錯誤和軟體更新時機分開定位。"
+    },
+    "en": {
+      "title": "A register write versus a complete sweep",
+      "decision": "A Lab 8 photo shows an LED position and a display value, but cannot verify the reversal count. Two loops can repeat an endpoint while still appearing to move normally.",
+      "check": "Proposed check: compare LED bits and seven-segment values around two successive reversals. Exactly one LED should be active per step. Check count changes separately to distinguish bit mapping from software timing errors."
+    }
+  },
+  "medical-imaging": {
+    "zh": {
+      "title": "整體正確率與類別平均的落差",
+      "decision": "SPECT 重取樣版本的驗證正確率是 51.52%，macro-F1 是 21.59%。兩者相差 29.93 個百分點。這個落差提示類別表現不均，但無法單憑兩個總分判定哪一類最差。",
+      "check": "建議固定同一批驗證個案，保留各類別樣本數，對照重取樣前後的混淆矩陣、召回率與精確率。只在訓練端改動取樣，才便於比較。"
+    },
+    "en": {
+      "title": "Overall accuracy versus class-wise performance",
+      "decision": "The oversampled SPECT run reports 51.52% validation accuracy and 21.59% macro-F1, a gap of 29.93 percentage points. The gap warrants a class-level review but cannot identify the weakest class on its own.",
+      "check": "Proposed check: keep validation cases fixed and retain class counts. Compare confusion matrices, recall and precision before and after resampling only the training set."
+    }
+  },
+  "data-structures": {
+    "zh": {
+      "title": "最短路徑樹與最小生成樹的反例",
+      "decision": "考慮無向圖的三條邊：AB 與 AC 各為 3，BC 為 1。以 A 為起點的最短路徑樹選 AB、AC，總權重 6；最小生成樹選 BC 與其中一條 3，總權重只要 4。",
+      "check": "此為推導測例。若生成樹選 AB、BC，從 A 到 C 的距離會是 4，比直接走 AC 多 1。驗算時分開比較各點距離和整棵樹的總權重，才能分辨兩種目標。"
+    },
+    "en": {
+      "title": "A counterexample for two tree objectives",
+      "decision": "In an undirected triangle let AB and AC each cost 3 and BC cost 1. A shortest-path tree rooted at A uses AB and AC for total weight 6. A minimum spanning tree uses BC and one edge of weight 3, costing 4.",
+      "check": "In this worked example, choosing AB and BC makes the distance from A to C equal to 4, one more than the direct edge. Check each source distance separately from the sum of tree weights."
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "spacecellcam": {
+    "zh": {
+      "title": "取像節拍與寫卡延遲",
+      "decision": "分析定時影像時，應以擷取時刻計算影格間隔。若改用存檔完成時刻，前後兩張照片的寫卡耗時差也會算進去，讓等間隔拍攝看起來忽快忽慢。",
+      "check": "建議以合成時序驗證：每隔十秒擷取一張，共三張，僅第二張寫卡多花兩秒。其餘延遲相同時，兩段存檔間隔應依序為十二秒與八秒，取像間隔則都是十秒。"
+    },
+    "en": {
+      "title": "Capture cadence and SD write latency",
+      "decision": "Use capture timestamps to calculate frame intervals. Measuring from one completed save to the next adds the difference in SD write times between consecutive frames, making a steady capture cadence look uneven.",
+      "check": "Proposed timing test: model three captures ten seconds apart and add two seconds to the second SD write only. With all other delays equal, saves should finish twelve seconds apart and then eight seconds apart, while both capture intervals remain ten seconds."
+    }
+  },
+  "space-bmc": {
+    "zh": {
+      "title": "心跳電位與訊號停滯",
+      "decision": "公開版心跳監測器在時脈上升緣判讀輸入電位，不要求心跳訊號翻轉。若輸入卡在高電位，每一拍都會重新計時，因此沒有逾時也不能證明上游仍在運作。",
+      "check": "建議追加功能模擬：將門檻設為五拍，兩組心跳在第一拍皆為高電位，之後一組持續為低，另一組維持為高。第六拍應只有前者逾時，可藉此區分電位取樣與邊緣偵測。"
+    },
+    "en": {
+      "title": "Level sampling and stuck-high heartbeats",
+      "decision": "The public monitor samples the heartbeat level on each rising clock edge. It does not require a transition. A stuck-high input restarts the timer on every cycle, so the absence of a timeout cannot establish that the upstream system is still running.",
+      "check": "Proposed simulation: set a five-cycle threshold and sample a high heartbeat on the first edge in both cases. Hold one input low thereafter and the other high. Only the first should time out on edge six, distinguishing level sampling from edge detection."
+    }
+  },
+  "gravity-controller": {
+    "zh": {
+      "title": "跨零點的角速度估測",
+      "decision": "若角度回授每轉一圈就回到零度，直接相減會把跨零點的小幅前進誤判為大幅反轉。取最短有向角差可避免這種跳變，前提是相鄰取樣間的轉動小於半圈。",
+      "check": "建議回放等時間隔的合成角度序列：先從三百五十九度轉到一度，再反向回到三百五十九度。兩段角位移應分別為正兩度與負兩度，估得的角速度應大小相同、方向相反。"
+    },
+    "en": {
+      "title": "Speed estimation across angle wraparound",
+      "decision": "When angular feedback wraps to zero each turn, direct subtraction can turn a small forward step into an apparent large reversal. The shortest signed angular difference avoids that jump, provided the shaft moves less than half a turn between samples.",
+      "check": "Proposed replay: feed the estimator equally spaced synthetic readings of 359°, 1° and 359°. The two displacements should be +2° and −2°, yielding angular velocities of equal magnitude and opposite sign."
+    }
+  },
+  "space-payload": {
+    "zh": {
+      "title": "微閥通道與接頭對應",
+      "decision": "兩路微閥若總是同時切換，即使接線對調，總電流波形也可能完全相同。要確認控制指令送到指定接頭，必須讓兩路的動作時序可以區分，並分別觀察各路輸出。",
+      "check": "建議在電路模擬中以兩個相同負載代表微閥，逐路啟用，再對調兩路接線重跑。總電流波形應維持不變，但兩個負載端接頭的電流脈衝應交換順序，據此辨識接線錯置。"
+    },
+    "en": {
+      "title": "Valve commands and connector mapping",
+      "decision": "If two valves always switch together, swapping their connections can leave the total current waveform unchanged. Verifying which connector receives each command requires distinct switching times and a separate observation of each output.",
+      "check": "Proposed circuit simulation: represent the valves with identical loads and activate one channel at a time. Swap the connections and repeat. The total current waveform should be unchanged, but the order of the current pulses at the two load-side connectors should reverse, revealing the swap."
+    }
+  },
+  "rpm-orientation": {
+    "zh": {
+      "title": "方向停留時間與短窗平均",
+      "decision": "球面點圖保留方向分布，卻看不出取樣先後。兩組軌跡若只差在排列順序，全程平均向量也會相同。改用固定長度的滑動時窗，才能看出方向抵銷是持續發生，還是集中在少數轉折點。",
+      "check": "建議用八個等間隔的單位向量驗算：一組正反方向交替，另一組先正向四次再反向四次。兩組全程平均皆為零。若將每對相鄰向量先平均再取模長，前者應恆為零，後者僅在換向時為零。"
+    },
+    "en": {
+      "title": "Directional dwell and short-window averages",
+      "decision": "A sphere plot preserves the distribution of directions but loses their order. Reordering the same samples also leaves the full-run mean vector unchanged. A fixed sliding window reveals whether directions cancel consistently or only at occasional reversals.",
+      "check": "Proposed numerical check: use eight equally spaced unit vectors. Alternate opposite directions in one sequence and group four of each in the other. Both full-run means are zero. Take the magnitude of the mean vector for each adjacent pair. It should be zero throughout the first sequence but only at the reversal in the second."
+    }
+  },
+  "microchannel-cooling": {
+    "zh": {
+      "title": "電壓偏移對電阻估溫的影響",
+      "decision": "以汲源電壓除以汲極電流求導通電阻時，固定的正電壓偏移會讓電阻估值偏高。電流越小，這項誤差越大，可能讓相同接面溫度下的兩個工作點呈現不同的估溫結果。",
+      "check": "建議回放兩組等溫合成資料，第二組電流為第一組的兩倍。對兩組加入相同電壓偏移，再各自與未加偏移的基準比較。第二組的電阻誤差應減半，若是固定串聯電阻造成的誤差則不變。"
+    },
+    "en": {
+      "title": "Voltage offset in resistance thermometry",
+      "decision": "Dividing drain-to-source voltage by drain current turns a fixed positive voltage offset into an overestimate of on-resistance. The error grows as current falls, so two operating points at the same junction temperature can yield different temperature estimates.",
+      "check": "Proposed replay: use two synthetic isothermal cases, the second at twice the drain current of the first. Add the same voltage offset to both and compare each with its own baseline. The resistance error should halve at the higher current, whereas an error from a fixed series resistance would stay constant."
+    }
+  }
+}

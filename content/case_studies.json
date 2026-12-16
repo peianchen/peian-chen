@@ -12,7 +12,7 @@
       "FIREBASE"
     ],
     "zh": {
-      "title": "讓多個感測裝置，成為一套可操作的系統。",
+      "title": "多部位溫度貼片的 BLE 連線與韌體管理",
       "summary": "串接 BLE 溫度貼片、六部位顯示、電量狀態與手機端韌體更新，處理從裝置連線到資料呈現的完整流程。",
       "purpose": "多部位量測需要同時處理裝置身分、部位對應、連線狀態和更新目標。ThermoPatch 將這些操作集中在 Android App，讓使用者能從同一個介面連接裝置、觀察讀值並選擇要更新的貼片。",
       "steps": [
@@ -99,11 +99,10 @@
           "更新目標要可辨識",
           "多裝置同時連線時，韌體維護必須能辨識檔案與裝置的對應，更新進度也應與日常感測狀態分開呈現。"
         ]
-      ],
-      "media_note": "本頁以架構、流程與可核對紀錄說明成果；目前未選入足以清楚呈現結果的照片或畫面。"
+      ]
     },
     "en": {
-      "title": "Connecting sensor patches into one usable system.",
+      "title": "BLE patch monitoring and firmware updates across six body sites",
       "summary": "BLE temperature patches, six body-location views, battery status and phone-based firmware updates, connected through an Android workflow.",
       "purpose": "Multi-location sensing requires device identity, location mapping, connection state and an unambiguous update target. ThermoPatch brings these operations into one Android application for connecting patches, observing readings and selecting a device for maintenance.",
       "steps": [
@@ -190,8 +189,7 @@
           "Make maintenance targets explicit",
           "With several nodes connected, a firmware file must be associated with a recognizable device, and update progress kept distinct from sensing state."
         ]
-      ],
-      "media_note": "Architecture, workflow and inspectable records explain the outcomes. No photograph or screenshot meeting the presentation criteria has been selected for this page."
+      ]
     },
     "group": "engineering",
     "card_index": 0,
@@ -236,7 +234,7 @@
       "SD + VERIFY"
     ],
     "zh": {
-      "title": "把一次拍照，整理成可追蹤的取像週期。",
+      "title": "ESP32-S3 定時取像、對焦控制與影像儲存",
       "summary": "以 ESP32-S3 與 OV5640 AF 控制定時照明、對焦重用、JPEG 擷取與 microSD 寫入，讓實驗取像流程可觀察、可追查。",
       "purpose": "長時間生物觀察需要穩定的取像順序與可保存的影像。這個韌體將相機、LED、記憶體和 SD 儲存排成明確週期，並透過日誌區分對焦、取像、待機與寫檔問題。",
       "steps": [
@@ -327,11 +325,10 @@
           "檔案完整性有不同層次",
           "寫入大小檢查能識別短寫入，但無法單獨證明 JPEG 可解碼、影像清楚或長時間沒有漏拍。"
         ]
-      ],
-      "media_note": "本頁以架構、流程與可核對紀錄說明成果；目前未選入足以清楚呈現結果的照片或畫面。"
+      ]
     },
     "en": {
-      "title": "Turning a camera capture into a traceable cycle.",
+      "title": "Timed image acquisition, focus control and storage on ESP32-S3",
       "summary": "ESP32-S3 and OV5640 AF firmware coordinates lighting, focus reuse, JPEG capture and microSD storage for observable experimental imaging.",
       "purpose": "Long-running biological observation needs an explicit capture sequence and recoverable images. This firmware schedules the camera, LED, memory and storage as one cycle, with logs that distinguish focus, capture, standby and file errors.",
       "steps": [
@@ -422,8 +419,7 @@
           "File integrity has layers",
           "Size verification can detect short writes, but alone does not prove JPEG decoding, sharpness or capture completeness over time."
         ]
-      ],
-      "media_note": "Architecture, workflow and inspectable records explain the outcomes. No photograph or screenshot meeting the presentation criteria has been selected for this page."
+      ]
     },
     "group": "engineering",
     "card_index": 1,
@@ -474,7 +470,7 @@
       "report": "docs/VALIDATION-2026-10-22.md"
     },
     "zh": {
-      "title": "把逾時條件，定義到每一個時脈邊緣。",
+      "title": "參數化心跳監測器與逐週期 RTL 驗證",
       "summary": "參數化 Verilog 心跳監測核心，搭配自動檢查 testbench，將逾時、鎖存、清除與重新計時變成可重複驗證的行為。",
       "purpose": "監測系統必須明確定義多久未收到心跳才算逾時、故障訊號是否保持，以及恢復後何時重新計時。本專案先獨立實作這個基本模組，讓時間邊界能在模擬中逐週期檢查。",
       "steps": [
@@ -561,11 +557,10 @@
           "整合時要補時脈條件",
           "RTL 契約是同步取樣。若心跳來自另一時脈或外部訊號，需另外處理 CDC，並評估脈波是否能被取樣。"
         ]
-      ],
-      "media_note": "本頁以架構、流程與可核對紀錄說明成果；目前未選入足以清楚呈現結果的照片或畫面。"
+      ]
     },
     "en": {
-      "title": "Defining a timeout at the clock-edge level.",
+      "title": "Cycle-level RTL verification of a configurable heartbeat monitor",
       "summary": "A parameterized Verilog heartbeat monitor with a self-checking testbench for timeout boundaries, latching, clearing and interval restart.",
       "purpose": "A monitor needs an explicit contract: how many missing heartbeats constitute a timeout, whether that output stays asserted and when counting restarts. This project isolates that module so cycle boundaries can be checked repeatedly in simulation.",
       "steps": [
@@ -652,8 +647,7 @@
           "Add clock assumptions at integration",
           "The RTL assumes synchronous sampling. External or cross-domain heartbeats require CDC handling and pulse-capture analysis."
         ]
-      ],
-      "media_note": "Architecture, workflow and inspectable records explain the outcomes. No photograph or screenshot meeting the presentation criteria has been selected for this page."
+      ]
     },
     "group": "engineering",
     "card_index": 2,
@@ -769,8 +763,7 @@
         "使用相容 NCS 環境建置 xiao_nrf54l15/nrf54l15/cpuapp，核對 overlay。",
         "以相容 BLE client 觀察通知並寫入 sample，比對週期取樣和即時取樣路徑。",
         "分別量測廣播、連線與讀值時的電流，記錄供電端與韌體設定。"
-      ],
-      "media_note": "本頁以架構、流程與可核對紀錄說明成果；目前未選入足以清楚呈現結果的照片或畫面。"
+      ]
     },
     "en": {
       "title": "Intermittent infrared sensing with BLE still reachable.",
@@ -848,8 +841,7 @@
         "Build for xiao_nrf54l15/nrf54l15/cpuapp in a compatible NCS environment and inspect the overlay.",
         "Observe notifications and send sample from a compatible BLE client to compare scheduled and immediate reads.",
         "Measure advertising, connected and sampling current separately, recording the supply point and firmware settings."
-      ],
-      "media_note": "Architecture, workflow and inspectable records explain the outcomes. No photograph or screenshot meeting the presentation criteria has been selected for this page."
+      ]
     },
     "group": "engineering",
     "card_index": 3,
@@ -954,8 +946,7 @@
         "使用相容 Galaxy Watch，確認 Health Platform 版本及 tracker 支援。",
         "授權後執行單次量測，觀察回呼與 tracker 停止。",
         "記錄成功、權限拒絕與服務錯誤情境；連同手錶型號與版本保存。"
-      ],
-      "media_note": "本頁以架構、流程與可核對紀錄說明成果；目前未選入足以清楚呈現結果的照片或畫面。"
+      ]
     },
     "en": {
       "title": "One skin-temperature measurement, with its status intact.",
@@ -1033,8 +1024,7 @@
         "Check Health Platform and tracker support on a compatible Galaxy Watch.",
         "Grant permissions and observe a single callback followed by tracker shutdown.",
         "Record success, denied permission and service-error cases with device and software versions."
-      ],
-      "media_note": "Architecture, workflow and inspectable records explain the outcomes. No photograph or screenshot meeting the presentation criteria has been selected for this page."
+      ]
     },
     "group": "engineering",
     "card_index": 4,
@@ -1075,7 +1065,7 @@
       "MAP + ARRIVALS"
     ],
     "zh": {
-      "title": "從官方車況快照，到可解讀的即時地圖。",
+      "title": "臺北公車動態地圖與短時位置推估",
       "summary": "以臺北市官方動態資料建立公車地圖，提供路線與車牌搜尋、標記聚合、站牌到站預估、收藏，以及依路線線形呈現的短時間位置推估。",
       "purpose": "把官方車況快照、路線與站牌資料整合成可互動查詢的地圖。",
       "decisions": [],
@@ -1154,11 +1144,10 @@
         "以 npm start 啟動伺服器，開啟 localhost:5180。",
         "搜尋路線、選擇車輛與站牌，核對方向、時間與來源署名。",
         "比較遠景、近景與 reduced-motion；確認資料延遲時仍能辨識快照年齡。"
-      ],
-      "media_note": "本頁以架構、流程與可核對紀錄說明成果；目前未選入足以清楚呈現結果的照片或畫面。"
+      ]
     },
     "en": {
-      "title": "From official snapshots to an interpretable live bus map.",
+      "title": "Taipei bus map and short-term position estimation",
       "summary": "An interactive map built on official Taipei bus snapshots, with route and vehicle search, marker clustering, stop arrival estimates, favorites, and short-term position estimation along route geometry.",
       "purpose": "Bring official vehicle snapshots, route geometry, and stops into an interactive map.",
       "decisions": [],
@@ -1237,8 +1226,7 @@
         "Run npm start and open localhost:5180.",
         "Search a route and inspect a vehicle and stop, checking direction, timestamps and attribution.",
         "Compare overview, close-up and reduced-motion states, including delayed snapshots."
-      ],
-      "media_note": "Architecture, workflow and inspectable records explain the outcomes. No photograph or screenshot meeting the presentation criteria has been selected for this page."
+      ]
     },
     "group": "engineering",
     "card_index": 5,
@@ -1519,8 +1507,7 @@
         "從儀器組成與操作流程閱讀量測鏈。",
         "檢查方法設定、時間欄位及狀態回傳是否對應。",
         "分析 CSV 時先確認單位與量測條件，再進行校正或比較。"
-      ],
-      "media_note": "本頁圖像以已核對的架構與輸出說明為主；實際結果照片將於有合適素材時補充。"
+      ]
     },
     "en": {
       "title": "Single-button chronoamperometry, from instrument control to CSV.",
@@ -1597,8 +1584,7 @@
         "Follow the instrument components and operating sequence to understand the acquisition chain.",
         "Compare method settings, time fields and returned status.",
         "Check CSV units and conditions before calibration or cross-run comparisons."
-      ],
-      "media_note": "Images explain the reviewed architecture and outputs. Suitable result photographs can be added when available."
+      ]
     },
     "group": "research",
     "card_index": 6,
@@ -1643,7 +1629,7 @@
       "RUN RECORD"
     ],
     "zh": {
-      "title": "串接流體控制、手機取像與實驗紀錄。",
+      "title": "微流體停流控制與手機影像時間對齊",
       "summary": "開發中的微流體整合原型，串接 ESP32-S3 幫浦／微閥控制、Android 方法設定、手機取像、ROI 分析與實驗紀錄。",
       "purpose": "讓進樣控制、停流觀察與資料保存能對應同一段實驗時間序列。",
       "decisions": [],
@@ -1717,11 +1703,10 @@
         "先閱讀方法、控制、影像和紀錄四層的對應。",
         "檢查同一實驗的事件與影像時間是否一致。",
         "比較流體結果時，保留晶片、管路和溶液條件。"
-      ],
-      "media_note": "本頁以架構、流程與可核對紀錄說明成果；目前未選入足以清楚呈現結果的照片或畫面。"
+      ]
     },
     "en": {
-      "title": "Connecting fluid control, phone imaging and experiment records.",
+      "title": "Stop-flow control and time alignment of phone video",
       "summary": "An in-development microfluidic prototype connecting ESP32-S3 pump/valve control, Android methods, phone imaging, ROI analysis, and experiment records.",
       "purpose": "Align sample delivery, stop-flow observation, and stored records on one experimental timeline.",
       "decisions": [],
@@ -1795,8 +1780,7 @@
         "Read the relationship between method, controller, image and record layers.",
         "Check event and media timing for the same run.",
         "Retain chip, tubing and fluid conditions when comparing outcomes."
-      ],
-      "media_note": "Architecture, workflow and inspectable records explain the outcomes. No photograph or screenshot meeting the presentation criteria has been selected for this page."
+      ]
     },
     "group": "research",
     "card_index": 7,
@@ -1915,8 +1899,7 @@
         "從排程、控制與回授資料理解平台行為。",
         "檢查初始參考、單位及兩軸時間對齊。",
         "比較模式時保存負載與樣品位置，連同模型或量測方式解讀。"
-      ],
-      "media_note": "本頁圖像以已核對的架構與輸出說明為主；實際結果照片將於有合適素材時補充。"
+      ]
     },
     "en": {
       "title": "Controlling two-axis rotation and analyzing orientation over time.",
@@ -1997,8 +1980,7 @@
         "Read schedule, control and feedback together.",
         "Check startup reference, units and time alignment between axes.",
         "Retain load and sample position when comparing modes, with the model or measurement used."
-      ],
-      "media_note": "Images explain the reviewed architecture and outputs. Suitable result photographs can be added when available."
+      ]
     },
     "group": "research",
     "card_index": 8,
@@ -2043,7 +2025,7 @@
       "CSV + SYNC"
     ],
     "zh": {
-      "title": "從汗壓相關電訊號，到可回查的量測紀錄。",
+      "title": "穿戴式汗壓感測、基線處理與 BLE 資料擷取",
       "summary": "以 nRF52840、BLE 與 Android 串接汗壓相關電訊號、溫度、即時趨勢與 CSV 紀錄，研究穿戴式感測資料的判讀與保存。",
       "purpose": "把汗液壓力相關量測串接至可觀察、匯出與追蹤的手機資料流程。",
       "decisions": [],
@@ -2117,11 +2099,10 @@
         "從裝置、App 與記錄欄位理解一次量測。",
         "比對原始讀值、baseline、時間和匯出欄位。",
         "跨實驗比較前保留貼片與環境條件，使用對應校正方式。"
-      ],
-      "media_note": "本頁以架構、流程與可核對紀錄說明成果；目前未選入足以清楚呈現結果的照片或畫面。"
+      ]
     },
     "en": {
-      "title": "From pressure-related signals to traceable wearable records.",
+      "title": "Wearable sweat-pressure sensing, baseline correction and BLE acquisition",
       "summary": "An nRF52840, BLE, and Android workflow connecting sweat-pressure-related signals, temperature, live trends, and CSV records for wearable sensing research.",
       "purpose": "Connect sweat-pressure-related measurements to an observable, exportable phone data workflow.",
       "decisions": [],
@@ -2195,8 +2176,7 @@
         "Follow one operation through the device, application and record fields.",
         "Compare raw value, baseline, timestamps and exported columns.",
         "Retain patch and environmental conditions and apply the matching calibration before comparing runs."
-      ],
-      "media_note": "Architecture, workflow and inspectable records explain the outcomes. No photograph or screenshot meeting the presentation criteria has been selected for this page."
+      ]
     },
     "group": "research",
     "card_index": 9,
@@ -2259,7 +2239,7 @@
       "GROUND RECORD"
     ],
     "zh": {
-      "title": "把樣品操作需求接到地面載荷原型。",
+      "title": "太空微流體載荷的地面控制與介面整合",
       "summary": "面向預計太空實驗的樣品處理與載荷整合開發，整理系統需求、子系統介面、幫浦／微閥序列控制及晶片／機構 CAD。",
       "purpose": "分層規劃地面準備、樣品承載與任務資料需求，建立可供原型整合的設計基線。",
       "decisions": [],
@@ -2333,11 +2313,10 @@
         "依本頁架構理解子系統責任與資料方向。",
         "閱讀公開範圍內的整合說明，對照不同版本的用途。",
         "針對特定環境需求，另行定義測試條件與判讀標準。"
-      ],
-      "media_note": "本頁以架構、流程與可核對紀錄說明成果；目前未選入足以清楚呈現結果的照片或畫面。"
+      ]
     },
     "en": {
-      "title": "Turning sample-handling requirements into a ground payload prototype.",
+      "title": "Ground control and interface integration for a space microfluidic payload",
       "summary": "Sample-processing and payload-integration development for a planned space experiment, covering requirements, subsystem interfaces, pump/valve sequencing, and chip/mechanical CAD.",
       "purpose": "Separate ground preparation, sample containment, and mission-data requirements into a prototype design baseline.",
       "decisions": [],
@@ -2411,8 +2390,7 @@
         "Use the architecture to understand responsibilities and data direction.",
         "Read the public integration scope and distinguish revision purposes.",
         "Define specific conditions and acceptance criteria for any target environment."
-      ],
-      "media_note": "Architecture, workflow and inspectable records explain the outcomes. No photograph or screenshot meeting the presentation criteria has been selected for this page."
+      ]
     },
     "group": "research",
     "card_index": 10,
@@ -2457,7 +2435,7 @@
       "GUI + METRICS"
     ],
     "zh": {
-      "title": "從原始影像，到可檢查的輪廓與運動分析。",
+      "title": "實驗影像配準、輪廓分割與運動量化",
       "summary": "以 Python、OpenCV 與 PyQt5 建立影像前處理、分割、配準和運動分析工具，將實驗取像延伸至可操作的分析流程。",
       "purpose": "協助生物實驗整理影像、觀察運動行為並比對分析結果。",
       "decisions": [],
@@ -2531,11 +2509,10 @@
         "先確認影像來源與尺度，再逐階段查看處理結果。",
         "對照原圖、分割與輪廓，保留使用的參數。",
         "以人工標註或代表性影格檢查量化輸出的適用性。"
-      ],
-      "media_note": "本頁圖像以已核對的架構與輸出說明為主；實際結果照片將於有合適素材時補充。"
+      ]
     },
     "en": {
-      "title": "From source images to inspectable contours and motion analysis.",
+      "title": "Image registration, contour segmentation and motion quantification",
       "summary": "Python, OpenCV, and PyQt5 tools for preprocessing, segmentation, registration, and motion analysis, extending experimental images into an operable analysis workflow.",
       "purpose": "Organize experimental images, observe biological motion, and compare analysis outputs.",
       "decisions": [],
@@ -2609,8 +2586,7 @@
         "Confirm image source and scale, then inspect each processing stage.",
         "Compare original, segmented and contour views while retaining parameters.",
         "Use manual labels or representative frames to assess the output's intended use."
-      ],
-      "media_note": "Images explain the reviewed architecture and outputs. Suitable result photographs can be added when available."
+      ]
     },
     "group": "research",
     "card_index": 11,
@@ -2729,8 +2705,7 @@
         "從進樣端、流道與海綿吸液端理解原型。",
         "比較條件時記錄海綿初始含液狀態、液面與裝置擺放。",
         "連續觀察填充與輸送過程，再討論流動穩定性。"
-      ],
-      "media_note": "本頁以架構、流程與可核對紀錄說明成果；目前未選入足以清楚呈現結果的照片或畫面。"
+      ]
     },
     "en": {
       "title": "Driving microfluidic transport with PVA absorption, not an electric pump.",
@@ -2807,8 +2782,7 @@
         "Follow the loading end, channel and PVA absorber through the prototype.",
         "Record initial wetting, liquid levels and placement when comparing conditions.",
         "Observe filling and transport over time before assessing stability."
-      ],
-      "media_note": "Architecture, workflow and inspectable records explain the outcomes. No photograph or screenshot meeting the presentation criteria has been selected for this page."
+      ]
     },
     "group": "research",
     "card_index": 12,
@@ -3341,6 +3315,328 @@
     }
   },
   {
+    "slug": "thermopatch-v2",
+    "name": "ThermoPatch V2",
+    "repo": null,
+    "domain": "OFFLINE WEARABLE SYSTEMS",
+    "tags": "Android / Room / BLE / Zephyr",
+    "nodes": [
+      "PATCH LOG",
+      "BLE HISTORY",
+      "ROOM + QUEUE",
+      "BATCH ACK"
+    ],
+    "group": "research",
+    "branch": null,
+    "gallery": [],
+    "sources": [],
+    "zh": {
+      "title": "多貼片離線記錄與 Android 斷線續傳",
+      "summary": "貼片可在手機不在附近時保留溫度紀錄。Android 端透過 BLE 分批取回歷史，寫入 Room，再由背景任務上傳。每台裝置的取回進度與每批資料的上傳狀態分開保存，讓兩種連線能各自恢復。",
+      "purpose": "長時間量測會遇到手機離開、網路暫停或同一部位更換貼片。這套系統的目標是讓研究者事後仍能辨識每筆紀錄的來源，並分辨尚未取回、已在手機保存、等待伺服器確認三種狀態。",
+      "results": [
+        [
+          "離線與同步",
+          "手機保留歷史與待傳資料，輪流同步多台裝置。換片後需保留舊樣本的裝置身分，不能把舊紀錄改掛到新貼片。"
+        ],
+        [
+          "本機軟體驗證",
+          "2026-11-18 的紀錄包含 246 次通過的 App 測試執行，以類別和方法名稱去重為 241 項。首輪略過的 8 項另在隔離環境補跑通過。"
+        ],
+        [
+          "手機升級紀錄",
+          "另一輪既有手機升級前後檢查保留了原有歷史、配對及待傳狀態。這是升級保留測試，與本機模擬的上傳流程分開。"
+        ]
+      ],
+      "architecture": [
+        [
+          "貼片",
+          "nRF54L15 與 MLX90614 記錄物體溫度；無需讓手機持續在線。"
+        ],
+        [
+          "手機擷取",
+          "按裝置管理歷史讀取位置，在裝置間輪替取回。"
+        ],
+        [
+          "本機儲存",
+          "Room 分別保存歷史、指派資訊、同步進度與待傳狀態。"
+        ],
+        [
+          "背景傳送",
+          "依來源組成批次，檢查回執，讓未確認的資料保留重試資格。"
+        ]
+      ],
+      "steps": [
+        [
+          "離線記錄",
+          "貼片保留取樣歷史，手機重連時先辨識裝置與取回進度。"
+        ],
+        [
+          "落地與顯示",
+          "讀回的樣本寫入本機資料庫，趨勢畫面可從本機取得，不必等遠端回覆。"
+        ],
+        [
+          "上傳與核對",
+          "背景工作讀出待傳項目。若回執不完整，不能將整批視為成功；保留差異以供重試與核對。"
+        ]
+      ],
+      "analysis": [
+        [
+          "接收與上傳是兩種進度",
+          "本機能畫出曲線，只表示樣本已到手機。判讀雲端缺口時，要先確認該批資料是否仍在待傳佇列。"
+        ],
+        [
+          "裝置替換的時間邊界",
+          "同一部位可能先後使用多台裝置。以目前指派回填舊資料，會抹去換片前後的來源差異。"
+        ],
+        [
+          "R2 延伸：動作與溫度",
+          "R2 開發版採三軸 26 Hz，FIFO 累積 104 筆約為 4 秒。這是批次設定，仍須分別核對掉樣、時間對齊和耗電；未宣稱完成活動辨識。"
+        ]
+      ],
+      "reproduce": [
+        "以合成資料安排裝置 A 離線、B 持續上傳，再讓 A 回連；分別核對兩台的時間範圍與待傳筆數。",
+        "在伺服器已接收、手機尚未取得回執時模擬中斷；重試後比對兩端的唯一樣本數與來源。"
+      ],
+      "limits": "本頁介紹研究版本的設計及既有檢查。未開放程式、帳號或量測資料。軟體測試不等於長期配戴、溫度精度或正式雲端驗收。",
+      "caption": "記錄與同步流程示意。貼片取回與伺服器確認各有自己的進度。",
+      "source_note": "依 Android 團隊版 1.2.0 的資料保留紀錄、2026-11-18 本機驗收摘要及 R2 開發說明整理。"
+    },
+    "en": {
+      "title": "Offline logging and resumable sync for multiple wearable patches",
+      "summary": "A patch can retain temperature records while the phone is away. Android retrieves history in BLE batches, stores it in Room and uploads it in the background. Per-device retrieval progress and per-batch upload status let each connection recover independently.",
+      "purpose": "Long sessions can span phone disconnects, network outages and sensor replacement at the same body site. The system distinguishes samples still on a patch from those stored on the phone or awaiting server acknowledgement.",
+      "results": [
+        [
+          "Offline operation",
+          "The phone retains history and pending records while cycling through devices. Replacing a patch must preserve the identity of the source of each earlier sample."
+        ],
+        [
+          "Local software checks",
+          "The 18 Nov 2026 record reports 246 successful app test executions, or 241 distinct class and method names. Eight checks skipped in the first run passed separately with isolated fixtures."
+        ],
+        [
+          "Phone upgrade",
+          "Separate before-and-after checks on an existing phone preserved recorded history, pairings and pending state. Upgrade retention and simulated uploads were tested separately."
+        ]
+      ],
+      "architecture": [
+        [
+          "Patch log",
+          "The nRF54L15 and MLX90614 log object temperature without a continuous phone connection."
+        ],
+        [
+          "BLE retrieval",
+          "The phone tracks a read position per device and rotates between patches."
+        ],
+        [
+          "Local persistence",
+          "Room stores history, assignments, sync progress and pending state."
+        ],
+        [
+          "Background upload",
+          "Workers group samples by source, check receipts and retain unconfirmed data for retry."
+        ]
+      ],
+      "steps": [
+        [
+          "Record offline",
+          "The patch retains history. On reconnect the phone identifies the device and its read position."
+        ],
+        [
+          "Persist and display",
+          "Room stores retrieved samples. The trend screen can query the local database without waiting for the server."
+        ],
+        [
+          "Upload and reconcile",
+          "A background worker processes queued records. An incomplete acknowledgement must not mark the entire batch as delivered."
+        ]
+      ],
+      "analysis": [
+        [
+          "Two progress markers",
+          "A plotted record confirms arrival on the phone. When a cloud record is missing, first check whether the batch is still pending."
+        ],
+        [
+          "Sensor replacement",
+          "Several devices may occupy the same body site over time. Applying the current assignment to old samples would erase the change of source."
+        ],
+        [
+          "R2 motion extension",
+          "The R2 development configuration samples three axes at 26 Hz. A 104-sample FIFO batch spans roughly four seconds. Dropouts, clock alignment and power still require separate checks; this is not an activity classifier."
+        ]
+      ],
+      "reproduce": [
+        "In a synthetic session, leave A offline while B uploads, then reconnect A. Compare recorded time ranges and pending counts for each device.",
+        "Simulate a lost receipt after server acceptance. After retrying, compare unique sample counts and source identity at both ends."
+      ],
+      "limits": "This research overview excludes implementation files, accounts and recordings. Software checks do not establish long-term wear performance, temperature accuracy or production cloud acceptance.",
+      "caption": "Logging and synchronization flow. Device retrieval and server acknowledgement have separate progress markers.",
+      "source_note": "Based on Android team build 1.2.0 upgrade records, the local verification summary dated 18 Nov 2026 and R2 development notes."
+    }
+  },
+  {
+    "slug": "sky130-counter",
+    "name": "SKY130 Counter",
+    "repo": null,
+    "domain": "DIGITAL IC DESIGN",
+    "tags": "Verilog / LibreLane / KLayout / OpenSTA",
+    "nodes": [
+      "RTL",
+      "SYNTHESIS",
+      "PLACE + ROUTE",
+      "DRC / LVS / STA"
+    ],
+    "group": "engineering",
+    "branch": null,
+    "gallery": [],
+    "sources": [],
+    "zh": {
+      "title": "SKY130 數位電路：從 RTL 到版圖驗證",
+      "summary": "在 Raspberry Pi 5 的 ARM64 環境使用 LibreLane，將 4 位元同步計數器映射至 SKY130HD 標準元件庫，完成合成、擺放、繞線與 GDSII 輸出。以同一組功能案例比較三種電路表示，再分別檢查幾何、連接與時序。",
+      "purpose": "小型計數器的狀態可以逐拍預測，適合作為數位後端流程的基準設計。即使輸出序列正確，仍須確認版圖能還原出同一個電路，且資料能在指定的時脈條件下被暫存器取樣。",
+      "results": [
+        [
+          "功能與邏輯",
+          "RTL、通用合成網表與佈線後零延遲功能網表各通過同一組 42 項檢查。三階段共用測項，不是 126 個不同案例。"
+        ],
+        [
+          "幾何與連接",
+          "80 × 80 µm 版圖在本次 Magic 與 KLayout 規則檢查下均為零違規。Netgen 核對兩種抽取路徑均唯一匹配；兩套 GDSII 輸出的幾何 XOR 無差異。"
+        ],
+        [
+          "佈線後時序",
+          "20 ns 時脈約束下，9 組分析角落的最差 setup 餘裕為 +13.5726 ns，最差 hold 餘裕為 +0.1210 ns。這是 OpenSTA 分析，不是矽晶片量測。"
+        ]
+      ],
+      "architecture": [
+        [
+          "RTL 規格",
+          "時脈上升緣執行同步重設、保持或模 16 加一。"
+        ],
+        [
+          "標準元件映射",
+          "Yosys 將邏輯轉成網表，供後端配置與繞線使用。"
+        ],
+        [
+          "實體設計",
+          "以 SKY130A 製程及高密度元件庫建立版圖，保留繞線後的寄生參數。"
+        ],
+        [
+          "驗證",
+          "以幾何規則、網表比對與靜態時序分析分別檢查三類風險。"
+        ]
+      ],
+      "steps": [
+        [
+          "定義行為",
+          "建立重設優先於計數使能的同步行為，涵蓋保持與溢位回零。"
+        ],
+        [
+          "比較功能",
+          "在 RTL、合成與佈線後模型上使用相同刺激，逐拍核對輸出。"
+        ],
+        [
+          "抽取與比對",
+          "從版圖抽取連接關係，與設計網表比對；以萃取的 SPEF 進行多角落時序分析。"
+        ]
+      ],
+      "analysis": [
+        [
+          "零延遲網表的用途",
+          "共用測試能辨別映射前後的邏輯差異，但不包含導線延遲；時序需另讀 STA。"
+        ],
+        [
+          "最小餘裕",
+          "hold 只剩 0.1210 ns，應獨立檢查短路徑。僅看較大的 setup 餘裕會忽略這項約束。"
+        ],
+        [
+          "適用設定",
+          "本次採用 4 ns I/O 延遲與 0.25 ns 時脈不確定度。改變介面假設後，原來的餘裕不能直接沿用。"
+        ]
+      ],
+      "reproduce": [
+        "先檢查同步重設與使能同拍生效、保持及 15 回到 0 的狀態序列。",
+        "比對寄生參數、時脈與 I/O 約束，再分開檢查各角落的 setup、hold 和違規數。"
+      ],
+      "limits": "完成的是設計工具流程，未流片。50 MHz 是此次約束目標，不是實測最高頻率；規則檢查限於這次啟用的項目。",
+      "caption": "數位設計與驗證流程示意；不含版圖檔、網表或硬體描述原始碼。",
+      "source_note": "依既有 LibreLane 3.0.17、SKY130A 設計與驗證摘要整理。"
+    },
+    "en": {
+      "title": "SKY130 digital design from RTL to layout verification",
+      "summary": "On a Raspberry Pi 5 running ARM64 Linux, LibreLane mapped a four-bit synchronous counter to SKY130HD standard cells and produced a routed GDSII layout. A common test suite compared three circuit representations, followed by geometry, connectivity and timing checks.",
+      "purpose": "The counter has an unambiguous expected state on every clock edge. That makes it a useful reference design for separating logic correctness from layout connectivity and timing closure.",
+      "results": [
+        [
+          "Functional checks",
+          "RTL, the generic synthesized netlist and the zero-delay post-route model each passed the same 42 checks. These are not 126 different tests."
+        ],
+        [
+          "Geometry and connectivity",
+          "For the 80 × 80 µm layout, the selected Magic and KLayout rule checks reported no violations. Netgen found a unique match on both extraction paths. A geometry XOR of both GDSII outputs found no differences."
+        ],
+        [
+          "Post-route timing",
+          "With a 20 ns clock constraint, the worst setup slack across nine corners was +13.5726 ns and worst hold slack was +0.1210 ns. These are OpenSTA results, not silicon measurements."
+        ]
+      ],
+      "architecture": [
+        [
+          "RTL specification",
+          "On each rising edge the circuit resets, holds or increments modulo 16."
+        ],
+        [
+          "Cell mapping",
+          "Yosys synthesizes the design into a netlist for physical implementation."
+        ],
+        [
+          "Physical design",
+          "SKY130A and the high-density library define the layout. Routing supplies extracted parasitics."
+        ],
+        [
+          "Verification",
+          "Rule checks, netlist comparison and static timing analysis address different failure modes."
+        ]
+      ],
+      "steps": [
+        [
+          "Specify behavior",
+          "Give synchronous reset priority over count enable and cover hold and rollover."
+        ],
+        [
+          "Compare function",
+          "Apply the same stimuli to RTL, synthesized and routed models. Compare outputs edge by edge."
+        ],
+        [
+          "Extract and check",
+          "Match connectivity extracted from layout against the design netlist. Use SPEF parasitics for multi-corner timing."
+        ]
+      ],
+      "analysis": [
+        [
+          "Zero-delay models",
+          "A common suite can expose logic changes during mapping. It does not test interconnect delays; that requires timing analysis."
+        ],
+        [
+          "Smallest margin",
+          "The minimum hold slack is only 0.1210 ns. Check short paths separately rather than relying on the larger setup margin."
+        ],
+        [
+          "Constraint context",
+          "The analysis assumes 4 ns I/O delay and 0.25 ns clock uncertainty. Changing those assumptions changes the reported margins."
+        ]
+      ],
+      "reproduce": [
+        "Check simultaneous reset and enable, hold and the transition from 15 to zero.",
+        "Match parasitics, clock and I/O constraints before comparing setup slack, hold slack and violations per corner."
+      ],
+      "limits": "This is a design flow, not fabricated silicon. The 50 MHz clock is a constraint, not a measured maximum. DRC results apply only to the enabled checks.",
+      "caption": "Design and verification flow only. No layout files, netlists or HDL source are distributed.",
+      "source_note": "Based on the archived LibreLane 3.0.17 and SKY130A implementation and verification summary."
+    }
+  },
+  {
     "slug": "afpga",
     "name": "NYCU-AFPGA",
     "repo": "NYCU-AFPGA-Labs",
@@ -3428,8 +3724,7 @@
         "使用相容 Quartus，先檢查 top-level、device、腳位及相對 IP 路徑。",
         "依 Lab 測試矩陣對照輸入與輸出；重建時可使用短 ASCII 工作路徑。",
         "Lab 8 需確認 Qsys 與 hps_0.h 位址一致，再分別驗證硬體與 Linux 軟體。"
-      ],
-      "media_note": "本頁圖像以已核對的架構與輸出說明為主；實際結果照片將於有合適素材時補充。"
+      ]
     },
     "en": {
       "title": "Eight labs from digital logic to HPS/FPGA integration.",
@@ -3507,8 +3802,7 @@
         "Inspect top-level, device, pins and IP paths in a compatible Quartus version.",
         "Compare results with the lab test matrix; a short ASCII work path can help rebuilds.",
         "For Lab 8, match Qsys addresses with hps_0.h and verify hardware and Linux software separately."
-      ],
-      "media_note": "Images explain the reviewed architecture and outputs. Suitable result photographs can be added when available."
+      ]
     },
     "group": "coursework",
     "card_index": 13,
@@ -3624,8 +3918,7 @@
         "依 ENVIRONMENT 準備環境及有權使用的資料，公開版不含病患影像或模型權重。",
         "先核對資料切分、標籤與指標，再嘗試重建訓練流程。",
         "將新的訓練紀錄與歷史結果分開保存，特別記錄受試者與影格的切分單位。"
-      ],
-      "media_note": "本頁圖像以已核對的架構與輸出說明為主；實際結果照片將於有合適素材時補充。"
+      ]
     },
     "en": {
       "title": "Classification, segmentation and detection: five experiments examined.",
@@ -3703,8 +3996,7 @@
         "Prepare the documented environment and authorized data; public files exclude patient images and weights.",
         "Check split units, labels and metrics before rebuilding training.",
         "Keep new runs separate from historical results and identify subject-level versus frame-level splits."
-      ],
-      "media_note": "Images explain the reviewed architecture and outputs. Suitable result photographs can be added when available."
+      ]
     },
     "group": "coursework",
     "card_index": 14,
@@ -3838,8 +4130,7 @@
         "使用 GCC GNU C11 編譯，在獨立目錄執行會寫檔的圖論或 Huffman 程式。",
         "執行 tools/verify_course.py，對照原本的驗證條件。",
         "分析歷史圖時保留資料大小與環境，勿直接當作目前電腦的效能數字。"
-      ],
-      "media_note": "本頁圖像以已核對的架構與輸出說明為主；實際結果照片將於有合適素材時補充。"
+      ]
     },
     "en": {
       "title": "Nine C assignments, from data representation to algorithm output.",
@@ -3917,8 +4208,7 @@
         "Compile with GCC GNU C11 and isolate file-writing graph or Huffman runs.",
         "Run tools/verify_course.py and compare the documented conditions.",
         "Retain input size and environment when interpreting archived timing figures."
-      ],
-      "media_note": "Images explain the reviewed architecture and outputs. Suitable result photographs can be added when available."
+      ]
     },
     "group": "coursework",
     "card_index": 15,

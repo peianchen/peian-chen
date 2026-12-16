@@ -1,6 +1,10 @@
 # Project content guide
 
-The portfolio contains 20 projects, with a Chinese and English page for each.
+The portfolio contains 22 projects, with a Chinese and English page for each.
+Each card links to a technical analysis in `content/engineering-*.json`. Each
+entry has a title, a design decision and a check or worked example per language.
+Never report a proposed check as an observed result. Keep private code, build
+files, participant data, theses and defense material out of the public site.
 The catalogue is not a list of equally mature products: research prototypes,
 focused firmware/RTL modules, applications and coursework are labelled separately.
 
