@@ -13,14 +13,14 @@
   },
   "pressible": {
     "zh": {
-      "title": "基線偏移與壓力靈敏度",
-      "decision": "扣除各自的基線，可以讓兩片貼片的電訊號在起始壓力下對齊。但若相同的壓力增量引起不同幅度的訊號變化，兩片套用同一個分級門檻，就可能在不同壓力下跨過門檻。",
-      "check": "建議驗證：固定溫度與液體條件，讓兩片貼片反覆承受相同的低、中、高三階參考壓力。將低點對齊後，若兩片的訊號差距隨壓力擴大且超出重複量測的波動範圍，單靠基線平移便不足以解釋差異。"
+      "title": "同樣的等級代表同樣的壓力嗎？",
+      "decision": "每片貼片以自己的基線正規化。假設兩片的基線分別為 100 與 200，相同的 10 單位增量會得到 1.10 與 1.05 兩個比值。分級前的相對變化不同，光看手機上的等級無法反推兩片的原始值。",
+      "check": "這是算例，不是貼片實測。若要比較壓力靈敏度，需要同一組參考壓力、原始電訊號和當時基線，才能分辨差異出在感測端還是分級門檻。"
     },
     "en": {
-      "title": "Baseline offset and pressure sensitivity",
-      "decision": "Subtracting each patch’s baseline can align the electrical signals at the starting pressure. If the same pressure increment produces different signal changes, the two patches could cross a shared classification threshold at different pressures.",
-      "check": "Proposed check: Hold temperature and fluid conditions constant and repeat the same low, medium and high reference pressures on both patches. After aligning the low points, look for a gap that grows with pressure and exceeds the variation across repeats. A baseline offset alone would not explain that pattern."
+      "title": "Do equal grades imply equal pressure?",
+      "decision": "Each patch normalizes by its own baseline. Starting at 100 and 200, the same increment of 10 units gives ratios of 1.10 and 1.05. The relative changes differ before grading, and a displayed grade cannot reveal the original values.",
+      "check": "This is an arithmetic example, not a patch measurement. Comparing pressure sensitivity requires the same reference pressures, raw signals and contemporaneous baselines to separate sensor response from grading thresholds."
     }
   },
   "biosignal-dashboard": {

@@ -10,14 +10,37 @@ focused firmware/RTL modules, applications and coursework are labelled separatel
 
 ## Content sources
 
-- `content/case_studies.json` contains the existing architecture, workflow,
-  results, analysis, scope and reviewed image captions.
+- `content/case_studies.json` contains the bilingual purpose, architecture, workflow,
+  design decisions, results, interpretation, reader checks, limits, source notes
+  and reviewed figure captions for each case.
 - `content/project_briefs.json` adds a concise output/evidence brief, a specific
   three-step implementation walkthrough, direct implementation-reading links and
   two manually selected related projects. Every entry has both languages.
 - `content/media-sources.json` records the selected media and hashes.
-- `tools/build_case_studies.py` renders both languages and updates homepage card
-  summaries and evidence lines without replacing the surrounding homepage.
+- `tools/build_case_studies.py` renders both languages, including the homepage
+  summaries and evidence lines. Expanded cards use the case purpose and limits
+  and the corresponding brief's output, not a separate copy of the text.
+
+## December 2026 review
+
+All 22 cases were revisited against implementation records, design documents,
+figures or archived evaluations. The scope varies by project. Source notes
+describe the basis for each result. The review did not repeat the experiments.
+Examples of distinctions the pages preserve:
+
+- Wearables: a screen value, a device sample, a pending upload and a confirmed
+  record represent different stages. Synthetic fixtures are identified separately.
+- Space systems: a mechanical photograph does not establish firmware configuration.
+  The standalone heartbeat monitor and the later recovery prototype have separate
+  test scopes. Direction averages describe simulations, not measured gravity.
+- Electronics: isothermal electrical agreement does not imply a unique inverse
+  temperature. Timing constraints and extracted delays are not silicon measurements.
+- Coursework: report the dataset split, graph input or particular FPGA build
+  with its result. Do not merge a teaching example with a photographed run.
+
+Project links point to previously public documentation, not to implementation
+files or downloads. The project input material and the detailed local review
+ledger are not included in the publication.
 
 The 2026-10-23 content pass cross-checked the public project READMEs and relevant
 release, source and verification records. It did not rerun sensor experiments,

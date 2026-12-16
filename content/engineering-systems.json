@@ -25,14 +25,14 @@
   },
   "taipei-bus": {
     "zh": {
-      "title": "路線折返時的位置歧義",
-      "decision": "同一條道路可能同時承載去、回程。只選最近的路線線段，位置雖貼合道路，前後兩次快照卻可能被分到相反方向，使標記沿錯誤站序移動。",
-      "check": "建議測例：保留相同經緯度，僅改變行駛方向與下一站。比較候選路段及站序；缺少方向資訊時，應將位置推估和最後一筆官方回報分開顯示。"
+      "title": "兩個路段共用同一座標時，車點該落在哪裡？",
+      "decision": "公車折返時，去、回程可能共用一段道路。與定位點距離最近的線段不一定是車輛目前所在的路段。模型也會比較車頭方位和上次沿線進度，避免車點跳到路線另一端。",
+      "check": "讀者可固定一組座標和方位，只改變上次沿線進度，再比較兩個候選路段的評分。站牌是否屬於這條支線，則要另查站序，不能用車點位置決定。"
     },
     "en": {
-      "title": "Ambiguity on overlapping routes",
-      "decision": "Outbound and inbound trips can share a road. Snapping to the closest segment may look geometrically correct yet send consecutive positions along opposite stop sequences.",
-      "check": "Proposed test: hold coordinates fixed and change only the direction and next stop. Compare candidate segments and stop order. If direction is unknown, keep the last reported position distinguishable from an estimate."
+      "title": "Which segment owns a shared coordinate?",
+      "decision": "An outbound and a returning bus can follow the same stretch of road. The nearest line segment may place a vehicle on the wrong leg. Heading and previous progress along the route help distinguish the candidates.",
+      "check": "Hold the coordinates and heading fixed and vary only the previous route progress. Compare the scores for the two candidates. Whether a stop belongs to a branch is a separate stop-sequence question, not a consequence of vehicle position."
     }
   },
   "open-ldac": {

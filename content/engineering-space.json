@@ -1,26 +1,26 @@
 {
   "spacecellcam": {
     "zh": {
-      "title": "取像節拍與寫卡延遲",
-      "decision": "分析定時影像時，應以擷取時刻計算影格間隔。若改用存檔完成時刻，前後兩張照片的寫卡耗時差也會算進去，讓等間隔拍攝看起來忽快忽慢。",
-      "check": "建議以合成時序驗證：每隔十秒擷取一張，共三張，僅第二張寫卡多花兩秒。其餘延遲相同時，兩段存檔間隔應依序為十二秒與八秒，取像間隔則都是十秒。"
+      "title": "寫卡變慢，是否代表拍攝間隔也變了？",
+      "decision": "韌體以拍攝嘗試的起點安排下一輪，實際曝光還受喚醒、補光與取像延遲影響。若只看檔案完成時間，還會混入每一張寫卡耗時的差值。",
+      "check": "假設連續三次拍攝起點相隔 10 秒，只有第二張寫卡多花 2 秒，其餘延遲不變。存檔間隔會先變成 12 秒，再縮成 8 秒。這是時序算例，沒有量到感測器曝光時刻。"
     },
     "en": {
-      "title": "Capture cadence and SD write latency",
-      "decision": "Use capture timestamps to calculate frame intervals. Measuring from one completed save to the next adds the difference in SD write times between consecutive frames, making a steady capture cadence look uneven.",
-      "check": "Proposed timing test: model three captures ten seconds apart and add two seconds to the second SD write only. With all other delays equal, saves should finish twelve seconds apart and then eight seconds apart, while both capture intervals remain ten seconds."
+      "title": "Does a slower write mean a longer capture interval?",
+      "decision": "The scheduler uses the start of a capture attempt, while wake-up, lighting and acquisition affect exposure timing. File completion times also include the change in write latency between frames.",
+      "check": "Suppose three attempts start 10 seconds apart. If only the second write takes an extra 2 seconds and all other latencies stay fixed, saves finish 12 seconds apart and then 8 seconds apart. This timing example does not measure exposure timestamps."
     }
   },
   "space-bmc": {
     "zh": {
-      "title": "心跳電位與訊號停滯",
-      "decision": "公開版心跳監測器在時脈上升緣判讀輸入電位，不要求心跳訊號翻轉。若輸入卡在高電位，每一拍都會重新計時，因此沒有逾時也不能證明上游仍在運作。",
-      "check": "建議追加功能模擬：將門檻設為五拍，兩組心跳在第一拍皆為高電位，之後一組持續為低，另一組維持為高。第六拍應只有前者逾時，可藉此區分電位取樣與邊緣偵測。"
+      "title": "持續高電位算幾次心跳？",
+      "decision": "直接把高電位送到獨立監測器，每個時脈上升緣都會重新計時。整合版先把外部接腳的上升緣轉成一次事件，因此訊號一直維持高電位，不會持續刷新計時器。",
+      "check": "讀波形時先確認觀察點是在接腳、邊緣偵測器後方，還是監測器輸入。相同的外部電位不一定會讓這三處出現相同的事件序列。"
     },
     "en": {
-      "title": "Level sampling and stuck-high heartbeats",
-      "decision": "The public monitor samples the heartbeat level on each rising clock edge. It does not require a transition. A stuck-high input restarts the timer on every cycle, so the absence of a timeout cannot establish that the upstream system is still running.",
-      "check": "Proposed simulation: set a five-cycle threshold and sample a high heartbeat on the first edge in both cases. Hold one input low thereafter and the other high. Only the first should time out on edge six, distinguishing level sampling from edge detection."
+      "title": "How many heartbeats does a held-high signal represent?",
+      "decision": "A sustained high directly at the standalone monitor restarts the timer on every rising clock edge. The integrated input converts each rising edge at the external pin into one event. A pin stuck high therefore cannot keep refreshing the timer.",
+      "check": "When reading a trace, distinguish the physical pin, the edge detector output and the monitor input. The same external level need not produce the same event sequence at all three points."
     }
   },
   "gravity-controller": {

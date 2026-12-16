@@ -7,15 +7,15 @@
     "links": [],
     "zh": {
       "stage": "穿戴研究工具 / 原始碼未公開",
-      "card": "以 Flask、Firebase Authentication 與 Realtime Database 實作穿戴裝置授權、歷史訊號查詢和管理者指派介面。",
-      "output": "登入、裝置指派、按裝置查詢及圖表檢視。",
-      "evidence": "本機合成案例涵蓋授權操作及 390 px、1440 px 圖表介面；未使用受試者資料。",
+      "card": "研究成員可依授權查詢汗壓裝置與多部位溫度。圖表以實際量測時間排列，縮減繪圖點數時仍保留資料缺口與區間樣本數。",
+      "output": "研究儀表板依汗壓裝置指派與溫度帳號配對查詢資料，分別處理區間統計與繪圖取點。",
+      "evidence": "本機畫面含 6 個部位、108 筆合成樣本。軟體測例檢查縮減繪圖點數後，摘要筆數與缺口是否保留。",
       "walkthrough": {
         "title": "伺服器端授權與裝置索引",
         "steps": [
           [
-            "認證與授權分層",
-            "Firebase 驗證帳號，Flask 在伺服器端檢查工作階段；對個別裝置的讀取權則取決於帳號與裝置的指派關係。裝置從選單隱藏不等於後端拒絕存取。"
+            "分開檢查兩種資料範圍",
+            "登入確認帳號後，後端依裝置指派核對汗壓資料；溫度資料則依配對帳號和部位清單查詢。首頁看得到功能，不代表能讀到所有裝置。"
           ],
           [
             "索引與量測序列分開",
@@ -31,15 +31,15 @@
     },
     "en": {
       "stage": "Wearable research software / private source",
-      "card": "Uses Flask, Firebase Authentication and Realtime Database for per-device access, historical signal queries and administrative device assignments.",
-      "output": "Sign-in, device assignments, per-device queries and signal charts.",
-      "evidence": "Local synthetic checks covered grant workflows and chart layouts at 390 and 1440 px without participant data.",
+      "card": "Researchers can review authorized sweat-pressure devices and temperature by body site. Trends use measurement times and preserve gaps and interval counts even when fewer points are drawn.",
+      "output": "A dashboard that checks sweat-pressure device assignments and temperature account pairings, with separate paths for interval statistics and chart sampling.",
+      "evidence": "The local view shows 108 synthetic samples across 6 sites. Software tests check that reducing plot density preserves summary counts and visible gaps.",
       "walkthrough": {
         "title": "Server-side authorization and device indexing",
         "steps": [
           [
-            "Authentication and device grants",
-            "Firebase verifies the account, and Flask checks the session on the server. Access to a device depends on its assignment to that account, not on whether it appears in the selector."
+            "Check the two scopes independently",
+            "After sign-in, the server checks device assignments for sweat-pressure data. Temperature data follows the paired account and its body sites. Access to the screen alone does not grant access to every device."
           ],
           [
             "Index and time-series reads",
@@ -62,9 +62,9 @@
     "links": [],
     "zh": {
       "stage": "太空研究 / 離線模型，原始碼未公開",
-      "card": "以 Python 模擬雙軸轉速策略，將重力投影到樣品座標系，比較累積向量平均、方向覆蓋與步長敏感度。",
-      "output": "轉速策略比較、逐步軌跡、平均曲線及方向分布。",
-      "evidence": "離線輸出包括逐步軌跡 CSV、參數摘要、時間曲線與球面點圖；不含硬體重力實測。",
+      "card": "以 Python 比較雙軸轉速規則。定速模式的平均向量雖短，球面取樣卻偏向兩極；把時間曲線和方向密度並列，才能看見這個差異。",
+      "output": "六種排程的方向軌跡、向量平均與球面分布，以及可比較時間步長的離線模型。",
+      "evidence": "定速案例的平均向量很小，極區方向密度卻達全球平均的 7.32 倍。方向抵銷不代表均勻取樣。",
       "walkthrough": {
         "title": "方向取樣與向量統計",
         "steps": [
@@ -86,9 +86,9 @@
     },
     "en": {
       "stage": "Space research / offline model, private source",
-      "card": "Models two-axis speed profiles in Python, resolves gravity in the sample frame and compares running vector means, orientation coverage and time-step sensitivity.",
-      "output": "Speed-profile comparisons, trajectory records, running-mean curves and orientation distributions.",
-      "evidence": "Offline outputs include a trajectory CSV, run settings, a time curve and a sphere plot; no hardware gravity measurement is claimed.",
+      "card": "A Python model compares dual-axis speed profiles. Constant speed leaves a short mean vector yet clusters directions near the poles, a contrast visible when the time curve and directional density are read together.",
+      "output": "An offline model for comparing direction traces, vector means, spherical distributions and time-step sensitivity across six schedules.",
+      "evidence": "The constant-speed case has a small mean vector, yet its polar density reaches 7.32 times the sphere-wide mean. Cancellation does not imply uniform sampling.",
       "walkthrough": {
         "title": "Orientation sampling and vector statistics",
         "steps": [
@@ -117,9 +117,9 @@
     "links": [],
     "zh": {
       "stage": "熱管理研究 / 原型與模型，原始碼未公開",
-      "card": "整合 PDMS 微流道模具、EPC2206 導通電阻估溫與 LTspice 等溫比對，分別檢查封裝流路與 GaN 電性模型。",
-      "output": "模具設計、初步組裝紀錄與可回放 CSV 的估溫工具。",
-      "evidence": "已有初步組裝與通水紀錄；另以 384 個等溫工作點交叉檢查電氣模型，尚未量得冷卻增益。",
+      "card": "將 PDMS 微流道原型與 EPC2206 估溫模型分開驗證。從 384 個等溫工作點找出電壓無法唯一對應溫度的偏壓區間。",
+      "output": "微流道模具、可拆式定位治具及能保留多個候選溫度的 EPC2206 估溫工具。",
+      "evidence": "原型有初步通水紀錄。模型掃描的 384 個工作點中，78 個對應多個溫度，不能據此量化冷卻效能。",
       "walkthrough": {
         "title": "EPC2206 電性估溫與等溫模型驗證",
         "steps": [
@@ -141,9 +141,9 @@
     },
     "en": {
       "stage": "Thermal research / prototype and model, private source",
-      "card": "Combines PDMS microchannel tooling, EPC2206 on-resistance thermometry and isothermal LTspice comparisons to evaluate the fluid path and electrical model separately.",
-      "output": "Mould design, preliminary assembly records and an estimator with CSV replay.",
-      "evidence": "Preliminary flow was reported. A separate cross-check covered 384 isothermal operating points; cooling gain has not been measured.",
+      "card": "A PDMS flow prototype and an EPC2206 temperature estimator are checked separately. A sweep of 384 isothermal points reveals where the voltage-to-temperature mapping becomes ambiguous.",
+      "output": "A channel mould, removable alignment fixture and an EPC2206 estimator that retains multiple candidate temperatures.",
+      "evidence": "The prototype has an initial water-flow record. Of 384 simulated points, 78 admit multiple temperatures. Cooling performance remains unquantified.",
       "walkthrough": {
         "title": "EPC2206 electrical thermometry and isothermal verification",
         "steps": [
@@ -178,9 +178,9 @@
     ],
     "zh": {
       "stage": "藍牙音訊 / 公開實驗專案",
-      "card": "在 Windows 上整合 PCM 至 LDAC 編碼與藍牙媒體封包排程，以 WH-1000XM6 試播紀錄分析發送延遲與逾時。",
-      "output": "離線編碼器整合、開發分支的實驗傳輸與耳機試播報告。",
-      "evidence": "2026-11-28 測試：990 kbps 下，一次 30 秒片段送完 5,626 包；兩次完整錄音試播均排程逾時。",
+      "card": "以 Windows 藍牙傳輸原型的封包紀錄，追查一次成功寫入如何拖慢下一包。990 kbps 測試中，30 秒片段有一次送完，完整來源的兩次試驗都提前停止。",
+      "output": "離線 LDAC 編碼器與 Windows 實驗傳送端，可對照封包期限、送出進度與中斷原因。",
+      "evidence": "一次 30 秒試驗送出 5,626 包。兩次 299.52 秒來源的試驗都因排程逾時中斷，紀錄反映傳送端進度。",
       "walkthrough": {
         "title": "即時封包排程與逾時分析",
         "steps": [
@@ -202,9 +202,9 @@
     },
     "en": {
       "stage": "Bluetooth audio / public experiment",
-      "card": "Integrates PCM-to-LDAC encoding and Bluetooth media scheduling on Windows. WH-1000XM6 trial logs expose sender latency and deadline failures.",
-      "output": "Offline encoder integration, experimental transport on the development branch and headset trial reports.",
-      "evidence": "28 Nov 2026: one 30-second run sent all 5,626 packets at 990 kbps. Both full-recording trials hit scheduling timeouts.",
+      "card": "Packet logs from a Windows Bluetooth prototype show how a successful write can delay the next packet. At 990 kbps, one 30-second excerpt completed, but both full-length attempts stopped early.",
+      "output": "An offline LDAC encoder and experimental Windows sender with records of packet deadlines, transmission progress and stop reasons.",
+      "evidence": "One 30-second run sent 5,626 packets. Both attempts with the 299.52-second source hit scheduling timeouts. The records describe sender progress.",
       "walkthrough": {
         "title": "Media packet deadlines and timeout analysis",
         "steps": [
@@ -233,9 +233,9 @@
     "links": [],
     "zh": {
       "stage": "穿戴研究 / 系統整合",
-      "card": "以 BLE 取回多台貼片的離線歷史，透過 Room 與待傳佇列分開管理手機端紀錄、裝置替換與雲端上傳。",
-      "output": "貼片歷史擷取、Android 離線資料庫、背景同步與回執核對。",
-      "evidence": "Android 測試畫面以合成資料呈現上次讀值與未設定部位的差異，另附本機軟體測試與手機升級後的資料保留結果。",
+      "card": "手機離開時，貼片繼續記錄溫度。重連後，Android 按貼片序號補讀歷史，再逐批核對伺服器回執，讓漏讀與待傳的資料能分開追查。",
+      "output": "貼片離線記錄、Android 分頁取回、Room 待傳佇列和伺服器回執核對。",
+      "evidence": "本機測例中，100 筆待傳資料在第二批中斷後，20 筆維持已確認，80 筆等待續傳。另有手機升級檢查。",
       "walkthrough": {
         "title": "裝置替換時保留資料來源",
         "steps": [
@@ -257,9 +257,9 @@
     },
     "en": {
       "stage": "Wearables / system integration",
-      "card": "Retrieves offline histories from several BLE patches. Room and a pending queue separate phone storage, sensor replacement and cloud upload.",
-      "output": "Patch history retrieval, a local Android database, background sync and acknowledgement checks.",
-      "evidence": "An Android screenshot uses synthetic data to distinguish a previous reading from an unassigned site. Local tests and data retention after a phone app upgrade are documented separately.",
+      "card": "Patches keep logging when the phone is away. Android resumes from each patch’s sequence number and checks server receipts by batch, distinguishing missing history from records still waiting to upload.",
+      "output": "Offline logging on the patch, paged retrieval on Android, a Room upload queue and server acknowledgement tracking.",
+      "evidence": "In a local test with 100 queued records, failure of the second batch left 20 acknowledged and 80 pending. A separate phone check covers app upgrades.",
       "walkthrough": {
         "title": "Preserving provenance during patch replacement",
         "steps": [
@@ -288,9 +288,9 @@
     "links": [],
     "zh": {
       "stage": "數位 IC / 佈線後驗證",
-      "card": "在 ARM64 平台完成 4 位元計數器的 RTL 合成、擺放與繞線，交叉檢查網表功能、GDSII 幾何和九角落時序。",
-      "output": "SKY130HD 標準元件實作、GDSII 與佈線後檢查摘要。",
-      "evidence": "三種功能模型各通過 42 項檢查。從 KLayout 佈線全圖與電源網局部圖，對照 DRC、LVS 結果與九組 OpenSTA 時序餘裕。",
+      "card": "用同一套測試比對 4 位元計數器的三種電路表示，再從 9 組佈線後時序報告定位最吃緊的輸出與回授路徑。",
+      "output": "4 位元同步計數器，從 RTL 到 80 × 80 µm 的 SKY130HD 版圖。",
+      "evidence": "三種功能模型各通過 42 項檢查。9 組時序角落中，限制 setup 的是最低位元輸出，限制 hold 的是暫存器回授。",
       "walkthrough": {
         "title": "從幾何一致性追到電路連接",
         "steps": [
@@ -312,9 +312,9 @@
     },
     "en": {
       "stage": "Digital IC / post-route verification",
-      "card": "Implemented a four-bit counter on ARM64 with the SKY130HD library and cross-checked functional netlists, GDSII geometry and timing at nine corners.",
-      "output": "SKY130HD implementation, GDSII generation and a post-route verification summary.",
-      "evidence": "Each of three models passed 42 functional checks. KLayout views show the routing and power grid alongside DRC and LVS results and an OpenSTA chart covering nine timing corners.",
+      "card": "A shared test checks three representations of a 4-bit counter. Reports from 9 post-route corners identify the tightest output and register feedback paths.",
+      "output": "A synchronous 4-bit counter, from RTL to an 80 × 80 µm SKY130HD layout.",
+      "evidence": "All three models passed 42 checks each. Across 9 timing corners, the low-order output limited setup and register feedback limited hold.",
       "walkthrough": {
         "title": "Checking geometry and circuit connectivity",
         "steps": [
@@ -343,9 +343,9 @@
     ],
     "zh": {
       "stage": "穿戴式資料平台 / nRF52840 版本",
-      "card": "把 BLE 溫度感測器對應到六個身體部位，在 Android 顯示讀值與連線狀態，並串接 Firebase 紀錄和指定裝置的 DFU 更新。",
-      "output": "六部位資料介面、BLE 裝置管理、雲端紀錄與 DFU 操作流程。",
-      "evidence": "歷史 App 畫面與 v1.0.1 檢查紀錄；畫面顯示一個部位有值，不代表六點同時量測。",
+      "card": "Android 依藍牙通知辨識量測部位，將溫度、來源貼片和電量放在同一張卡片。送往 Firebase 前，手機會逐一檢查六個部位的讀值時間。",
+      "output": "Android 六部位貼片對應、溫度與電量通知、雲端彙整及指定裝置更新。",
+      "evidence": "舊版截圖只有一個部位有值。v1.0.1 的兩種建置均成功，但唯一的單元測試未涵蓋 BLE 或資料同步。",
       "walkthrough": {
         "title": "裝置身分、部位映射與資料狀態",
         "steps": [
@@ -358,9 +358,9 @@
     },
     "en": {
       "stage": "Wearable data platform / nRF52840 edition",
-      "card": "Maps BLE temperature sensors to six body locations, shows readings and connection state on Android, and connects Firebase records with device-specific DFU workflows.",
-      "output": "Six-location interface, BLE device management, cloud records and a DFU workflow.",
-      "evidence": "Archived app screen and v1.0.1 checks. One populated location does not establish simultaneous six-point acquisition.",
+      "card": "The Android app pairs each temperature with its patch and battery level. Before sending a snapshot to Firebase, it checks the age of the reading at each of six body sites.",
+      "output": "An Android app with six site assignments, temperature and battery notifications, cloud summaries and per-device updates.",
+      "evidence": "One site is populated in the archived screen. Both v1.0.1 builds succeeded, but the sole unit test did not cover BLE or data synchronization.",
       "walkthrough": {
         "title": "Device identity, body-site mapping and reading state",
         "steps": [
@@ -380,30 +380,30 @@
     ],
     "zh": {
       "stage": "生物實驗取像 / 嵌入式韌體",
-      "card": "以 ESP32-S3 與 OV5640 定時拍攝 QSXGA JPEG，串接照明、首次對焦鎖定、感測器待機及 microSD 檔案保存。",
-      "output": "目標 10 秒週期的取像流程、PSRAM 影像緩衝與可追查的 SD 存檔狀態。",
-      "evidence": "公開取像流程與歷史整合照片；週期是設定值，並非本頁新增的長時間實測。",
+      "card": "ESP32-S3 定時擷取 OV5640 的 JPEG。記憶體足夠時，先複製影像並讓相機待機，再把照片寫入 microSD。",
+      "output": "固定在雙軸框架的相機模組，以及能追蹤補光、對焦、影格緩衝與 SD 寫入狀態的擷取流程。",
+      "evidence": "安裝照片記錄早期機構。現行韌體將寫卡分成有、無獨立影像副本兩條路徑，感測器進入待機的時機也不同。",
       "walkthrough": {
         "title": "相機待機與 SD 寫入的時序",
         "steps": [
-          ["穩定畫面再取像", "點亮 LED 後等待 300 ms，首次取像進行中央區域 AF，後續沿用鎖定焦點。丟棄一張過渡影格，再取得最終 QSXGA JPEG，避免把恢復中的畫面直接保存。"],
-          ["把影像所有權交給 PSRAM", "取得 JPEG 後先複製到 PSRAM，再歸還相機 frame buffer。OV5640 接著進入 standby，SD 寫入使用的是獨立影像副本，不再占用相機緩衝。"],
-          ["完成檔案再確認保存", "以暫存檔寫入、重新命名及大小核對處理存檔；每 500 張分一個目錄，開機從 SD 恢復編號。write short 或 size mismatch 屬存檔問題，不能只憑拍攝成功就宣稱檔案完整。"]
+          ["先辨認相機配置", "說明文件中的 20 MHz 配置會在首張對焦並沿用焦點。核對的韌體則使用 10 MHz 並關閉自動對焦。兩者的取像時間不能直接混成一組。"],
+          ["取得副本後才能提早待機", "JPEG 成功複製到獨立記憶體後，韌體可以先歸還影格、要求待機，再從副本寫卡。若沒有副本，就必須保留相機緩衝區直到寫卡完成。"],
+          ["有編號不等於有檔案", "每 500 個編號換目錄，編號在拍攝前就已分配。判讀缺號時應分別查看取像、寫入長度、重新命名與最後的檔案大小核對。"]
         ],
         "takeaway": "這個順序把照明、相機活躍時間與 SD 延遲分開。它解釋了韌體的資源安排，但實際節能幅度仍需獨立電流量測；ESP32 內部溫度也不能當作鏡頭或感測器溫度。"
       }
     },
     "en": {
       "stage": "Biological imaging / embedded firmware",
-      "card": "Schedules QSXGA JPEG capture with an ESP32-S3 and OV5640, coordinating illumination, first-frame focus locking, sensor standby and microSD storage.",
-      "output": "A target 10-second capture cycle, PSRAM image buffering and traceable SD save states.",
-      "evidence": "Public capture sequence and an archived integration photograph. The period is a setting, not a new endurance measurement.",
+      "card": "An ESP32-S3 schedules JPEG capture on an OV5640. When memory permits, a copy of the frame lets the camera enter standby before the microSD write.",
+      "output": "A camera mounted in a dual-axis frame, with a capture pipeline tracking illumination, focus, frame buffering and SD writes.",
+      "evidence": "An archived photo shows the earlier mount. In the reviewed firmware, the point at which standby is attempted depends on whether a frame copy is available.",
       "walkthrough": {
         "title": "Camera standby and SD write sequencing",
         "steps": [
-          ["Stabilize before capture", "After turning on the LED, the firmware waits 300 ms. The first capture runs center-region AF; later captures reuse the focus lock. One transition frame is discarded before taking the final QSXGA JPEG."],
-          ["Transfer image ownership to PSRAM", "The JPEG is copied to PSRAM before the camera frame buffer is returned. The OV5640 then enters standby. SD writing uses the independent copy rather than holding the camera buffer."],
-          ["Verify the saved file", "Storage uses a temporary file, rename and size verification. Images are grouped into 500-file directories, and numbering is recovered from SD at boot. A short write or size mismatch is a storage failure even if capture succeeded."]
+          ["Identify the camera configuration", "The documented 20 MHz configuration focuses on the first frame and reuses that setting. The reviewed firmware uses 10 MHz with autofocus off. Timing observations from these configurations should not be pooled."],
+          ["A copy permits earlier standby", "An independent JPEG copy lets the firmware return the camera buffer and request standby before writing the copy to SD. Without a copy, the camera buffer stays in use until the write finishes."],
+          ["A number is not a saved frame", "Directories change every 500 sequence numbers, allocated before capture. For a missing file, distinguish a failed capture from a short write, a failed rename or a final size mismatch."]
         ],
         "takeaway": "The sequence separates illumination and camera-active time from SD latency. It explains resource ownership, not a measured energy saving. ESP32 internal temperature is also not a measurement of the lens or image sensor."
       }
@@ -415,10 +415,10 @@
       {"zh": "RTL 介面與驗證入口", "en": "RTL interface and verification entry", "url": "https://github.com/peianchen/Space-BMC-Core-SEMC/blob/main/README.md"}
     ],
     "zh": {
-      "stage": "FPGA 可靠度模組 / 功能模擬",
-      "card": "實作可設定週期的 Verilog 心跳逾時監測器，以自我檢查 testbench 核對逾時、心跳清除、明確清除及非同步重置。",
-      "output": "可參數化 heartbeat monitor、15 項邊界檢查與保存的波形。",
-      "evidence": "既有模擬紀錄為 15 checks、0 errors；Recovery FSM 尚未實作。",
+      "stage": "FPGA 主機監測 / RTL 模擬與合成",
+      "card": "從一段心跳波形追查逾時何時成立、誰能清除，以及為什麼主機復原還要等到新的心跳和看門狗訊號。兩個階段都有 RTL 模擬紀錄。",
+      "output": "獨立心跳監測器，以及整合看門狗與復原狀態機（Recovery FSM）的 SEMC 原型。",
+      "evidence": "波形記錄獨立模組的 15 項檢查。後續整合版的 4,906 項 RTL 檢查已包含這一組，另有合成紀錄。",
       "walkthrough": {
         "title": "逾時鎖存、清除與重新計時",
         "steps": [
@@ -426,14 +426,14 @@
           ["觀察鎖存與重新計時", "逾時旗標不會自動消失，須由 heartbeat、clear 或 reset 清除並重新開始間隔。保存的測例以 N=5、10 ns 時脈縮短觀察時間，檢查清除後是否重新計滿完整間隔。"],
           ["逐事件對照波形", "既有波形中，205 ns 逾時、235 ns 由心跳清除；285 ns 再逾時、295 ns 明確清除；345 ns 再逾時、351 ns 非同步重置。這些事件讓旗標的保持與清除行為可以直接追查。"]
         ],
-        "takeaway": "模組回答的是『多久沒有收到心跳』，不負責重啟整個系統。跨時脈同步、恢復策略與板級失效測試仍屬外部整合工作。"
+        "takeaway": "這張波形只記錄獨立監測器的清除行為。後續整合版另外檢查主機能否恢復服務，不能把旗標清除時間直接當作主機復原時間。"
       }
     },
     "en": {
-      "stage": "FPGA reliability module / functional simulation",
-      "card": "Implements a parameterized Verilog heartbeat timeout monitor with a self-checking testbench for timeout, heartbeat clearing, explicit clearing and asynchronous reset.",
-      "output": "Parameterized heartbeat monitor, 15 boundary checks and archived waveforms.",
-      "evidence": "The saved simulation reports 15 checks and 0 errors. A Recovery FSM is not implemented.",
+      "stage": "FPGA host monitoring / RTL simulation and synthesis",
+      "card": "An archived waveform shows when a heartbeat times out and what clears it. RTL simulations of the integrated prototype show why the host also needs fresh heartbeat and watchdog events to qualify for recovery.",
+      "output": "A standalone heartbeat monitor and an SEMC prototype integrating a watchdog and Recovery FSM.",
+      "evidence": "The waveform illustrates the standalone module's 15 checks. The later suite includes those checks in its 4,906 RTL checks, with synthesis reported separately.",
       "walkthrough": {
         "title": "Timeout latching, clearing and rearming",
         "steps": [
@@ -441,7 +441,7 @@
           ["Check latching and interval restart", "Timeout remains asserted until heartbeat, clear or reset clears it and restarts the interval. The archived test uses N=5 with a 10 ns clock to check that a full interval starts again after clearing."],
           ["Trace the waveform events", "The saved trace asserts timeout at 205 ns and clears it with heartbeat at 235 ns; asserts again at 285 ns and explicitly clears at 295 ns; then asserts at 345 ns and asynchronously resets at 351 ns. Each event exposes the flag's hold and clear behavior."]
         ],
-        "takeaway": "This module detects a missing heartbeat; it does not restart the full system. Clock-domain synchronization, recovery policy and board-level fault testing remain integration work."
+        "takeaway": "The waveform records clearing in the standalone monitor. The later integration separately checks whether the host has resumed service. The time the flag clears is not the host recovery time."
       }
     }
   },
@@ -453,14 +453,14 @@
     ],
     "zh": {
       "stage": "感測韌體 / XIAO nRF54L15",
-      "card": "在 Zephyr 讀取 MLX90614 物體與環境溫度，以 BLE 傳送讀值；保留 60 秒週期量測，也能由手機要求立即取樣。",
-      "output": "I2C 感測、ASCII 溫度通知、即時取樣命令與 System ON idle 等待策略。",
-      "evidence": "公開 README 提供接線、GATT 規格與即時取樣命令，另附低功耗預算分析。",
+      "card": "XIAO nRF54L15 在兩次紅外線取樣之間保留藍牙連線。手機可提前要求量測，韌體則在短時間內多次讀取 MLX90614，送出物體溫度平均值。",
+      "output": "XIAO nRF54L15 的週期與按需取樣、成對的紅外線讀值及 BLE 通知。",
+      "evidence": "早期供電端紀錄約為 5.02 V、3.5 mA。文中另算電池功率預算，並說明 System ON idle 如何保留手機控制。",
       "walkthrough": {
         "title": "週期等待與按需量測",
         "steps": [
           ["連接感測器", "公開專案以 XIAO nRF54L15 的 i2c22 讀取位址 0x5A 的 MLX90614，SDA 為 P1.10、SCL 為 P1.11。這份接線只適用於此公開板型設定，不代表其他 Raytac 或客製板版本。"],
-          ["交換明確的 BLE 資料", "裝置名稱為 Thermo-MLX，服務 0xFFF0；溫度由 0xFFF1 以 ASCII 攝氏數字傳送，例如 26.34 是格式示例。控制特徵 0xFFF9 接收 sample 或 measure，要求立即取樣，不改變正常 60 秒間隔。"],
+          ["請求取樣會重設等待起點", "物體溫度經 BLE 以攝氏數字文字傳送。即時請求會結束當下的等待，取樣工作完成後才開始下一段 60 秒等待；原排程不會另外再觸發一次。"],
           ["保留可喚醒的通訊路徑", "兩次量測間主執行緒等待 semaphore，讓系統進入 System ON idle，同時保留 BLE。若直接改成 System OFF，手機就無法經原 BLE 連線要求量測；量測版也關閉 UART 與診斷 LED，避免影響功耗觀察。"]
         ],
         "takeaway": "設計取捨在於『保持手機可控制』與『降低平均耗電』。電池壽命預算必須和實際電流紀錄分開，不能把理論預算寫成已達成的續航。"
@@ -468,14 +468,14 @@
     },
     "en": {
       "stage": "Sensor firmware / XIAO nRF54L15",
-      "card": "Reads MLX90614 object and ambient temperature in Zephyr and sends readings over BLE, combining a 60-second sampling interval with phone-triggered immediate sampling.",
-      "output": "I2C acquisition, ASCII temperature notifications, sampling commands and System ON idle waits.",
-      "evidence": "The public README documents wiring, the GATT contract and immediate sampling, with a separate power-budget analysis.",
+      "card": "The XIAO nRF54L15 keeps Bluetooth available between infrared readings. A phone can request an early sample, and the firmware averages a short series of MLX90614 readings before sending the object temperature.",
+      "output": "Periodic and on-demand sampling on the XIAO nRF54L15, paired infrared readings and BLE notifications.",
+      "evidence": "An early supply-side record shows about 5.02 V and 3.5 mA. The power budget is a separate estimate. System ON idle keeps phone control available.",
       "walkthrough": {
         "title": "Periodic waits and on-demand acquisition",
         "steps": [
           ["Connect the sensor", "The public project uses i2c22 on the XIAO nRF54L15 to read MLX90614 address 0x5A, with SDA on P1.10 and SCL on P1.11. These pins describe this board configuration, not later Raytac or custom-board variants."],
-          ["Use an explicit BLE contract", "Thermo-MLX advertises service 0xFFF0. Characteristic 0xFFF1 sends an ASCII Celsius number; 26.34 is a format example. Control characteristic 0xFFF9 accepts sample or measure for an immediate reading without changing the normal 60-second interval."],
+          ["An immediate request restarts the wait", "The BLE notification carries the object temperature as a Celsius number in text. An immediate request ends the current wait. A fresh 60-second wait starts after sampling, without an extra trigger at the original deadline."],
           ["Keep the control path reachable", "Between samples the main thread waits on a semaphore, allowing System ON idle while BLE remains available. System OFF would remove that phone-control path. The measurement build also disables UART and diagnostic LED activity to avoid contaminating power observations."]
         ],
         "takeaway": "The tradeoff is phone reachability versus average power. Battery-budget calculations must remain separate from recorded current measurements and cannot be presented as achieved battery life."
@@ -485,14 +485,13 @@
   "galaxy-watch": {
     "related": ["thermopatch", "pressible"],
     "links": [
-      {"zh": "SDK、權限與實機操作", "en": "SDK, permissions and device setup", "url": "https://github.com/peianchen/GalaxyWatchSensorMonitor/blob/master/README.md"},
-      {"zh": "HealthSensorManager 狀態與回呼程式", "en": "HealthSensorManager state and callbacks", "url": "https://github.com/peianchen/GalaxyWatchSensorMonitor/blob/master/app/src/main/java/com/example/galaxywatchsensormonitor/HealthSensorManager.kt"}
+      {"zh": "SDK、權限與實機操作", "en": "SDK, permissions and device setup", "url": "https://github.com/peianchen/GalaxyWatchSensorMonitor/blob/master/README.md"}
     ],
     "zh": {
       "stage": "Wear OS / 單次感測實作",
-      "card": "將 Samsung 皮膚溫度 SDK 接成可操作的手錶 App：按下量測、取得一次回呼、停止 tracker，並顯示溫度與失敗原因。",
-      "output": "單次皮膚／環境溫度量測介面，含權限、tracker 支援與逾時狀態。",
-      "evidence": "歷史畫面顯示 33.7 °C／32.8 °C 與 Tracker stopped；不是連續追蹤或醫療效能證據。",
+      "card": "在 Wear OS 按下量測，手錶會向 Samsung Health Platform 要求一次讀值。畫面並列手腕皮膚與環境溫度，也能區分資料空白、狀態異常和等待逾時。",
+      "output": "Wear OS 單次量測介面，管理權限、感測回呼、逾時和停止追蹤。",
+      "evidence": "手錶畫面顯示手腕與環境欄位 33.7、32.8，並標示追蹤已停止。畫面沒有列出時間戳記或單位。",
       "walkthrough": {
         "title": "單次量測回呼與狀態管理",
         "steps": [
@@ -505,9 +504,9 @@
     },
     "en": {
       "stage": "Wear OS / on-demand sensing",
-      "card": "Turns Samsung's skin-temperature SDK into an operable watch app: start a measurement, receive one callback, stop the tracker and show readings or failure reasons.",
-      "output": "On-demand skin and ambient temperature UI with permission, tracker-support and timeout states.",
-      "evidence": "An archived screen shows 33.7 °C / 32.8 °C and Tracker stopped, not continuous monitoring or medical performance.",
+      "card": "A tap on Wear OS requests a reading from Samsung Health Platform. The watch pairs wrist skin and ambient temperatures and distinguishes an empty response, an abnormal status and a timeout.",
+      "output": "A Wear OS view that manages permissions, sensor callbacks, timeout and cleanup for one reading.",
+      "evidence": "The watch shows wrist and ambient values of 33.7 and 32.8 after tracking stops. The screen displays neither a timestamp nor units.",
       "walkthrough": {
         "title": "Single-shot callbacks and measurement state",
         "steps": [
@@ -526,9 +525,9 @@
     ],
     "zh": {
       "stage": "即時資料網頁 / Beta",
-      "card": "把官方車況、路線與站牌資料整合成互動地圖，提供搜尋、收藏、到站預估，並區分官方回報位置與最長 15 秒的動畫推估。",
-      "output": "Node.js 共用資料快取、沿線位置模型、MapLibre 地圖與手機版資訊卡。",
-      "evidence": "原始碼、位置模型說明及版本 6d9db5e 的 61 項測試紀錄。",
+      "card": "把臺北市公車回報投影到路線上，讓車點沿彎道移動。選車可看回報多久以前送出，選站則查該路線的官方到站預估。",
+      "output": "共用資料快取、路線進度模型、MapLibre 車輛地圖與站牌到站資訊。",
+      "evidence": "路線測例涵蓋折返、離群定位與支線站序。地圖上的車點是推估位置，站牌倒數則來自官方到站資料。",
       "walkthrough": {
         "title": "GPS 回報間隔內的車輛位置推估",
         "steps": [
@@ -541,9 +540,9 @@
     },
     "en": {
       "stage": "Live-data web application / Beta",
-      "card": "Combines official vehicle, route and stop data into a searchable map with favorites and arrival estimates, distinguishing reported positions from animation estimates capped at 15 seconds.",
-      "output": "Shared Node.js data cache, route-based position model, MapLibre map and mobile information cards.",
-      "evidence": "Source code, position-model documentation and a 61-test record for revision 6d9db5e.",
+      "card": "Bus markers follow bends in Taipei’s routes between reports. Select a bus to see the age of its last fix, or a stop to see the official arrival estimate for that route.",
+      "output": "A shared data cache, route-progress model, MapLibre vehicle map and stop-level arrival information.",
+      "evidence": "Route tests cover reversals, outlying fixes and branch stops. Map markers are estimates; stop countdowns come from official arrival data.",
       "walkthrough": {
         "title": "Vehicle position estimates between GPS updates",
         "steps": [
@@ -560,9 +559,9 @@
     "links": [],
     "zh": {
       "stage": "可攜式電化學儀器 / 研究原型",
-      "card": "把 EmStat Pico 計時安培量測整合成單鍵儀器，協調穩定等待、UART 資料解析、TFT 狀態更新與 microSD CSV 紀錄。",
-      "output": "單鍵量測流程、MethodSCRIPT／UART 解析與 RAM 緩衝批次寫檔。",
-      "evidence": "儀器原型照片與公開工程說明；展示電流擷取系統，不宣稱濃度校正已完成。",
+      "card": "按一次鍵，儀器就會倒數、執行計時安培量測，並將電流序列存到 microSD。螢幕顯示的第 51 筆電流可回到 CSV 逐筆核對。",
+      "output": "從單鍵啟動、電流擷取到螢幕摘要與 microSD 紀錄的手持式儀器。",
+      "evidence": "可對照儀器照片、編譯紀錄和第 51 筆讀值的選取方式；濃度換算需另行校正。",
       "walkthrough": {
         "title": "電流擷取、顯示與檔案寫入",
         "steps": [
@@ -575,9 +574,9 @@
     },
     "en": {
       "stage": "Portable electrochemical instrument / research prototype",
-      "card": "Integrates EmStat Pico chronoamperometry into a single-button instrument, coordinating stabilization, UART parsing, TFT feedback and microSD CSV records.",
-      "output": "Single-button acquisition, MethodSCRIPT/UART parsing and RAM-buffered batch logging.",
-      "evidence": "Instrument prototype photograph and public engineering description, not a claim of completed concentration calibration.",
+      "card": "One button starts the countdown, runs a fixed-potential measurement and records the current trace on microSD. The display identifies reading 51 so it can be checked against the CSV.",
+      "output": "A handheld instrument that starts a run with one button, captures current, displays a summary and logs to microSD.",
+      "evidence": "The prototype photograph and build record accompany the selection rule for sample 51. Converting current to concentration requires separate calibration.",
       "walkthrough": {
         "title": "Current acquisition, display updates and storage",
         "steps": [
@@ -594,9 +593,9 @@
     "links": [],
     "zh": {
       "stage": "微流體控制與觀察 / 開發中原型",
-      "card": "將幫浦／微閥序列、Android 方法設定、手機取像與 ROI 分析連成一段實驗流程，並保留方法快照、控制事件及媒體索引。",
-      "output": "ESP32-S3 控制、手機操作與實驗紀錄整合，另有 PCB、機構及流體模型設計。",
-      "evidence": "已選入整合硬體照片；實際流量、混合比例與停流時間仍須濕式校正。",
+      "card": "手機先開始錄影，再排定雙路進樣。控制器記下關閥與停泵的命令時間，影像分析則從逐幀亮度變化找出可能的停流區間。",
+      "output": "雙幫浦與三閥控制原型，搭配能依影格時間回查停止候選區間的影片分析工具。",
+      "evidence": "控制硬體有整合照片。8 項停止訊號測試與 6 項影片時間測試檢查演算法，不代表已量得液體停流時間。",
       "walkthrough": {
         "title": "影像時間軸與幫浦、微閥事件對齊",
         "steps": [
@@ -609,9 +608,9 @@
     },
     "en": {
       "stage": "Microfluidic control and observation / prototype in development",
-      "card": "Connects pump/valve sequencing, Android method setup, phone imaging and ROI analysis, retaining method snapshots, control events and media indexes for each experiment.",
-      "output": "Integrated ESP32-S3 control, phone operation and experiment records, with PCB, mechanical and fluid-model design work.",
-      "evidence": "An integrated hardware photograph is available. Flow, mixing ratio and actual stopping time still require wet calibration.",
+      "card": "The phone starts recording before scheduling injection. The controller logs valve and pump commands, while frame-to-frame brightness changes identify a possible stopping interval.",
+      "output": "A two-pump, three-valve controller and a video analysis tool for reviewing candidate stop intervals against frame timestamps.",
+      "evidence": "The hardware is documented in an integration photo. The 8 signal and 6 video-timing tests check the algorithm, not the physical time to stop flow.",
       "walkthrough": {
         "title": "Aligning video with pump and valve events",
         "steps": [
@@ -628,13 +627,13 @@
     "links": [],
     "zh": {
       "stage": "雙軸運動控制 / 模型分析",
-      "card": "以雙軸回授伺服、速度估測與前饋／PID 執行旋轉排程，並用時間平均向量分析旋轉方向，而非把旋轉直接宣稱為失重。",
-      "output": "ESP32-C3 雙軸閉迴路、零點確認與時間平均重力向量模型。",
-      "evidence": "已提供既有 running-mean 模擬圖；圖中數值屬模型輸出，不是實際重力降低的量測。",
+      "card": "ESP32-C3 依外框角度安排轉速，讓平台在不同方向停留不同時間。雙軸伺服以角度回授估速，再由前饋與 PID 修正速度偏差。",
+      "output": "雙軸回授控制器，搭配對稱停留與火星模式兩套獨立的韌體設定。",
+      "evidence": "兩版都有建置紀錄。歷史模擬曲線與現行火星模式使用不同停留參數，不能拿曲線當成馬達實測。",
       "walkthrough": {
         "title": "雙軸角度與時間平均向量",
         "steps": [
-          ["建立共同參考", "開機確認零點後，由排程產生兩軸目標。角度回授與速度估測必須共享時間基準，否則即使兩軸各自轉動，也無法重建同一時刻的空間方向。"],
+          ["用相對角度建立共同參考", "兩軸都取得有效角度後，控制器記下起始偏移量。這是相對零點，不是機械歸零。若要重建空間方向，還要把兩軸的角度放到同一時間基準。"],
           ["閉迴路追蹤目標", "前饋提供基礎驅動，PID 依回授修正偏差。比較控制模式時，需要保留機構、負載與取樣條件，才能分辨策略變化和硬體條件變化的影響。"],
           ["先平均向量，再取量值", "running-mean 圖關注方向隨時間改變後的向量平均，而不是把每一時刻的重力量值直接平均。不同方向的向量可以部分抵銷，因此模型的平均量值可能下降，但這不代表地球重力被關掉。"]
         ],
@@ -643,13 +642,13 @@
     },
     "en": {
       "stage": "Dual-axis motion control / model analysis",
-      "card": "Runs rotation schedules using two feedback servos, speed estimation and feedforward/PID control, then analyzes time-averaged direction vectors without equating rotation with weightlessness.",
-      "output": "ESP32-C3 dual-axis feedback control, zero-reference checks and a running-mean gravity-vector model.",
-      "evidence": "An archived running-mean simulation is shown. Its values are model outputs, not measurements of reduced physical gravity.",
+      "card": "An ESP32-C3 varies speed with outer-frame angle to control time spent in each orientation. Both servo loops estimate speed from angle feedback and combine feedforward with PID correction.",
+      "output": "A dual-axis feedback controller with separate firmware configurations for symmetric dwell and Mars mode.",
+      "evidence": "Build records cover both versions. The archived simulation uses different dwell settings from the Mars firmware and does not measure motor tracking.",
       "walkthrough": {
         "title": "Axis angles and the time-averaged vector",
         "steps": [
-          ["Establish a shared reference", "After startup zero-reference checks, a scheduler generates targets for both axes. Angle feedback and speed estimates need a shared time base to reconstruct orientation at the same instant."],
+          ["Start with relative angles", "Once both axes have reported valid angles, the controller records initial offsets. This defines a relative zero, not mechanical homing. Reconstructing orientation also requires a shared time base."],
           ["Track the motion target", "Feedforward supplies the base drive and PID corrects feedback error. Comparing control modes requires consistent mechanics, loads and sampling conditions so hardware changes are not mistaken for strategy improvements."],
           ["Average vectors before taking magnitude", "The running-mean plot concerns the average of changing direction vectors, not the average of instantaneous gravity magnitudes. Directions can partially cancel in the model, reducing the mean magnitude without removing Earth's gravity."]
         ],
@@ -662,30 +661,30 @@
     "links": [],
     "zh": {
       "stage": "穿戴式汗壓資料鏈 / 研究原型",
-      "card": "串接 nRF52840 感測、BLE 傳輸、Android 趨勢與 CSV 匯出，保留汗壓相關電訊號及 baseline，供後續校正和跨次比較。",
-      "output": "裝置量測時序、baseline 正規化、手機資料檢視與匯出流程。",
-      "evidence": "歷史電子模組照片與 ver2 操作畫面；兩者版本不同，不當作同一次受測系統。",
+      "card": "穿戴裝置將貼片電訊號與動態基線相比，透過 BLE 傳送溫度和壓力等級。Android 顯示趨勢、保存 CSV，並把待同步的量測另行排隊。",
+      "output": "貼片訊號分級、BLE 溫度與等級封包，以及 Android 趨勢與資料匯出介面。",
+      "evidence": "4 項封包解析測試通過。歷史硬體照片和操作畫面來自不同版本，顯示等級也不等於校正後的壓力。",
       "walkthrough": {
         "title": "量測條件、訊號基線與趨勢紀錄",
         "steps": [
-          ["留下原始值與基準", "韌體依量測時序取得汗壓相關電訊號及溫度，保留 baseline。不同貼片或初始狀態可能改變基線，單看正規化曲線無法知道差異來自壓力還是量測起點。"],
-          ["把資料綁回裝置與時間", "BLE 將讀值送到 Android，裝置識別與時間讓趨勢有明確來源。連線中斷、缺值與重連狀態需要和讀值一起理解，不能把沒有收到封包的區間補成穩定訊號。"],
-          ["匯出後再依校正分析", "CSV 與雲端紀錄支援後續比對。跨次分析需對照原始值、baseline、貼片及環境條件；訊號可接收與可匯出，僅能確認資料流程，不能直接換算成可靠汗壓分級。"]
+          ["從電訊號得到相對等級", "有效訊號先除以裝置維護的基線，韌體再依比值分級。相同等級表示落在同一分級區間，未必代表兩片貼片承受相同壓力。"],
+          ["區分封包與時間來源", "量測封包只帶溫度與等級。手機另記接收時間和來源；遇到重連，不能把到達時間當成貼片上的取樣時間。"],
+          ["判斷匯出資料能回答哪些問題", "CSV 內的封包文字可以比對手機解析結果，但沒有原始類比值或基線。若要追查某次分級是否因基線漂移而改變，還需要裝置端的獨立紀錄。"]
         ],
         "takeaway": "平台把量測來源、手機操作與分析資料接起來。感測性能的結論仍取決於獨立校正，不能用通訊成功或漂亮的曲線代替。"
       }
     },
     "en": {
       "stage": "Wearable sweat-pressure data chain / research prototype",
-      "card": "Connects nRF52840 sensing, BLE, Android trends and CSV export, retaining pressure-related electrical signals and baselines for calibration and between-run comparisons.",
-      "output": "Device acquisition timing, baseline normalization, mobile data inspection and export.",
-      "evidence": "Archived electronics and a ver2 interface are shown as different versions, not one tested system.",
+      "card": "The wearable grades a patch signal against a running baseline and sends temperature and grade over BLE. Android plots the trend, logs CSV records and queues measurements separately for synchronization.",
+      "output": "Patch signal grading, BLE packets carrying temperature and grade, and Android trend and export views.",
+      "evidence": "All 4 packet parsing tests passed. The hardware and app images represent different revisions. Displayed grades are not calibrated pressure values.",
       "walkthrough": {
         "title": "Measurement conditions, baselines and trend records",
         "steps": [
-          ["Retain raw values and the baseline", "Firmware schedules pressure-related electrical and temperature measurements and retains a baseline. Different patches or initial states can shift that baseline, so a normalized curve alone cannot explain where a change originated."],
-          ["Bind data to device and time", "BLE delivers readings to Android with device identity and timing context. Disconnections, missing values and reconnections matter; a period without packets cannot be filled in as a stable signal."],
-          ["Interpret exports using calibration", "CSV and cloud records support later comparisons. Cross-run analysis needs raw values, baseline, patch and environmental conditions. Receiving and exporting data establishes the pipeline, not calibrated sweat-pressure categories."]
+          ["From signal to relative grade", "The firmware divides a valid signal by the baseline it maintains and assigns a grade from the ratio. Two patches in the same grade need not be under the same pressure."],
+          ["Separate packet contents from timestamps", "The measurement carries temperature and grade only. The phone records arrival time and source separately. After a reconnection, arrival time is not a device sampling timestamp."],
+          ["Know what an export can establish", "The packet text in the CSV can be compared with the app parser. It contains neither the raw analog signal nor its baseline. Explaining a grade change by baseline drift would require a separate device-side record."]
         ],
         "takeaway": "The platform connects measurement provenance, phone operation and analysis data. Sensor-performance conclusions still depend on independent calibration, not successful communication or an attractive curve."
       }
@@ -696,9 +695,9 @@
     "links": [],
     "zh": {
       "stage": "太空微流體載荷 / 地面原型整合",
-      "card": "面向太空生醫實驗，整合樣品處理需求、幫浦／微閥序列、流體與電氣介面，以及晶片／機構 CAD；目前展示地面原型。",
-      "output": "子系統介面、控制測試流程、晶片／機構配置與地面微閥歧管組裝。",
-      "evidence": "可公開的地面歧管實體照片；不含任務參數，不宣稱已完成飛行資格驗證。",
+      "card": "從地面歧管的閥位與接頭，追到控制板的輸出通道及狀態紀錄。機構照片、控制命令和環境監測測試各自回答不同的整合問題。",
+      "output": "微閥歧管、命令通道與環境狀態紀錄的地面整合原型。",
+      "evidence": "地面照片顯示 4 個微閥的配置。控制板記錄命令，環境監測另有主機測試，兩者都不能直接證明閥芯動作。",
       "walkthrough": {
         "title": "流體、電氣與機構介面的整合",
         "steps": [
@@ -711,9 +710,9 @@
     },
     "en": {
       "stage": "Space microfluidic payload / ground prototype integration",
-      "card": "Integrates sample-handling requirements, pump/valve sequences, fluid and electrical interfaces, and chip/mechanical CAD for space biology experiments. Public evidence covers ground prototypes.",
-      "output": "Subsystem interfaces, control-test workflows, chip/mechanical layouts and a ground valve-manifold assembly.",
-      "evidence": "A ground-manifold photograph is public. Mission parameters and claims of flight qualification are excluded.",
+      "card": "The ground prototype connects physical valve positions and fittings to controller channels and status records. Assembly photographs, commands and environmental monitor tests each document a different part of the integration.",
+      "output": "A ground prototype connecting a valve manifold, command channels and environmental status records.",
+      "evidence": "The ground photo shows 4 valves. Command readback and separate host tests of environmental monitoring do not establish actual valve motion.",
       "walkthrough": {
         "title": "Fluidic, electrical and mechanical integration",
         "steps": [
@@ -730,9 +729,9 @@
     "links": [],
     "zh": {
       "stage": "生物影像分析 / Python 工具",
-      "card": "以 OpenCV 前處理、分割和配準整理實驗影像，搭配 PyQt5 操作介面，將原圖、輪廓與量化輸出放在同一分析流程。",
-      "output": "可操作的影像分析流程，以及可回看原圖的輪廓、面積與運動分析輸出。",
-      "evidence": "植物輪廓與面積標註圖；不把單張結果推廣成所有生物影像的準確率。",
+      "card": "用影格配準分辨畫面偏移和輪廓變化，並保留跨影格比對新增的區域。另一張植物輪廓圖展示面積標記如何對回影像邊界。",
+      "output": "配準、二值遮罩與輪廓面積分析工具，可追查跨影格補入的區域。",
+      "evidence": "合成平移測例檢查細線保留情形。另附植物輪廓與面積標示圖，供核對邊界和尺度。",
       "walkthrough": {
         "title": "輪廓辨識與面積換算",
         "steps": [
@@ -745,9 +744,9 @@
     },
     "en": {
       "stage": "Biological image analysis / Python tools",
-      "card": "Uses OpenCV preprocessing, segmentation and registration with a PyQt5 interface to connect source images, contours and quantitative outputs in one reviewable workflow.",
-      "output": "An operable analysis workflow with contours, area annotations and motion outputs that can be checked against source images.",
-      "evidence": "A plant-contour and area-annotation example, not a generalized accuracy claim across biological images.",
+      "card": "Frame registration helps separate image shifts from changes in a contour. The workflow retains regions added by temporal comparison, while a separate plant image shows how area labels relate to boundaries.",
+      "output": "Tools for frame registration, binary masks and contour area measurements, with a separate record of regions added across frames.",
+      "evidence": "A synthetic translation test checks fine-line retention. A separate plant image shows contour boundaries, scale and area annotations.",
       "walkthrough": {
         "title": "Contour extraction and area conversion",
         "steps": [
@@ -764,13 +763,13 @@
     "links": [],
     "zh": {
       "stage": "被動式微流體輸送 / 研究原型",
-      "card": "結合手指啟動進樣、PDMS 微流道與 PVA 海綿吸液，以毛細作用和高度差驅動液體，研究不依賴電動幫浦的操作方式。",
-      "output": "手指進樣、PDMS 液路與 PVA 吸液端的被動輸送原型。",
-      "evidence": "液路連接照片與被動驅動流程說明，照片來源為一般研究進度資料。",
+      "card": "入口以手指啟動，出口接上三角形 PVA 海綿。兩組連續照片記錄有、無海綿時，紅色液柱沿同一字形路徑前進的位置差異。",
+      "output": "出口外接 PVA 海綿的微流道原型，將起始進樣與被動輸送分開觀察。",
+      "evidence": "有、無海綿兩組影像的液柱終點不同。照片可讀出位置差異，但不能直接換算流量。",
       "walkthrough": {
         "title": "毛細驅動與液位差",
         "steps": [
-          ["啟動並建立連續液路", "手指啟動進樣讓樣品進入 PDMS 微流道。進樣端、流道和吸液端必須形成連續路徑，才能觀察後續被動輸送；連接照片主要用來說明這個配置。"],
+          ["辨認輸送路徑", "設計以手動進樣啟動。先從入口沿微流道追到外接細管，再找到海綿吸液端；照片中的平面上下位置不代表實際液面高度差。"],
           ["用材料狀態提供驅動", "PVA 海綿吸液的毛細作用與液面高度差共同影響流動。驅動不來自固定轉速的馬達，而與海綿初始含液狀態、液體性質及裝置擺放相關。"],
           ["把時間納入結果", "海綿逐漸吸液後，初始與後期的流動不一定相同。比較裝置條件時應觀察連續填充或流動紀錄，不能從一張已充滿的照片推論流量穩定性。"]
         ],
@@ -779,13 +778,13 @@
     },
     "en": {
       "stage": "Passive microfluidic transport / research prototype",
-      "card": "Combines finger-actuated loading, PDMS channels and PVA sponge absorption, using capillary action and height differences to investigate transport without an electric pump.",
-      "output": "A passive transport prototype connecting finger loading, a PDMS fluid path and a PVA absorption end.",
-      "evidence": "Fluid-connection photograph and passive-drive explanation, using general research progress material.",
+      "card": "A finger starts loading at the inlet, and a triangular PVA sponge connects to the outlet. Paired photo sequences show how far a red liquid front travels along the same letter-shaped path with and without the sponge.",
+      "output": "A microchannel with a separate PVA sponge at the outlet, separating initial loading from passive transport.",
+      "evidence": "With and without the sponge, the liquid front reached different positions. The images show a spatial difference, not a calibrated flow rate.",
       "walkthrough": {
         "title": "Capillary drive and hydrostatic head",
         "steps": [
-          ["Establish a continuous fluid path", "Finger-actuated loading introduces the sample into PDMS microchannels. Inlet, channels and absorption end need a continuous path before passive transport can be observed. The connection photograph illustrates this arrangement."],
+          ["Trace the fluid path", "The design starts with manual loading. Follow the channel from the inlet to the external tubing and sponge. Vertical position in a plan-view photograph does not measure the liquid head."],
           ["Use material state as the drive", "Capillary absorption in the PVA sponge and liquid-level differences both affect flow. Unlike a motor with a speed setting, the drive depends on initial sponge wetting, liquid properties and device orientation."],
           ["Include time in the result", "As the sponge fills, later flow need not match initial flow. Comparing conditions requires a filling or flow time series; a photograph of a filled channel cannot establish stable flow rate."]
         ],
@@ -802,30 +801,30 @@
     ],
     "zh": {
       "stage": "八組數位設計實驗 / DE1-SoC",
-      "card": "八組 Lab 從組合邏輯、計數器與 FSM，走到 RAM、簡易處理器及 HPS/Qsys 整合；每組附原始工程、測試說明與歷史結果。",
-      "output": "Verilog／Quartus 工程、HPS Linux C 程式，以及逐 Lab 的設計與驗證文件。",
-      "evidence": "Lab 8 實機照片與 Lab 01 Part 01 重建紀錄；不代表八組 Lab 已全部重新上板。",
+      "card": "8 組 FPGA 實驗從序列偵測、記憶體讀寫走到軟硬體整合。最後由 ARM 控制跑馬燈，讓 LED 指示位置，七段顯示器記錄往返次數的末位。",
+      "output": "八組 DE1-SoC 實驗，從狀態機、記憶體與處理器資料路徑延伸到 HPS 控制的顯示介面。",
+      "evidence": "Lab 8 照片可核對 LED 位置與計次顯示；Lab 1 的編譯紀錄可查工具相容性，缺少時脈約束，無法據此確認時序。",
       "walkthrough": {
         "title": "Lab 8：Linux 暫存器寫入與 LED 輸出",
         "steps": [
           ["硬體定義可存取的周邊", "Qsys／Platform Designer 的 address map 定義 HPS 可存取的 FPGA 周邊。FPGA top-level 將周邊輸出接到實體 LED 與七段顯示腳位；位址正確與接腳正確是兩個不同檢查點。"],
-          ["軟體對照同一份位址", "Linux userspace C 程式經 HPS-to-FPGA bridge 存取對應暫存器，hps_0.h 必須與硬體生成內容一致。軟體編譯成功，不代表載入的 FPGA 映像使用相同的 address map。"],
-          ["用輸出回查程式行為", "歷史照片呈現 LED one-hot 往返移動；七段顯示的是完整往返次數，不是 LED 位置。每步同時包含 100 ms 與 1 s 的等待，合計約 1.1 s，應讀完整程式而非只看單一註解。"]
+          ["軟體對照同一份位址", "Linux 應用程式透過 HPS-to-FPGA 橋接器存取周邊暫存器。即使軟體編譯成功，仍要核對它使用的周邊位移與載入板上的 FPGA 映像是否一致。"],
+          ["讀出板端顯示", "紅燈代表位置，右側數字只保留往返次數的十六進位末位。每步要求等待 100 ms 和 1 s，合計約 1.1 s；實際間隔還受排程與操作延遲影響。"]
         ],
         "takeaway": "Lab 1–6 建立邏輯與資料路徑基礎，Lab 7–8 再把軟體、位址空間與實體輸出串起來。代表工程重建可說明工具相容性，但沒有時序約束就不能宣稱 timing closure。"
       }
     },
     "en": {
       "stage": "Eight digital-design labs / DE1-SoC",
-      "card": "Eight labs progress from combinational logic, counters and FSMs to RAM, a simple processor and HPS/Qsys integration, with source projects, test explanations and archived results.",
-      "output": "Verilog/Quartus projects, HPS Linux C programs and lab-by-lab design and verification notes.",
-      "evidence": "Lab 8 board photographs and a Lab 01 Part 01 rebuild record, not a fresh hardware run of all eight labs.",
+      "card": "Across 8 FPGA labs, sequence detection and memory exercises lead to an ARM-controlled light scanner. The LEDs show position, while a seven-segment digit shows the low digit of the round-trip count.",
+      "output": "Eight DE1-SoC labs covering state machines, memory, CPU datapaths and an HPS-controlled display.",
+      "evidence": "Lab 8 photos show LED positions and a count display. The Lab 1 build documents tool compatibility but lacks the clock constraints needed to establish timing.",
       "walkthrough": {
         "title": "Lab 8: Linux register writes and LED output",
         "steps": [
           ["Define the hardware peripheral", "The Qsys/Platform Designer address map defines FPGA peripherals accessible to HPS. The FPGA top level connects outputs to physical LEDs and seven-segment pins. Address correctness and pin correctness are separate checks."],
-          ["Match the software address map", "Linux userspace C accesses registers through the HPS-to-FPGA bridge. hps_0.h must match the generated hardware. A successful software build does not establish that the loaded FPGA image uses the same map."],
-          ["Read program behavior through the outputs", "Archived photographs show one-hot LED movement in both directions. The seven-segment display counts complete round trips, not LED position. Each step includes both a 100 ms and a 1 s wait, approximately 1.1 s together."]
+          ["Match the software address map", "The Linux application accesses peripheral registers through the HPS-to-FPGA bridge. Even if the program builds successfully, its peripheral offsets must match those in the FPGA image loaded on the board."],
+          ["Interpret the display", "The LED indicates position. The digit shows only the low hexadecimal digit of the trip count. Each step requests waits of 100 ms and 1 s, about 1.1 s in total. Scheduling and operation overhead affect elapsed time."]
         ],
         "takeaway": "Labs 1–6 establish logic and datapaths; Labs 7–8 connect software, address space and physical outputs. A representative rebuild demonstrates tool compatibility, not timing closure without timing constraints."
       }
@@ -840,9 +839,9 @@
     ],
     "zh": {
       "stage": "五份深度學習作業 / 歷史實驗分析",
-      "card": "以 PyTorch 完成分類、超音波分割與 X 光偵測作業；公開清理後的 Notebook、學習曲線與評估分析，說明高分背後的資料切分和泛化限制。",
-      "output": "五份作業、八份 Notebook，涵蓋 MLP、遷移學習、U-Net／FCN 與 Faster R-CNN。",
-      "evidence": "歷史統計與學習曲線，不含病患影像；分數不是重新訓練或外部臨床驗證。",
+      "card": "5 份 PyTorch 作業涵蓋手寫數字、SPECT 與 MRI 分類、頸動脈超音波分割和胸腔 X 光偵測。從學習曲線一路核對到切片彙整、遮罩編碼與偵測框座標。",
+      "output": "5 份 PyTorch 作業，分別以影像、切片彙整結果、像素遮罩及偵測框作為評估對象。",
+      "evidence": "保留分類曲線與分割、偵測統計。MRI 驗證集只有 16 人，判對人數相差一人，正確率就差 6.25 個百分點。",
       "walkthrough": {
         "title": "分類、分割與偵測的評估指標",
         "steps": [
@@ -855,9 +854,9 @@
     },
     "en": {
       "stage": "Five deep-learning assignments / archived experiment analysis",
-      "card": "Implements PyTorch classification, ultrasound segmentation and X-ray detection assignments, with sanitized notebooks, learning curves and analysis of data splits and generalization limits.",
-      "output": "Five assignments and eight notebooks covering MLPs, transfer learning, U-Net/FCN and Faster R-CNN.",
-      "evidence": "Archived aggregate metrics and learning curves without patient images; no new training or external clinical validation is claimed.",
+      "card": "Across 5 PyTorch assignments, digit, SPECT and MRI classification lead to carotid ultrasound segmentation and chest X-ray detection. The review follows learning curves, slice aggregation, mask encoding and box coordinates.",
+      "output": "Five PyTorch assignments evaluating images, aggregated slices, segmentation masks and detection boxes.",
+      "evidence": "Archived classification curves and segmentation and detection metrics. On the 16-person MRI validation set, one correct prediction changes accuracy by 6.25 percentage points.",
       "walkthrough": {
         "title": "Evaluation metrics for classification, segmentation and detection",
         "steps": [
@@ -878,9 +877,9 @@
     ],
     "zh": {
       "stage": "九份 C 語言作業 / 演算法實作",
-      "card": "以 C 實作排序、BFS、稀疏矩陣、Segment Tree、Huffman 和圖論演算法，保存主版本、演進草稿、輸出圖與複雜度分析。",
-      "output": "九份作業的程式／結果索引、Graphviz 圖形，以及可重新執行的代表性驗證工具。",
-      "evidence": "2026-10-05 紀錄：主程式 14/14 編譯、代表測例 18/18 通過；不是所有規格均已完成。",
+      "card": "9 份 C 語言作業涵蓋排序、稀疏矩陣、區間查詢、壓縮與圖論。從迷宮的前一步追到加權圖的前驅，對照最短路徑樹與最小生成樹何時相同、何時分歧。",
+      "output": "以 C 完成 9 份作業，涵蓋資料表示、編碼、迷宮搜尋、樹結構與加權圖。",
+      "evidence": "14 個主程式與產生器均可編譯，18 個代表測例通過。Huffman 往返測試沿用同一棵樹，無法證明壓縮檔可獨立解碼。",
       "walkthrough": {
         "title": "最短路徑樹與最小生成樹的最佳化目標",
         "steps": [
@@ -893,9 +892,9 @@
     },
     "en": {
       "stage": "Nine C assignments / algorithm implementations",
-      "card": "Implements sorting, BFS, sparse matrices, segment trees, Huffman coding and graph algorithms in C, preserving main versions, drafts, output figures and complexity analysis.",
-      "output": "Program/result indexes for nine assignments, Graphviz outputs and rerunnable representative verification tools.",
-      "evidence": "2026-10-05 record: 14/14 main builds and 18/18 representative checks passed, not full specification coverage.",
+      "card": "Across 9 C assignments, sorting, sparse matrices, range queries and compression lead into graph algorithms. Following predecessors from mazes to weighted graphs reveals when shortest-path and minimum spanning trees coincide or diverge.",
+      "output": "Nine C assignments spanning data representation, coding, maze search, trees and weighted graphs.",
+      "evidence": "All 14 main programs and generators built, and 18 representative checks passed. The Huffman round trip reused its tree and does not prove independent decoding.",
       "walkthrough": {
         "title": "Optimization objectives for shortest-path and minimum spanning trees",
         "steps": [

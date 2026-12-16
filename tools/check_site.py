@@ -58,7 +58,7 @@ def main():
         assert source.count('class="featured-card"') == 3
         assert "mailto:chen861019@gmail.com" in page.links
         assert any("NYCU-Data-Structures-Graph-Algorithms" in link for link in page.links)
-        assert "https://github.com/peianchen/taipei-bus-live" in page.links
+        assert "https://github.com/peianchen/taipei-bus-live/blob/main/README.md" in page.links
         assert "Ph.D. Student" in source and "Ph.D. Candidate" not in source
         assert "KiCad" in source and "Zephyr RTOS" in source
         assert source.count('class="capability-row"') == 10
@@ -74,7 +74,7 @@ def main():
         page = Page()
         page.feed(source)
         assert not [key for key, count in Counter(page.ids).items() if count > 1]
-        assert {'purpose', 'architecture', 'workflow', 'evidence', 'walkthrough', 'analysis', 'reproduce', 'limits', 'sources'} <= set(page.ids)
+        assert {'purpose', 'architecture', 'workflow', 'decisions', 'evidence', 'walkthrough', 'analysis', 'reproduce', 'limits', 'sources'} <= set(page.ids)
         assert page.ids.index('evidence') < page.ids.index('walkthrough') < page.ids.index('architecture')
         assert page.ids.index('evidence') < page.ids.index('engineering') < page.ids.index('walkthrough')
         assert source.count('class="engineering-note"') == 1
@@ -97,6 +97,8 @@ def main():
             parts = urlsplit(link)
             if parts.netloc == "github.com" and parts.path.startswith("/peianchen/"):
                 assert parts.path.split("/")[2] in public, (path, link)
+                assert re.fullmatch(r"/peianchen/[^/]+/blob/[^/]+/.+\.md", parts.path, re.I), (path,link)
+            assert parts.netloc != "raw.githubusercontent.com", (path,link)
     assert set(briefs) == {project['slug'] for project in projects}
     for slug, brief in briefs.items():
         assert len(brief['related']) == len(set(brief['related'])) == 2
@@ -130,6 +132,19 @@ def main():
         assert (root / 'img/projects' / (project['slug'] + '-share.png')).is_file()
         assert len(project['zh']['architecture']) == len(project['en']['architecture']) == 4
         assert len(project['zh']['analysis']) == len(project['en']['analysis']) >= 3
+        for key in ('decisions', 'steps', 'results', 'reproduce'):
+            assert len(project['zh'][key]) == len(project['en'][key]) >= 2, (project['slug'],key)
+        for lang, folder in [('zh',''),('en','en')]:
+            case = project[lang]
+            html = (root / folder / 'projects' / project['slug'] / 'index.html').read_text(encoding='utf-8')
+            assert not re.search(r'<(?:pre|code)\b|/raw/|/archive/|/releases/download/|\.zip\b',html)
+            values = [case[k] for k in ('title','summary','purpose','limits','caption','source_note')]
+            values.extend(case['reproduce'])
+            for key in ('architecture','steps','decisions','results','analysis'):
+                for heading, body in case[key]:
+                    values.extend((heading,body))
+            for value in values:
+                assert value.strip() and escape(value) in html, (project['slug'],lang,value)
         for image in project['gallery']:
             assert image['zh']['caption'] and image['en']['caption']
             assert image['kind'] in {'prototype', 'historical', 'interface', 'analysis', 'simulation'}
@@ -157,9 +172,10 @@ def main():
             assert card.count(f'href="./projects/{project["slug"]}/#engineering"') == 1
             if not project['repo']:
                 assert 'github.com/' not in card
-                case = root / Path(relative).parent / 'projects' / project['slug'] / 'index.html'
-                assert not re.search(r'<(?:pre|code)\b|/raw/|/archive/|/releases/download/|\.zip\b',case.read_text(encoding='utf-8'))
             lang = 'en' if relative.startswith('en/') else 'zh'
+            assert escape(project[lang]['purpose']) in card
+            assert escape(project[lang]['limits']) in card
+            assert escape(briefs[project['slug']][lang]['output']) in card
             assert card.count('class="project-proof"') == 1
             assert escape(briefs[project['slug']][lang]['card']) in card
             assert escape(briefs[project['slug']][lang]['evidence']) in card

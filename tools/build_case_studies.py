@@ -109,7 +109,7 @@ def render(p,lang):
     example=brief['walkthrough']
     stages=''.join(f'<li><h4>{e(title)}</h4><p>{e(body)}</p></li>' for title,body in example['steps'])
     reading=''.join(f'<li><a href="{e(link["url"])}">{e(link[lang])} ↗</a></li>' for link in BRIEFS[p['slug']]['links'])
-    reading=f'<div class="case-reading"><h3>{"Inspect the implementation" if en else "直接查看實作資料"}</h3><ul>{reading}</ul></div>' if reading else ''
+    reading=f'<div class="case-reading"><h3>{"Technical documentation" if en else "技術文件與驗證紀錄"}</h3><ul>{reading}</ul></div>' if reading else ''
     section('walkthrough',f'<article class="implementation-case"><h3>{e(example["title"])}</h3><ol class="implementation-steps">{stages}</ol><p class="implementation-takeaway">{e(example["takeaway"])}</p></article>{reading}')
     section('purpose',f'<p class="case-context">{e(c["purpose"])}</p>')
     architecture=''.join(f'<lumen-card class="architecture-part" variant="muted"><small>0{i+1}</small><h3>{e(title)}</h3><p>{e(text)}</p></lumen-card>' for i,(title,text) in enumerate(c['architecture']))
@@ -132,8 +132,8 @@ def render(p,lang):
     candidates=[by_slug[slug] for slug in BRIEFS[p['slug']]['related']]
     related=''.join(f'<a class="related-project" href="../{q["slug"]}/"><small>{e(q["domain"])}</small><strong>{e(q["name"])}</strong><span>{"Explore project" if en else "閱讀專案介紹"} →</span></a>' for q in candidates[:2])
     tags=''.join(f'<lumen-badge variant="outline">{e(tag.strip())}</lumen-badge>' for tag in p['tags'].split('/'))
-    repo_url=f'https://github.com/peianchen/{p["repo"]}' if p['repo'] else home+'#contact'
-    action=('Explore source code' if en else '查看公開原始碼') if p['repo'] else ('Discuss this project' if en else '聯絡討論專案')
+    repo_url=e(p['sources'][0]['url']) if p['repo'] else home+'#contact'
+    action=('Project documentation' if en else '閱讀專案文件') if p['repo'] else ('Discuss this project' if en else '聯絡討論專案')
     if not p['repo'] and (reading or 'github.com/' in source_links):
         # Private projects can reference only the public profile, never their repositories.
         for link in BRIEFS[p['slug']]['links'] + p['sources']:
@@ -184,6 +184,14 @@ def update_home():
             card=re.sub(r'<a class="focus-link".*?</a>\s*','',card,flags=re.S)
             card=card.replace('<details class="project-details">',topic+'\n          <details class="project-details">')
             brief=BRIEFS[p['slug']][lang]
+            # Keep the expandable summary in sync with the case, including evidence limits.
+            fields = iter((p[lang]['purpose'], brief['output'], p[lang]['limits']))
+            card,count=re.subn(r'<dd>.*?</dd>',lambda _:f'<dd>{e(next(fields))}</dd>',card,flags=re.S)
+            assert count==3, slug
+            if p['repo']:
+                label='Project documentation' if lang=='en' else '專案文件'
+                doc=f'<a class="project-link" href="{e(p["sources"][0]["url"])}" aria-label="{e(p["name"])}: {label}">{label} ↗</a>'
+                card=re.sub(r'<a class="project-link" href="https://github\.com/peianchen/.*?</a>',lambda _:doc,card,flags=re.S)
             card,count=re.subn(r'(<h3>.*?</h3>)<p>.*?</p>',lambda m:m[1]+f'<p>{e(brief["card"])}</p>',card,count=1,flags=re.S)
             assert count==1, p['slug']
             proof=f'<p class="project-proof"><strong>{"Evidence" if lang=="en" else "可看內容"}</strong>{e(brief["evidence"])}</p>'

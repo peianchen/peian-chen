@@ -12,7 +12,7 @@ Only source images that remain useful and readable at page size are included.
 | Dual-Axis Gravity Controller | Archived running-vector-mean plot | Model simulation with a 0.380 G reference, not physical gravity reduction |
 | Biological Image Analysis | Plant contours and area labels | Saved segmentation output; values depend on original scale and parameters |
 | Medical Image Analysis | Two archived digit-classification curves | Training/validation accuracy and loss; historical results |
-| Data Structures | Source-0 shortest-path tree | Archived graph result; original graph remains linked at the source repository |
+| Data Structures | Source-0 shortest-path tree | The six-vertex tree also minimizes total weight (79); the separate five-vertex fixture illustrates a difference |
 | AFPGA | Lab 8 board photograph | Archived LED and seven-segment state, interpreted with HPS source |
 | PressiBLE | Archived open-enclosure photograph | XIAO nRF52840, battery, wiring and mounting; no calibration or battery-life claim |
 | PressiBLE | Device-readout screenshot from the ver2 manual | App interaction and displayed states, not an experiment or clinical conclusion |
@@ -133,8 +133,8 @@ Public README files were checked through the GitHub connector. Source snapshots:
 - Data structures `9e9d2f7`; archived graph images and verification records.
 - AFPGA curated public checkout; Lab 8 source and archived result image.
 
-The unchanged Taipei Bus snapshot's Node test suite was executed in the earlier source-review pass:
-61 tests passed, zero failed. This is software evidence, not a measurement of road
+The December review of the Taipei Bus snapshot uses route matching and stop
+sequence test cases, not a newly executed test count or a measure of road
 position or arrival accuracy. No device flashing, acquisition experiment, model
 training or new clinical evaluation was performed.
 
