@@ -58,19 +58,25 @@ def main():
         assert source.count('class="featured-card"') == 3
         assert "mailto:chen861019@gmail.com" in page.links
         assert any("NYCU-Data-Structures-Graph-Algorithms" in link for link in page.links)
-        assert "https://github.com/peianchen/taipei-bus-live/blob/main/README.md" in page.links
+        assert "https://taipei-bus-live.onrender.com/" in page.links
         assert "Ph.D. Student" in source and "Ph.D. Candidate" not in source
         assert "KiCad" in source and "Zephyr RTOS" in source
         assert source.count('class="capability-row"') == 10
         assert all(term in source for term in ("ECsnap", "SolidWorks", "COMSOL", "Embedded Linux", "2027", "PVA"))
         assert not re.search(r"resumeList|vno=|研發替代役|薪資|士林|tel:|salary", source, re.IGNORECASE)
-        assert "Recovery FSM" in source and "System ON idle" in source
+        assert "Recovery FSM" in source and "ThermoPatch-nRF54L15" in source
+        assert 'nrf54l15-mlx90614' not in source
+        assert 'github.com/peianchen/ThermoPatch-nRF54L15' not in source
         assert not re.search(r"recovery-boundary verification|監測與恢復流程", source)
         assert source.count("<h1 ") == 1
         assert "2019" in source and "Biosensors &amp; Bioelectronics" in source
         parsed[path.resolve()] = page
     for path in root.glob('**/projects/*/index.html'):
         source = path.read_text(encoding='utf-8')
+        if path.parent.name == 'nrf54l15-mlx90614':
+            assert 'content="0; url=../thermopatch-nrf54l15/"' in source
+            assert (path.parent.parent / 'thermopatch-nrf54l15/index.html').is_file()
+            continue
         page = Page()
         page.feed(source)
         assert not [key for key, count in Counter(page.ids).items() if count > 1]
@@ -83,6 +89,7 @@ def main():
         assert source.count('<h1>') == 1
         assert 'og:image' in source and 'hreflang="en"' in source
         assert not re.search(r'INTERVIEW_GUIDE|面試|展現能力|C:/Users|vno=', source)
+        assert 'github.com/peianchen/ThermoPatch-nRF54L15' not in source
         parsed[path.resolve()] = page
     briefs = json.loads((root.parent / 'content/project_briefs.json').read_text(encoding='utf-8'))
     focus = {}
@@ -128,6 +135,7 @@ def main():
             for related in brief['related']:
                 assert f'href="../{related}/"' in rendered
     assert len(parsed) == 2 + 2 * len(projects)
+    gallery_files = set()
     for project in projects:
         assert (root / 'img/projects' / (project['slug'] + '-share.png')).is_file()
         assert len(project['zh']['architecture']) == len(project['en']['architecture']) == 4
@@ -137,6 +145,9 @@ def main():
         for lang, folder in [('zh',''),('en','en')]:
             case = project[lang]
             html = (root / folder / 'projects' / project['slug'] / 'index.html').read_text(encoding='utf-8')
+            if project.get('demo_url'):
+                assert project['demo_url'] == 'https://taipei-bus-live.onrender.com/'
+                assert f'href="{project["demo_url"]}"' in html
             assert not re.search(r'<(?:pre|code)\b|/raw/|/archive/|/releases/download/|\.zip\b',html)
             values = [case[k] for k in ('title','summary','purpose','limits','caption','source_note')]
             values.extend(case['reproduce'])
@@ -145,19 +156,24 @@ def main():
                     values.extend((heading,body))
             for value in values:
                 assert value.strip() and escape(value) in html, (project['slug'],lang,value)
+        assert project['gallery'], project['slug']
         for image in project['gallery']:
             assert image['zh']['caption'] and image['en']['caption']
-            assert image['kind'] in {'prototype', 'historical', 'interface', 'analysis', 'simulation'}
+            assert image['kind'] in {'prototype', 'historical', 'interface', 'analysis', 'simulation', 'cad'}
             for lang, folder in [('zh', ''), ('en', 'en')]:
                 rendered = (root / folder / 'projects' / project['slug'] / 'index.html').read_text(encoding='utf-8')
                 assert escape(image[lang]['title']) in rendered
                 assert escape(image[lang]['caption']) in rendered
-                assert image['src'] in rendered
+                asset=image[lang].get('src',image['src'])
+                gallery_files.add(asset)
+                assert asset in rendered
+                if asset != image['src']:
+                    assert image['src'] not in rendered
                 if image['kind'] == 'interface':
                     assert 'result-figure--interface' in rendered
                     assert ('Application interface' if lang == 'en' else '操作介面') in rendered
     media = json.loads((root.parent / 'content/media-sources.json').read_text(encoding='utf-8'))
-    assert {m['asset'] for m in media} == {i['src'] for p in projects for i in p['gallery']}
+    assert {m['asset'] for m in media} == gallery_files
     for item in media:
         image_bytes = (root / item['asset']).read_bytes()
         assert hashlib.sha256(image_bytes).hexdigest() == item['sha256']
@@ -172,6 +188,8 @@ def main():
             assert card.count(f'href="./projects/{project["slug"]}/#engineering"') == 1
             if not project['repo']:
                 assert 'github.com/' not in card
+            if project.get('demo_url'):
+                assert f'href="{project["demo_url"]}"' in card
             lang = 'en' if relative.startswith('en/') else 'zh'
             assert escape(project[lang]['purpose']) in card
             assert escape(project[lang]['limits']) in card

@@ -19,7 +19,7 @@ if FOCUS.keys() != BRIEFS.keys():
     raise ValueError(f'Unmatched engineering notes: {FOCUS.keys() ^ BRIEFS.keys()}')
 
 TRACKS = {
-    'wearables': {'thermopatch', 'thermopatch-v2', 'pressible', 'nrf54l15-mlx90614',
+    'wearables': {'thermopatch', 'thermopatch-v2', 'pressible', 'thermopatch-nrf54l15',
                   'galaxy-watch', 'biosignal-dashboard'},
     'space': {'spacecellcam', 'space-payload', 'gravity-controller', 'space-bmc', 'rpm-orientation'},
     'digital': {'afpga', 'space-bmc', 'sky130-counter'},
@@ -47,6 +47,15 @@ def diagram(p):
 
 def notes(entries):
     return ''.join(f'<article class="case-note"><h3>{e(title)}</h3><p>{e(text)}</p></article>' for title,text in entries)
+
+
+def public_link(p,lang, *, card=False):
+    if p.get('demo_url'):
+        return e(p['demo_url']), ('Open live map' if lang=='en' else '開啟即時地圖')
+    if p['repo']:
+        label='Project documentation' if lang=='en' else ('專案文件' if card else '閱讀專案文件')
+        return e(p['sources'][0]['url']), label
+    return '../../#contact', ('Discuss this project' if lang=='en' else '聯絡討論專案')
 
 
 def render(p,lang):
@@ -82,15 +91,18 @@ def render(p,lang):
         'simulation':('模擬結果','Simulation result'),
         'analysis':('分析輸出','Analysis output'),
         'interface':('操作介面','Application interface'),
+        'cad':('CAD 設計圖','CAD rendering'),
         'historical':('歷史紀錄','Archived result')
     }
     for im in p.get('gallery',[]):
         text=im[lang]
         kind=kinds[im['kind']][1 if en else 0]
-        path=prefix+im['src']
+        path=prefix+text.get('src',im['src'])
         image_class=' result-figure--interface' if im['kind']=='interface' else ''
         if image_class and im['width'] > im['height']:
             image_class=' result-figure--interface-wide'
+        if im.get('wide'):
+            image_class+=' result-figure--full'
         gallery.append(f'''<figure class="result-figure{image_class}"><a class="result-image" href="{path}" target="_blank" rel="noreferrer" aria-label="{e(text['title'])} — {'open full size' if en else '開啟原圖'}"><img src="{path}" width="{im['width']}" height="{im['height']}" loading="lazy" decoding="async" alt="{e(text['title'])}"></a><figcaption><lumen-badge variant="outline">{kind}</lumen-badge><h3>{e(text['title'])}</h3><p>{e(text['caption'])}</p><a href="{path}" target="_blank" rel="noreferrer">{'Open full size' if en else '查看原圖'} ↗</a></figcaption></figure>''')
     results=f'<div class="case-note-grid">{notes(c["results"])}</div>'
     if p.get('validation'):
@@ -132,8 +144,7 @@ def render(p,lang):
     candidates=[by_slug[slug] for slug in BRIEFS[p['slug']]['related']]
     related=''.join(f'<a class="related-project" href="../{q["slug"]}/"><small>{e(q["domain"])}</small><strong>{e(q["name"])}</strong><span>{"Explore project" if en else "閱讀專案介紹"} →</span></a>' for q in candidates[:2])
     tags=''.join(f'<lumen-badge variant="outline">{e(tag.strip())}</lumen-badge>' for tag in p['tags'].split('/'))
-    repo_url=e(p['sources'][0]['url']) if p['repo'] else home+'#contact'
-    action=('Project documentation' if en else '閱讀專案文件') if p['repo'] else ('Discuss this project' if en else '聯絡討論專案')
+    repo_url,action=public_link(p,lang)
     if not p['repo'] and (reading or 'github.com/' in source_links):
         # Private projects can reference only the public profile, never their repositories.
         for link in BRIEFS[p['slug']]['links'] + p['sources']:
@@ -189,9 +200,9 @@ def update_home():
             card,count=re.subn(r'<dd>.*?</dd>',lambda _:f'<dd>{e(next(fields))}</dd>',card,flags=re.S)
             assert count==3, slug
             if p['repo']:
-                label='Project documentation' if lang=='en' else '專案文件'
-                doc=f'<a class="project-link" href="{e(p["sources"][0]["url"])}" aria-label="{e(p["name"])}: {label}">{label} ↗</a>'
-                card=re.sub(r'<a class="project-link" href="https://github\.com/peianchen/.*?</a>',lambda _:doc,card,flags=re.S)
+                url,label=public_link(p,lang,card=True)
+                doc=f'<a class="project-link" href="{url}" aria-label="{e(p["name"])}: {label}">{label} ↗</a>'
+                card=re.sub(r'<a class="project-link" href="https://[^"]+".*?</a>',lambda _:doc,card,flags=re.S)
             card,count=re.subn(r'(<h3>.*?</h3>)<p>.*?</p>',lambda m:m[1]+f'<p>{e(brief["card"])}</p>',card,count=1,flags=re.S)
             assert count==1, p['slug']
             proof=f'<p class="project-proof"><strong>{"Evidence" if lang=="en" else "可看內容"}</strong>{e(brief["evidence"])}</p>'

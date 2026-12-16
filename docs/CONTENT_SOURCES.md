@@ -11,9 +11,9 @@ measurement, or independent validation of results.
 | [ThermoPatch](https://github.com/peianchen/ThermoPatch/blob/0caec5721bbd77950328a94328667d66710b50b7/README.md) | Six-location visualization, BLE device state, battery/charging, Firebase and explicit Nordic DFU target selection. History and compatibility checks remain limited. |
 | [SpaceCellCam](https://github.com/peianchen/SpaceCellCam/blob/198a8e379774dd3d599571aff9dcee8669607188/README.md) | Configured 10-second QSXGA capture, focus reuse, PSRAM copy, standby, and microSD write checks. Capture firmware is not described as an included image-analysis package. |
 | [Space BMC Core](https://github.com/peianchen/Space-BMC-Core-SEMC/blob/320f48addf2a194d3477b84d854233d31dcd07d0/README.md) | Timeout latching, clearing, restart and cycle-accurate simulation. Explicitly excludes recovery sequencing and the Recovery FSM. |
-| [nRF54L15 / MLX90614](https://github.com/peianchen/nRF54L15_MLX90614/blob/6a502ab50253106f4691d2493519bdd1b2d1fe7b/README.md) | Zephyr/NCS, 60-second sampling, BLE control, default-disabled diagnostics, System ON idle rather than System OFF. |
+| ThermoPatch-nRF54L15 (December 2026 update) | R2 device-side temperature logging and BLE history, separate sensor diagnostics, R35 CAD views and simulated lid deflection. |
 | [Galaxy Watch Sensor Monitor](https://github.com/peianchen/GalaxyWatchSensorMonitor/blob/6a75d5f7530ad5542a75d5810626d59615f9f20f/README.md) | On-demand skin/ambient temperature, one-callback tracker lifecycle, disabled PPG extension and SDK/device requirements. |
-| [Taipei Bus Live](https://github.com/peianchen/taipei-bus-live/blob/6d9db5e534f29c82f8af1fa187779a9b900081b5/README.md) | Beta status, official snapshots, route matching, clustering, stop estimates, shared caching and capped extrapolation. |
+| [Taipei Bus Live](https://taipei-bus-live.onrender.com/) and [design notes](https://github.com/peianchen/taipei-bus-live/blob/6d9db5e534f29c82f8af1fa187779a9b900081b5/README.md) | Citywide aggregation, route matching, stop estimates and separate update times. Screenshots from the public service on 17 December 2026. |
 
 The prior research, course, awards and journal-name records are retained. No new
 publication titles, employment history, or performance claims were inferred.

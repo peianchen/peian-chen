@@ -155,14 +155,13 @@
         <a class="project-link" href="./projects/space-bmc/">完整專案介紹 →</a>
         </article>
         <article class="project-card reveal" data-category="embedded bio wearables">
-          <div class="project-card__top"><span class="project-number">04</span><lumen-badge class="project-state" variant="outline">PUBLIC / ZEPHYR</lumen-badge></div>
-          <div><p class="project-domain">LOW-POWER SENSING</p><h3>nRF54L15 × MLX90614</h3><p>XIAO nRF54L15 在兩次紅外線取樣之間保留藍牙連線。手機可提前要求量測，韌體則在短時間內多次讀取 MLX90614，送出物體溫度平均值。</p></div>
-          <p class="project-proof"><strong>可看內容</strong>早期供電端紀錄約為 5.02 V、3.5 mA。文中另算電池功率預算，並說明 System ON idle 如何保留手機控制。</p>
-          <ul class="tag-list"><li>C</li><li>Zephyr</li><li>nRF54L15</li></ul>
-          <a class="focus-link" href="./projects/nrf54l15-mlx90614/#engineering">即時取樣與週期排程 <span aria-hidden="true">→</span></a>
-          <details class="project-details"><summary>目的、實作與使用範圍</summary><dl><div><dt>目的</dt><dd>若要從手機隨時要求量測，整塊板子就不能在取樣間隔內完全關機。這個版本把問題拆成兩部分：藍牙要維持可接收命令的狀態，紅外線感測器與匯流排則只在讀值前後工作。</dd></div><div><dt>實作</dt><dd>XIAO nRF54L15 的週期與按需取樣、成對的紅外線讀值及 BLE 通知。</dd></div><div><dt>範圍</dt><dd>本頁只涵蓋獨立的 XIAO 取樣範例，不沿用 ThermoPatch V2 的歷史記錄與續傳結果。切換供電後的平均功耗、電池續航和紅外線量測誤差仍需分別實測。</dd></div></dl></details>
-          <a class="project-link" href="https://github.com/peianchen/nRF54L15_MLX90614/blob/master/README.md" aria-label="nRF54L15 × MLX90614: 專案文件">專案文件 ↗</a>
-        <a class="project-link project-link--case" href="./projects/nrf54l15-mlx90614/">完整專案介紹 →</a>
+          <div class="project-card__top"><span class="project-number">04</span><lumen-badge class="project-state" variant="outline">PROTOTYPE / HARDWARE</lumen-badge></div>
+          <div><p class="project-domain">WEARABLE HARDWARE</p><h3>ThermoPatch-nRF54L15</h3><p>自製 R2 主板每分鐘記錄紅外線溫度，手機回連後再取回歷史。從 R35 外殼分解圖可看到主板、感測器與兩道密封的相對位置。</p></div>
+          <p class="project-proof"><strong>可看內容</strong>實板與手機紀錄可按序號對照。組立圖和分解圖呈現機構設計，模擬則比較同一載重下的上蓋變形。</p>
+          <ul class="tag-list"><li>nRF54L15</li><li>Zephyr</li><li>BLE</li><li>SolidWorks</li></ul>
+          <a class="focus-link" href="./projects/thermopatch-nrf54l15/#engineering">上蓋抬高 0.03 mm，密封圈還能壓縮多少？ <span aria-hidden="true">→</span></a>
+          <details class="project-details"><summary>目的、實作與使用範圍</summary><dl><div><dt>目的</dt><dd>長時間觀察體表溫度趨勢時，藍牙斷線不應讓取樣中斷。貼片要能在有限記憶體裡保留最近的有效樣本，讓手機回來後辨認哪些資料還能取回，哪些時間點已無法可靠還原。</dd></div><div><dt>實作</dt><dd>nRF54L15 溫度記錄主板、離線儲存與 BLE 韌體，以及 R35 穿戴外殼設計。</dd></div><div><dt>範圍</dt><dd>這是體表溫度趨勢研究原型。R2 的首件紀錄不代表 R35 組裝後的溫度精度、配戴續航、防水性或卡扣壽命已驗證。</dd></div></dl></details>
+        <a class="project-link project-link--case" href="./projects/thermopatch-nrf54l15/">完整專案介紹 →</a>
 
         </article>
         <article class="project-card reveal" data-category="bio embedded wearables" data-delay="2">
@@ -179,11 +178,11 @@
         <article class="project-card reveal" id="taipei-bus" data-category="web algorithms">
           <div class="project-card__top"><span class="project-number">06</span><lumen-badge class="project-state" variant="outline">PUBLIC / BETA</lumen-badge></div>
           <div><p class="project-domain">LIVE TRANSPORT DATA</p><h3>台北公車 Live</h3><p>把臺北市公車回報投影到路線上，讓車點沿彎道移動。選車可看回報多久以前送出，選站則查該路線的官方到站預估。</p></div>
-          <p class="project-proof"><strong>可看內容</strong>路線測例涵蓋折返、離群定位與支線站序。地圖上的車點是推估位置，站牌倒數則來自官方到站資料。</p>
+          <p class="project-proof"><strong>可看內容</strong>全市車輛聚合圖與內湖幹線站牌實景。選取車輛後，可分別查閱位置回報時間與站牌的官方到站預估。</p>
           <ul class="tag-list"><li>JavaScript</li><li>Node.js</li><li>MapLibre GL JS</li></ul>
           <a class="focus-link" href="./projects/taipei-bus/#engineering">兩個路段共用同一座標時，車點該落在哪裡？ <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>目的、實作與使用範圍</summary><dl><div><dt>目的</dt><dd>乘客想知道的是車往哪裡走、這班路線停不停本站，以及資訊有多新。這三個問題分別要查車況、支線站序與資料時間，不能只靠地圖上最近的一個車點。</dd></div><div><dt>實作</dt><dd>共用資料快取、路線進度模型、MapLibre 車輛地圖與站牌到站資訊。</dd></div><div><dt>範圍</dt><dd>這是開發中的地圖。缺少可信路線匹配時，車點可能改依速度與方位推估。現有軟體案例無法量化道路定位誤差或到站預估的準確度。</dd></div></dl></details>
-          <a class="project-link" href="https://github.com/peianchen/taipei-bus-live/blob/main/README.md" aria-label="Taipei Bus Live: 專案文件">專案文件 ↗</a>
+          <a class="project-link" href="https://taipei-bus-live.onrender.com/" aria-label="Taipei Bus Live: 開啟即時地圖">開啟即時地圖 ↗</a>
         <a class="project-link project-link--case" href="./projects/taipei-bus/">完整專案介紹 →</a>
 
         </article>
@@ -421,7 +420,7 @@
             <a href="./projects/biosignal-dashboard/">穿戴訊號研究儀表板 →</a>
             <a href="./projects/thermopatch/">ThermoPatch 溫度貼片 →</a>
             <a href="./projects/pressible/">PressiBLE 汗壓平台 →</a>
-            <a href="./projects/nrf54l15-mlx90614/">nRF54L15 感測韌體 →</a>
+            <a href="./projects/thermopatch-nrf54l15/">ThermoPatch-nRF54L15 硬體與韌體 →</a>
             <a href="./projects/galaxy-watch/">Galaxy Watch 感測 →</a>
           </nav>
         </article>

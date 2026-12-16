@@ -650,205 +650,229 @@
     ]
   },
   {
-    "slug": "nrf54l15-mlx90614",
-    "name": "nRF54L15 × MLX90614",
-    "repo": "nRF54L15_MLX90614",
-    "domain": "LOW-POWER SENSING",
-    "tags": "C / Zephyr / nRF54L15",
+    "slug": "thermopatch-nrf54l15",
+    "name": "ThermoPatch-nRF54L15",
+    "repo": null,
+    "domain": "WEARABLE HARDWARE",
+    "tags": "nRF54L15 / Zephyr / BLE / SolidWorks",
     "nodes": [
-      "IR SENSOR",
-      "I2C + NCS",
-      "SAMPLE TASK",
-      "BLE CLIENT"
+      "IR + R2 PCB",
+      "SAMPLE CHECKS",
+      "RRAM HISTORY",
+      "BLE SYNC"
     ],
-    "zh": {
-      "title": "XIAO nRF54L15：可由手機喚起的紅外線取樣",
-      "summary": "這個 Zephyr 原型讓感測器和藍牙採用不同的工作節奏。取樣工作完成後，主執行緒等待 60 秒；已連線的手機可以打斷等待，提前讀取一次物體溫度。",
-      "purpose": "若要從手機隨時要求量測，整塊板子就不能在取樣間隔內完全關機。這個版本把問題拆成兩部分：藍牙要維持可接收命令的狀態，紅外線感測器與匯流排則只在讀值前後工作。",
-      "architecture": [
-        [
-          "紅外線感測器",
-          "MLX90614 分別提供環境與物體溫度。韌體從位址 0x5A 讀取兩個暫存器，保留各自的溫度值。"
-        ],
-        [
-          "I²C 與板級設定",
-          "nRF Connect SDK 的 XIAO 設定使用 I²C 控制器 i2c22，資料線接 P1.10、時脈線接 P1.11。另有 P1.04 控制外接感測器電源開關的配置。"
-        ],
-        [
-          "Zephyr 取樣工作",
-          "定時等待結束或收到手機請求，都會進入同一段取樣流程。工作負責開啟感測器、恢復匯流排、計算平均，再讓硬體回到等待狀態。"
-        ],
-        [
-          "BLE 用戶端",
-          "手機透過 0xFFF0 服務讀取或訂閱物體溫度，另有狀態與控制通道。控制通道接收即時取樣請求，溫度通道則傳送攝氏數值文字。"
-        ]
-      ],
-      "steps": [
-        [
-          "開始一次取樣",
-          "啟動藍牙後先取樣一次。若已接上設定中的電源開關，韌體開啟感測器並等待 200 毫秒，再恢復 I²C。"
-        ],
-        [
-          "累計成對讀值",
-          "在 500 毫秒的時間窗內，每輪讀取環境與物體溫度後等待 100 毫秒。兩次讀取都成功才把這一對加入各自的平均，任一失敗就略過整對。"
-        ],
-        [
-          "結束匯流排工作",
-          "韌體暫停已恢復的 I²C，將資料線與時脈線切回輸入，再關閉外接開關。若整段都沒有成功的讀值組合，這輪不送新溫度通知。"
-        ],
-        [
-          "通知與重新計時",
-          "成功時，韌體把物體溫度平均值送給已訂閱的手機，然後重新等待 60 秒。即時請求會讓工作提早離開等待，完成後再從頭計時。"
-        ]
-      ],
-      "decisions": [
-        [
-          "保留 BLE，分開控制感測器電源",
-          "系統採用 System ON 閒置模式，讓手機仍可要求取樣。感測器能否實際斷電取決於外接開關；若直接接上 3.3 V，暫停匯流排並不會切斷供電。"
-        ],
-        [
-          "用同一組成功讀值計算兩個平均",
-          "兩個溫度平均值使用相同的有效配對數，避免一邊漏讀時兩者涵蓋不同輪次。代價是只要其中一個暫存器讀取失敗，另一個讀值也會捨棄。"
-        ]
-      ],
-      "results": [
-        [
-          "保留的 XIAO 組態",
-          "產生的板級設定包含感測器電源控制，系統設定採單一 BLE 連線並關閉序列輸出。這些設定可確認建置目標，無法據此辨認當時實際接線。"
-        ],
-        [
-          "早期功耗紀錄",
-          "初期測試記載由 XIAO Debug Mate 供電，供電端為 5.02 V，平均電流約 3.5 mA。這是當時整套供電路徑的起始紀錄，並未量出切換供電後的改善幅度。"
-        ],
-        [
-          "續航目標的換算",
-          "若以 0.66 Wh 的名目能量估算，30 天共 720 小時，平均功率預算約為 0.92 mW。這項計算尚未扣除損耗，也不是電池放電測試結果。"
-        ]
-      ],
-      "analysis": [
-        [
-          "固定等待時間不等於固定時刻",
-          "60 秒從一次工作結束後才開始算，兩次啟動之間還包含取樣耗時。中途插入即時量測後，下一次例行取樣也會跟著延後。"
-        ],
-        [
-          "通知只包含物體溫度",
-          "韌體分別計算兩個平均值，但溫度通知只送物體溫度。手機端若要同時比較環境與物體溫度，現有的單一數值不足以還原兩者。"
-        ],
-        [
-          "比較功耗要用相同的量測點",
-          "開發板輸入端的電流包含板上其他負載。要判斷切換感測器電源的效果，需要固定供電位置與藍牙狀態，並讓量測涵蓋完整的取樣和等待週期。"
-        ]
-      ],
-      "reproduce": [
-        "在模擬時序中，讓手機在等待的第 50 秒提出請求。記下這次工作結束與下次工作開始的時間，檢查兩者是否相隔約 60 秒。",
-        "以測試資料讓其中一輪只有環境溫度讀取失敗，核對兩個平均值是否都排除該輪；再讓整個時間窗都失敗，檢查是否仍有新通知。",
-        "比較功耗紀錄前，先核對供電端、感測器是否經過外接開關、藍牙連線狀態與觀察時間是否一致。"
-      ],
-      "limits": "本頁只涵蓋獨立的 XIAO 取樣範例，不沿用 ThermoPatch V2 的歷史記錄與續傳結果。切換供電後的平均功耗、電池續航和紅外線量測誤差仍需分別實測。",
-      "caption": "圖中由 MLX90614 經 I²C 進入取樣工作，再連到可接收溫度並提出即時請求的 BLE 用戶端。",
-      "source_note": "依 XIAO 專案的接線說明、Zephyr 板級設定與取樣實作、早期供電紀錄及電池能量估算整理。"
-    },
-    "en": {
-      "title": "XIAO nRF54L15: Phone-triggered infrared sampling",
-      "summary": "This Zephyr prototype gives the sensor and Bluetooth different duty cycles. The main thread waits 60 seconds after each sampling task. A connected phone can interrupt the wait to request a fresh object temperature.",
-      "purpose": "A phone cannot request a reading over the existing connection if the entire board powers down between samples. The design keeps Bluetooth ready for commands while limiting work on the infrared sensor and its bus to the acquisition period.",
-      "architecture": [
-        [
-          "Infrared sensor",
-          "The MLX90614 provides separate ambient and object temperatures. The firmware reads two registers at address 0x5A and keeps the values distinct."
-        ],
-        [
-          "I²C and board configuration",
-          "The XIAO target in the nRF Connect SDK uses I²C controller i2c22 with data on P1.10 and clock on P1.11. The board configuration also assigns P1.04 to an external sensor power switch."
-        ],
-        [
-          "Zephyr sampling task",
-          "A timeout and a phone request enter the same sampling routine. It powers the sensor, resumes the bus, computes the averages and returns the hardware to its waiting state."
-        ],
-        [
-          "BLE client",
-          "The phone reads or subscribes to object temperature through service 0xFFF0. Separate channels carry status and control. The control channel accepts immediate requests, while the temperature channel sends a Celsius value as text."
-        ]
-      ],
-      "steps": [
-        [
-          "Start an acquisition",
-          "The first sample follows Bluetooth startup. With the configured power switch fitted, the firmware turns on the sensor and waits 200 ms before resuming I²C."
-        ],
-        [
-          "Accumulate paired readings",
-          "Within a 500 ms window the task reads ambient and object temperatures, then waits 100 ms after each pass. Both reads must succeed for the pair to count toward the separate averages."
-        ],
-        [
-          "Release the bus",
-          "The firmware suspends the resumed I²C controller, returns both bus pins to input mode and turns off the external switch. A window with no successful pairs produces no new temperature notification."
-        ],
-        [
-          "Notify and restart the wait",
-          "After a successful cycle, subscribed phones receive the mean object temperature. A fresh 60-second wait follows. An immediate request ends that wait early and starts a cycle with its own full wait afterward."
-        ]
-      ],
-      "decisions": [
-        [
-          "Keep BLE available and switch sensor power separately",
-          "System ON idle lets a phone request a sample. Cutting sensor power requires an external switch. With a direct 3.3 V supply, suspending the bus leaves the sensor powered."
-        ],
-        [
-          "Use the same pairs for both averages",
-          "The averages share a count of successful pairs, so a missed read cannot leave them describing different passes. The tradeoff is discarding a usable value whenever its companion register read fails."
-        ]
-      ],
-      "results": [
-        [
-          "Retained XIAO configuration",
-          "The generated board description includes the sensor power control. The system configuration allows one BLE connection and disables serial output. These artifacts identify the build target but do not establish the wiring used on the bench."
-        ],
-        [
-          "Early power record",
-          "The initial record reports a 5.02 V supply through the XIAO Debug Mate and about 3.5 mA average current. This baseline covers the original supply path and does not quantify any improvement from switching sensor power."
-        ],
-        [
-          "Battery budget calculation",
-          "Assuming 0.66 Wh of nominal energy over 30 days, or 720 hours, gives an average power budget of about 0.92 mW. The calculation excludes losses and does not measure battery discharge."
-        ]
-      ],
-      "analysis": [
-        [
-          "A fixed wait shifts the schedule",
-          "The 60 seconds start when the task finishes, so the interval between starts also includes acquisition time. Inserting an on-demand reading shifts the next routine sample later."
-        ],
-        [
-          "Only object temperature is sent",
-          "The firmware computes both averages but sends only the object value in the temperature notification. A phone cannot reconstruct the ambient and object pair from that single number."
-        ],
-        [
-          "Compare power at the same point",
-          "Current at the development board input includes other board loads. Isolating the effect of the sensor switch requires the same supply point and Bluetooth state, with an observation window covering complete acquisition and idle cycles."
-        ]
-      ],
-      "reproduce": [
-        "Simulate a request 50 seconds into the wait. Record when that task ends and when the next one starts, then check for a gap of about 60 seconds.",
-        "Simulate an ambient-only read failure in one pass and check that both averages exclude the pair. Then fail the entire window and check whether a fresh notification appears.",
-        "Before comparing power records, check that the supply point, external switch wiring, Bluetooth state and observation period match."
-      ],
-      "limits": "This standalone XIAO example does not inherit ThermoPatch V2 history or recovery results. Average power with the switch fitted, battery runtime and infrared measurement error each need separate bench evidence.",
-      "caption": "The diagram follows the MLX90614 through I²C to the sampling task and the BLE client that receives temperatures and requests early readings.",
-      "source_note": "Based on the XIAO wiring notes, Zephyr board settings and sampling logic, early power records and a separate battery energy estimate."
-    },
     "group": "engineering",
     "card_index": 3,
-    "branch": "master",
-    "gallery": [],
-    "sources": [
+    "branch": null,
+    "sources": [],
+    "gallery": [
       {
-        "label": "Repository / README",
-        "url": "https://github.com/peianchen/nRF54L15_MLX90614/blob/master/README.md"
+        "src": "img/evidence/thermopatch-r35-assembly-zh-TW.png",
+        "width": 1760,
+        "height": 812,
+        "kind": "cad",
+        "wide": true,
+        "zh": {
+          "title": "R35 組立圖：上蓋面與貼膚面",
+          "caption": "左圖的兩個導光孔讓使用者從上方辨識 LED 狀態，側鍵則留在機身邊緣。右圖中央是朝向皮膚的紅外線感測器，旁邊兩個金色接點連接磁吸充電座。機身設計尺寸為 37.30 × 25.90 × 9.995 mm，不含突出側鍵與錶帶。"
+        },
+        "en": {
+          "src": "img/evidence/thermopatch-r35-assembly-en.png",
+          "title": "R35 assembly: lid and skin-facing surfaces",
+          "caption": "On the left, two openings expose the LED indicators and the button sits on the edge. On the skin side, the infrared sensor faces out through the central opening next to two gold contacts for the magnetic dock. The body measures 37.30 × 25.90 × 9.995 mm in CAD, excluding the protruding button and strap."
+        }
       },
       {
-        "label": "Power measurements and estimates",
-        "url": "https://github.com/peianchen/nRF54L15_MLX90614/blob/master/LOW_POWER_ANALYSIS.md"
+        "src": "img/evidence/thermopatch-r35-exploded-zh-TW.png",
+        "width": 1760,
+        "height": 1690,
+        "kind": "cad",
+        "wide": true,
+        "zh": {
+          "title": "R35 分解圖：主板定位與兩道密封",
+          "caption": "上蓋的四個卡扣固定外殼，上密封圈沿殼體周緣配置。主板壓墊讓 R2 主板保持定位，紅外線感測器朝下，對準下密封圈和底殼開孔。橘色方塊只標示電池占用空間，不能用來推算續航。"
+        },
+        "en": {
+          "src": "img/evidence/thermopatch-r35-exploded-en.png",
+          "title": "R35 exploded view: board retention and two seal interfaces",
+          "caption": "Four lid latches close the housing against a perimeter seal. The retainer locates the R2 board with the infrared sensor facing the lower seal and case opening. The orange block represents the space reserved for the battery, not a tested runtime configuration."
+        }
       }
-    ]
+    ],
+    "zh": {
+      "title": "穿戴式溫度貼片：從 R2 主板到 R35 外殼",
+      "summary": "手機離開時，貼片仍要自己取樣、判斷讀值是否有效，並保存每筆資料的先後順序。ThermoPatch-nRF54L15 把這些工作放在自製 R2 主板上。R35 是外殼版次，負責讓感測器朝向皮膚，同時容納主板、電池、側鍵與充電接點。",
+      "purpose": "長時間觀察體表溫度趨勢時，藍牙斷線不應讓取樣中斷。貼片要能在有限記憶體裡保留最近的有效樣本，讓手機回來後辨認哪些資料還能取回，哪些時間點已無法可靠還原。",
+      "architecture": [
+        [
+          "R2 主板與紅外線介面",
+          "nRF54L15 控制 MLX90614 的供電與 I²C 讀取。IR 1.4.3 韌體記錄物體與環境溫度；主板另有慣性感測器，但這版手機同步不含運動資料。"
+        ],
+        [
+          "取樣與檢查",
+          "Zephyr 排程在啟動時立即取樣，之後每 60 秒一次。感測器通電後等待 280 ms，接著檢查封包錯誤碼、狀態位元與數值範圍。"
+        ],
+        [
+          "板上循環記錄",
+          "RRAM 保留最近 1,440 筆成功樣本。寫滿後最舊紀錄會被覆寫，手機可以用序號判斷原定的續傳起點是否還在。"
+        ],
+        [
+          "BLE 歷史同步",
+          "手機回連後，依最後保存的序號索取後續批次。貼片提供歷史快照，手機核對資料完整性後保存，再由 Android 處理雲端同步。"
+        ]
+      ],
+      "steps": [
+        [
+          "取得有效溫度",
+          "每次取樣平均兩組通過檢查的讀值。失敗時可讓感測器重新上電再試一次，避免把讀取錯誤寫成正常溫度。"
+        ],
+        [
+          "保留樣本順序",
+          "裝置為成功樣本保留序號與時間資訊。首次校時後，可以回推同次開機期間的相對時間；若校時前已斷電，無法回推的時間仍標為未知。"
+        ],
+        [
+          "等待手機回連",
+          "已綁定貼片約每 15 秒開啟約 3 秒的連線窗口。這是等待手機的節奏，和每 60 秒取樣一次的排程分開。"
+        ],
+        [
+          "交接歷史資料",
+          "先比對手機進度與貼片保留的最早序號，再依批次驗證 CRC。已被覆寫的區間需留下缺口，不能把後來的樣本當成補回的舊值。"
+        ]
+      ],
+      "decisions": [
+        [
+          "以成功樣本計算容量",
+          "如果每分鐘都成功，1,440 筆剛好涵蓋 24 小時。取樣失敗會讓同樣筆數跨越更長時間，所以檢查連續性還要看時間間隔。"
+        ],
+        [
+          "把溫度記錄與慣性感測診斷分開",
+          "首件驗證使用不同韌體測試手機溫度同步與雙感測器通訊。分開檢查有助於定位問題，也避免把桌上診斷結果誤讀成正式版已有連續運動資料。"
+        ]
+      ],
+      "results": [
+        [
+          "R2 首件與手機對照",
+          "IR 1.4.3 的既有測試記錄了配對、校時，以及暖目標靠近、移開後的讀值變化。手機趨勢頁當時有 29 筆；板端稍後讀回的 31 筆有效紀錄序號連續，CRC 均通過。"
+        ],
+        [
+          "雙感測器通訊",
+          "另一份 UART 診斷紀錄涵蓋 5 次重啟和 300 秒的 IMU 與紅外線通訊檢查。這份紀錄不包含 BLE 同步。"
+        ],
+        [
+          "R35 上蓋變形模擬",
+          "在上密封圈均佈總計 1 N 的假設載重下，線彈性模型的最大接縫抬升從前版約 48.4 µm 降至 44.2 µm，約減少 8.7%。這是相同載重下的設計比較。"
+        ]
+      ],
+      "analysis": [
+        [
+          "先對齊紀錄截止點",
+          "手機畫面截至序號 29，板端讀回則包含後續樣本。直接把 31 減去 29，不能判定藍牙漏傳兩筆。應先比較相同序號範圍及讀取時點。"
+        ],
+        [
+          "溫度響應與準確度",
+          "暖目標移開後，裝置與手機均可追到溫度回落。這能核對訊號變化與傳輸路徑；要估計溫度誤差，仍需獨立參考和受控量測條件。"
+        ],
+        [
+          "幾何與密封性能",
+          "外殼模擬比較的是卡扣接觸後的變形。材料回彈、列印誤差和原有間隙都會改變局部壓縮量；變形較小不等於已通過防水測試。"
+        ]
+      ],
+      "reproduce": [
+        "在組立圖定位感測器，再用分解圖追到主板、下密封圈和底殼開孔。",
+        "用 60 秒取樣週期和 1,440 筆容量推算理想保留時間，再考慮一次取樣失敗對時間軸的影響。",
+        "比對裝置與手機紀錄時，先核對韌體、讀取截止序號和校時狀態，再判斷是否缺資料。"
+      ],
+      "limits": "這是體表溫度趨勢研究原型。R2 的首件紀錄不代表 R35 組裝後的溫度精度、配戴續航、防水性或卡扣壽命已驗證。",
+      "caption": "資料從 R2 主板的紅外線感測器經有效性檢查寫入 RRAM，再由 BLE 傳給手機。R35 的機構配置見上方 CAD 圖。",
+      "source_note": "依 R2 首件驗收與 IR 1.4.3 手機同步紀錄、獨立雙感測器診斷，以及 R35 組立設計和上蓋模擬整理。圖為設計輸出，並非實物照片。"
+    },
+    "en": {
+      "title": "Wearable temperature logging: the R2 board and R35 enclosure",
+      "summary": "When the phone leaves Bluetooth range, the patch must keep sampling, reject invalid readings and preserve their order. ThermoPatch-nRF54L15 handles those tasks on a custom R2 board. R35 is the enclosure revision: it points the sensor toward the skin while fitting the board, battery, side button and charging contacts into the housing.",
+      "purpose": "A break in Bluetooth connectivity should not interrupt a surface temperature record. With limited storage, the patch must tell a returning phone which samples remain available and which timestamps can no longer be reconstructed reliably.",
+      "architecture": [
+        [
+          "R2 board and infrared interface",
+          "The nRF54L15 switches power to the MLX90614 and reads it over I²C. IR 1.4.3 records object and ambient temperatures. The board also carries an inertial sensor, but this release does not sync motion data to the phone."
+        ],
+        [
+          "Sampling and validation",
+          "Zephyr schedules a reading at startup and every 60 seconds thereafter. After a 280 ms power-up delay, the firmware checks the packet error code, status bits and value ranges."
+        ],
+        [
+          "Circular storage",
+          "Onboard RRAM retains the latest 1,440 successful samples. New records overwrite the oldest when storage fills. Sequence numbers tell the phone whether its intended starting point is still available."
+        ],
+        [
+          "BLE history transfer",
+          "The phone requests batches after its last saved sequence. The patch supplies a snapshot of the history. Android checks integrity, stores the samples and handles cloud synchronization separately."
+        ]
+      ],
+      "steps": [
+        [
+          "Acquire a valid reading",
+          "The patch averages two sets of readings that pass validation. On failure it can power-cycle the sensor and retry once instead of recording a read error as a normal temperature."
+        ],
+        [
+          "Preserve sample order",
+          "Successful samples carry sequence and timing information. The first clock synchronization can anchor earlier relative times from the same boot. If power was lost before synchronization, unrecoverable timestamps stay unknown."
+        ],
+        [
+          "Wait for reconnection",
+          "A bonded patch offers a connection window of about 3 seconds every 15 seconds. This schedule is independent of the 60-second sampling interval."
+        ],
+        [
+          "Transfer history",
+          "Compare the phone's progress with the earliest retained sequence, then verify the records in each batch by CRC. Keep an explicit gap for overwritten samples rather than filling it with later readings."
+        ]
+      ],
+      "decisions": [
+        [
+          "Size storage in successful samples",
+          "At one successful reading per minute, 1,440 records cover 24 hours. Failed acquisitions can stretch that span, so checking continuity also requires inspecting the intervals between readings."
+        ],
+        [
+          "Separate temperature logging from inertial diagnostics",
+          "Phone synchronization and dual-sensor communication were tested with different firmware. This isolates faults without implying that the phone release provides a continuous motion record."
+        ]
+      ],
+      "results": [
+        [
+          "First R2 board and phone",
+          "The IR 1.4.3 record covers pairing, clock synchronization and the response to introducing and removing a warm target. The phone displayed 29 samples. A later board read found 31 valid records with contiguous sequence numbers and passing CRCs."
+        ],
+        [
+          "Dual-sensor communication",
+          "A separate UART diagnostic covered 5 restarts and 300 seconds of communication with the IMU and infrared sensor. This test did not include BLE synchronization."
+        ],
+        [
+          "R35 lid simulation",
+          "Under an assumed total load of 1 N distributed along the upper seal, peak seam lift in the linear elastic model fell from about 48.4 µm in the preceding design to 44.2 µm, a reduction of about 8.7% under the same load."
+        ]
+      ],
+      "analysis": [
+        [
+          "Align the endpoints first",
+          "The phone snapshot ended at sequence 29. The board read included samples acquired later. Subtracting 29 from 31 does not establish two lost BLE records. Compare the same sequence interval and acquisition cutoff first."
+        ],
+        [
+          "Response versus accuracy",
+          "Both the patch record and the phone showed the temperature falling after removal of the warm target. This checks signal response and transfer. Accuracy would require an independent reference under controlled conditions."
+        ],
+        [
+          "Geometry versus sealing performance",
+          "The simulation compares deformation after latch contact. Elastic recovery, print tolerances and initial gaps also change local compression. Smaller displacement does not demonstrate water resistance."
+        ]
+      ],
+      "reproduce": [
+        "Locate the sensor in the assembled view, then trace its alignment through the PCB, lower seal and case opening in the exploded view.",
+        "Use the 60-second interval and 1,440-record capacity to calculate nominal retention. Consider how a failed sample changes the timeline.",
+        "Compare the firmware, last sequence and clock status of the device and phone records before identifying a gap."
+      ],
+      "limits": "This prototype records surface temperature trends. The first R2 board checks do not establish temperature accuracy, battery life during wear, water resistance or latch durability in the R35 assembly.",
+      "caption": "On the R2 board, infrared readings pass validation before storage in RRAM and transfer to the phone over BLE. The CAD views above show the R35 housing.",
+      "source_note": "Based on R2 first-board acceptance, IR 1.4.3 phone synchronization records, separate dual-sensor diagnostics and the R35 assembly and lid simulation. The figures are CAD renderings, not photographs."
+    }
   },
   {
     "slug": "galaxy-watch",
@@ -1151,7 +1175,7 @@
       ],
       "limits": "這是開發中的地圖。缺少可信路線匹配時，車點可能改依速度與方位推估。現有軟體案例無法量化道路定位誤差或到站預估的準確度。",
       "caption": "官方車況經共用快取與沿線匹配後送到地圖，站牌到站時間則取自獨立的官方預估。",
-      "source_note": "依臺北公車地圖公開版本的設計說明、沿線模型、瀏覽器動態顯示及站序測試案例整理。"
+      "source_note": "截圖取自 2026 年 12 月 17 日的台北公車 Live 公開網站，兩次擷取時間不同。車況與到站預估來自臺北市政府交通局公共運輸處；底圖為 OpenFreeMap、OpenMapTiles 與 OpenStreetMap，使用 MapLibre 呈現。模型說明另依公開設計與測例整理。"
     },
     "en": {
       "title": "Taipei buses: route matching and stop arrivals",
@@ -1238,18 +1262,62 @@
       ],
       "limits": "This map is in development. Without a reliable route match, the display may fall back to speed and bearing. The software cases do not establish on-road positioning error or arrival accuracy.",
       "caption": "Shared snapshots feed route matching and map display, while stop arrival times come from a separate official estimate.",
-      "source_note": "Based on the published Taipei bus map design, route model, browser motion logic and stop-selection tests."
+      "source_note": "Captured at two different times on 17 December 2026 from the public Taipei Bus Live site. Vehicle reports and arrival estimates: Taipei Public Transportation Office. Basemap: OpenFreeMap, OpenMapTiles and OpenStreetMap, rendered with MapLibre. Model details come from the public design and test cases."
     },
     "group": "engineering",
     "card_index": 5,
     "branch": "main",
-    "gallery": [],
+    "gallery": [
+      {
+        "src": "img/evidence/taipei-bus-overview.jpg",
+        "width": 1280,
+        "height": 720,
+        "kind": "interface",
+        "wide": true,
+        "zh": {
+          "title": "全市總覽：縮放層級與車輛聚合",
+          "caption": "這張夜間截圖顯示 48 輛營運車輛、34 條路線。橘點代表單車，藍色圓圈內的數字代表該區聚合的車輛數，不是路線編號。放大地圖後，車點會逐步分開。"
+        },
+        "en": {
+          "title": "City view: grouping vehicles by zoom level",
+          "caption": "The nighttime snapshot shows 48 active buses across 34 routes. Orange dots represent individual buses. A number inside a blue circle counts vehicles in a cluster, not a route number. Zooming in separates the markers."
+        }
+      },
+      {
+        "src": "img/evidence/taipei-bus-neihu.jpg",
+        "width": 1280,
+        "height": 515,
+        "kind": "interface",
+        "wide": true,
+        "zh": {
+          "title": "內湖幹線：車輛位置與大湖公園站預估",
+          "caption": "回程路線共有 53 站，白色圓點標示站牌。黑圈標出選取的車輛，回報時間為 00:40:57。第 40 站大湖公園的官方預估在 00:41:00 更新為約 7 分鐘。這是當時的路線到站資訊，不是該車的保證抵達時間。"
+        },
+        "en": {
+          "title": "Neihu Main Line: vehicle position and the Dahu Park estimate",
+          "caption": "White circles mark stops on the 53-stop return route. The selected bus, outlined in black, last reported at 00:40:57. At 00:41:00 the official estimate for Dahu Park, stop 40, was about 7 minutes. This was a route-level estimate at capture time, not a guaranteed arrival for the selected bus."
+        }
+      }
+    ],
     "sources": [
       {
         "label": "Repository / README",
         "url": "https://github.com/peianchen/taipei-bus-live/blob/main/README.md"
+      },
+      {
+        "label": "© OpenStreetMap contributors / ODbL",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      {
+        "label": "OpenFreeMap",
+        "url": "https://openfreemap.org/"
+      },
+      {
+        "label": "© OpenMapTiles",
+        "url": "https://openmaptiles.org/"
       }
-    ]
+    ],
+    "demo_url": "https://taipei-bus-live.onrender.com/"
   },
   {
     "slug": "open-ldac",

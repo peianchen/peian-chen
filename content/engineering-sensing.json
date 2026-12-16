@@ -47,16 +47,16 @@
       "check": "Proposed check: Simulate two serial input streams. End one exactly at a batch boundary and the other one reading later. Reopen both CSV files and compare the row counts and final readings against the inputs. If only the extra reading is missing, check whether the end-of-run sequence writes out the remaining buffer contents."
     }
   },
-  "nrf54l15-mlx90614": {
+  "thermopatch-nrf54l15": {
     "zh": {
-      "title": "即時取樣與週期排程",
-      "decision": "XIAO nRF54L15 的取樣間隔維持 60 秒，不代表下一次例行取樣的時刻不變。若手機要求即時量測後重新計時，例行取樣就會延後；若保留原排程，兩次讀取則可能相隔很短。",
-      "check": "建議驗證：以一次例行取樣為起點，模擬手機在第 50 秒要求即時量測。比較取樣工作啟動時間，而非手機收到通知的時間。下次例行取樣若接近第 60 秒，符合原排程；接近第 110 秒則符合重新計時。"
+      "title": "上蓋抬高 0.03 mm，密封圈還能壓縮多少？",
+      "decision": "R35 的上密封圈自由高度是 0.80 mm。上蓋扣到底時，設計間距為 0.65 mm，壓縮量為 0.15 mm，除以自由高度後得到 18.75%。",
+      "check": "若局部抬高 0.03 mm，間距增加到 0.68 mm，壓縮率就降至 15%。這是幾何敏感度算例；要知道實際接觸壓力，還需量測列印件的尺寸和材料反力。"
     },
     "en": {
-      "title": "On-demand reads and sampling cadence",
-      "decision": "Keeping the XIAO nRF54L15 sampling interval at 60 seconds does not fix the timing of the next scheduled read. Restarting the timer after a phone requests a sample delays that read. Keeping the original schedule can put two readings close together.",
-      "check": "Proposed check: Take a scheduled read as time zero and simulate a phone request 50 seconds later. Compare sampling task start times rather than notification arrival times on the phone. A scheduled read near 60 seconds would fit the original schedule; one near 110 seconds would fit a restarted timer."
+      "title": "What happens to the seal if the lid lifts by 0.03 mm?",
+      "decision": "The R35 upper seal has a free height of 0.80 mm. With the lid fully latched, the nominal gap is 0.65 mm. The resulting 0.15 mm of compression is 18.75% of the free height.",
+      "check": "A local lift of 0.03 mm increases the gap to 0.68 mm and reduces compression to 15%. This is a geometric sensitivity calculation. Actual contact pressure depends on the printed dimensions and material reaction force."
     }
   },
   "galaxy-watch": {

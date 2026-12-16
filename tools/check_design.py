@@ -35,6 +35,9 @@ for theme, tokens in [('midnight', base), ('blueprint', base | dict(declaration.
 
 for path in [SITE / 'index.html', SITE / 'en/index.html', *SITE.glob('**/projects/*/index.html')]:
     html = path.read_text(encoding='utf-8')
+    if path.parent.name == 'nrf54l15-mlx90614':
+        assert '<meta http-equiv="refresh"' in html and '../thermopatch-nrf54l15/' in html
+        continue
     for asset in ('assets/ui.css', 'assets/ui.js', 'design-tokens.css', 'portfolio-ui.css'):
         assert html.count(asset) == 1, (path, asset)
     assert '<script src="./site.js"' not in html

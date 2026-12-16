@@ -207,5 +207,55 @@
     "source_context": "Plotted from the archived worst setup and hold slack per corner (ns) at a 20 ns clock period. Three PVT conditions and three RC corners. No new timing run or silicon measurement.",
     "sha256": "51f624d0540d3cac63e2608142d96e6a8989d250e3ba56e174a996a2314a570f",
     "source_sha256": "d2a18da59b3b083a008fa45e3b1737aec8d807edcdb27aa2321ff03d420bc807"
+  },
+  {
+    "asset": "img/evidence/thermopatch-r35-assembly-zh-TW.png",
+    "project": "thermopatch-nrf54l15",
+    "kind": "cad",
+    "source_label": "ThermoPatch R35 / R35-assembly-zh-TW.png",
+    "source_context": "CAD assembly showing lid and skin-facing views with Traditional Chinese callouts.",
+    "sha256": "4a9b688238c49a86f0014f6b84ddf5262f8db127632d9dd175bc652ee260c784"
+  },
+  {
+    "asset": "img/evidence/thermopatch-r35-assembly-en.png",
+    "project": "thermopatch-nrf54l15",
+    "kind": "cad",
+    "source_label": "ThermoPatch R35 / R35-assembly-en.png",
+    "source_context": "CAD assembly showing lid and skin-facing views with English callouts.",
+    "sha256": "e1feef2aba6ce7704e24ed40297f3b979cce9c1dc37a902894d55b5dcfb288a7"
+  },
+  {
+    "asset": "img/evidence/thermopatch-r35-exploded-zh-TW.png",
+    "project": "thermopatch-nrf54l15",
+    "kind": "cad",
+    "source_label": "ThermoPatch R35 / R35-exploded-zh-TW.png",
+    "source_context": "Exploded CAD view of the R2 board and R35 enclosure with Traditional Chinese callouts.",
+    "sha256": "29227202b1e95f3f4bab123805fa707712793e7554cc4fd6b0b7fd88ab63c0cb"
+  },
+  {
+    "asset": "img/evidence/thermopatch-r35-exploded-en.png",
+    "project": "thermopatch-nrf54l15",
+    "kind": "cad",
+    "source_label": "ThermoPatch R35 / R35-exploded-en.png",
+    "source_context": "Exploded CAD view of the R2 board and R35 enclosure with English callouts.",
+    "sha256": "e1798c890eb9cb015a57980d18530a622e235d9d55881ce52964e476c2bb25a9"
+  },
+  {
+    "asset": "img/evidence/taipei-bus-overview.jpg",
+    "project": "taipei-bus",
+    "kind": "interface",
+    "source_label": "Taipei Bus Live / citywide view",
+    "source_context": "Public map, 2026-12-17 Taiwan time. 48 vehicles, 34 routes; counts vary between captures. Basemap and transit credits retained.",
+    "sha256": "692f0ede8ae739cc337c324baf4ed78e25adc1cc616656c247a9196a8c457e3c",
+    "source_url": "https://taipei-bus-live.onrender.com/"
+  },
+  {
+    "asset": "img/evidence/taipei-bus-neihu.jpg",
+    "project": "taipei-bus",
+    "kind": "interface",
+    "source_label": "Taipei Bus Live / Neihu Main Line at Dahu Park",
+    "source_context": "Public map detail, 2026-12-17 Taiwan time. Stop 40, with vehicle report and official arrival update shown separately. Capture excludes the vehicle plate. Basemap and transit credits retained.",
+    "sha256": "cfeaa2f30f1032b7edb58f450c5d81fb71f2e777fe75901de087bb9e82b1b6b0",
+    "source_url": "https://taipei-bus-live.onrender.com/"
   }
 ]

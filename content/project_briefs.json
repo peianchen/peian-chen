@@ -227,7 +227,7 @@
   },
   "thermopatch-v2": {
     "related": [
-      "thermopatch",
+      "thermopatch-nrf54l15",
       "biosignal-dashboard"
     ],
     "links": [],
@@ -336,7 +336,7 @@
     }
   },
   "thermopatch": {
-    "related": ["thermopatch-v2", "nrf54l15-mlx90614"],
+    "related": ["thermopatch-v2", "thermopatch-nrf54l15"],
     "links": [
       {"zh": "Android 架構與操作說明", "en": "Android architecture and operation", "url": "https://github.com/peianchen/ThermoPatch/blob/main/README.md"},
       {"zh": "v1.0.1 發行與檢查紀錄", "en": "v1.0.1 release and check record", "url": "https://github.com/peianchen/ThermoPatch/blob/main/releases/v1.0.1/RELEASE_NOTES.md"}
@@ -445,40 +445,58 @@
       }
     }
   },
-  "nrf54l15-mlx90614": {
-    "related": ["thermopatch", "pressible"],
-    "links": [
-      {"zh": "硬體接線與 BLE 介面", "en": "Wiring and BLE interface", "url": "https://github.com/peianchen/nRF54L15_MLX90614/blob/master/README.md"},
-      {"zh": "低功耗預算與分析", "en": "Power budget and analysis", "url": "https://github.com/peianchen/nRF54L15_MLX90614/blob/master/LOW_POWER_ANALYSIS.md"}
+  "thermopatch-nrf54l15": {
+    "related": [
+      "thermopatch-v2",
+      "thermopatch"
     ],
+    "links": [],
     "zh": {
-      "stage": "感測韌體 / XIAO nRF54L15",
-      "card": "XIAO nRF54L15 在兩次紅外線取樣之間保留藍牙連線。手機可提前要求量測，韌體則在短時間內多次讀取 MLX90614，送出物體溫度平均值。",
-      "output": "XIAO nRF54L15 的週期與按需取樣、成對的紅外線讀值及 BLE 通知。",
-      "evidence": "早期供電端紀錄約為 5.02 V、3.5 mA。文中另算電池功率預算，並說明 System ON idle 如何保留手機控制。",
+      "stage": "穿戴原型 / 嵌入式系統與機構",
+      "card": "自製 R2 主板每分鐘記錄紅外線溫度，手機回連後再取回歷史。從 R35 外殼分解圖可看到主板、感測器與兩道密封的相對位置。",
+      "output": "nRF54L15 溫度記錄主板、離線儲存與 BLE 韌體，以及 R35 穿戴外殼設計。",
+      "evidence": "實板與手機紀錄可按序號對照。組立圖和分解圖呈現機構設計，模擬則比較同一載重下的上蓋變形。",
       "walkthrough": {
-        "title": "週期等待與按需量測",
+        "title": "從一筆讀值追到手機趨勢",
         "steps": [
-          ["連接感測器", "公開專案以 XIAO nRF54L15 的 i2c22 讀取位址 0x5A 的 MLX90614，SDA 為 P1.10、SCL 為 P1.11。這份接線只適用於此公開板型設定，不代表其他 Raytac 或客製板版本。"],
-          ["請求取樣會重設等待起點", "物體溫度經 BLE 以攝氏數字文字傳送。即時請求會結束當下的等待，取樣工作完成後才開始下一段 60 秒等待；原排程不會另外再觸發一次。"],
-          ["保留可喚醒的通訊路徑", "兩次量測間主執行緒等待 semaphore，讓系統進入 System ON idle，同時保留 BLE。若直接改成 System OFF，手機就無法經原 BLE 連線要求量測；量測版也關閉 UART 與診斷 LED，避免影響功耗觀察。"]
+          [
+            "取樣時先驗證感測資料",
+            "以封包檢查和數值範圍排除失敗讀取，再把成功結果寫入循環記錄。"
+          ],
+          [
+            "重啟後找回歷史",
+            "韌體掃描記錄槽，依序號與 CRC 重建最新的連續紀錄。樣本本身與時間基準分開處理，時間未知時仍可保留順序。"
+          ],
+          [
+            "依手機進度下載",
+            "手機可要求上次保存序號之後的快照。對照手機畫面時，先看最後一筆的序號，再核對值與顯示精度。"
+          ]
         ],
-        "takeaway": "設計取捨在於『保持手機可控制』與『降低平均耗電』。電池壽命預算必須和實際電流紀錄分開，不能把理論預算寫成已達成的續航。"
+        "takeaway": "取樣成功、貼片寫入成功和手機取得資料是三個不同的時點。把序號對齊，才能分辨是取樣失敗、資料被覆寫，還是手機尚未同步。"
       }
     },
     "en": {
-      "stage": "Sensor firmware / XIAO nRF54L15",
-      "card": "The XIAO nRF54L15 keeps Bluetooth available between infrared readings. A phone can request an early sample, and the firmware averages a short series of MLX90614 readings before sending the object temperature.",
-      "output": "Periodic and on-demand sampling on the XIAO nRF54L15, paired infrared readings and BLE notifications.",
-      "evidence": "An early supply-side record shows about 5.02 V and 3.5 mA. The power budget is a separate estimate. System ON idle keeps phone control available.",
+      "stage": "Wearable prototype / firmware and mechanics",
+      "card": "The custom R2 board logs infrared temperature every minute and transfers its history when the phone reconnects. The R35 exploded view shows how the board, sensor and seals fit together.",
+      "output": "An nRF54L15 temperature logger with offline storage, BLE firmware and an R35 wearable enclosure design.",
+      "evidence": "Board and phone records can be compared by sequence number. CAD views show the assembly, while simulations compare lid deflection under matched loading.",
       "walkthrough": {
-        "title": "Periodic waits and on-demand acquisition",
+        "title": "Following a reading to the phone",
         "steps": [
-          ["Connect the sensor", "The public project uses i2c22 on the XIAO nRF54L15 to read MLX90614 address 0x5A, with SDA on P1.10 and SCL on P1.11. These pins describe this board configuration, not later Raytac or custom-board variants."],
-          ["An immediate request restarts the wait", "The BLE notification carries the object temperature as a Celsius number in text. An immediate request ends the current wait. A fresh 60-second wait starts after sampling, without an extra trigger at the original deadline."],
-          ["Keep the control path reachable", "Between samples the main thread waits on a semaphore, allowing System ON idle while BLE remains available. System OFF would remove that phone-control path. The measurement build also disables UART and diagnostic LED activity to avoid contaminating power observations."]
+          [
+            "Validate the sensor reading",
+            "Packet and range checks reject failed reads before a successful sample enters the circular log."
+          ],
+          [
+            "Rebuild history after restart",
+            "The firmware scans stored slots and uses sequence numbers and CRCs to recover the latest contiguous records. Separate clock references preserve order even when absolute time is unknown."
+          ],
+          [
+            "Resume from the phone's progress",
+            "The phone requests a snapshot after its last saved sequence. Compare the final sequence before comparing displayed values and rounding."
+          ]
         ],
-        "takeaway": "The tradeoff is phone reachability versus average power. Battery-budget calculations must remain separate from recorded current measurements and cannot be presented as achieved battery life."
+        "takeaway": "Acquisition, local storage and phone receipt happen at different times. Aligned sequence numbers help distinguish failed sampling, overwritten history and a pending download."
       }
     }
   },
@@ -527,7 +545,7 @@
       "stage": "即時資料網頁 / Beta",
       "card": "把臺北市公車回報投影到路線上，讓車點沿彎道移動。選車可看回報多久以前送出，選站則查該路線的官方到站預估。",
       "output": "共用資料快取、路線進度模型、MapLibre 車輛地圖與站牌到站資訊。",
-      "evidence": "路線測例涵蓋折返、離群定位與支線站序。地圖上的車點是推估位置，站牌倒數則來自官方到站資料。",
+      "evidence": "全市車輛聚合圖與內湖幹線站牌實景。選取車輛後，可分別查閱位置回報時間與站牌的官方到站預估。",
       "walkthrough": {
         "title": "GPS 回報間隔內的車輛位置推估",
         "steps": [
@@ -542,7 +560,7 @@
       "stage": "Live-data web application / Beta",
       "card": "Bus markers follow bends in Taipei’s routes between reports. Select a bus to see the age of its last fix, or a stop to see the official arrival estimate for that route.",
       "output": "A shared data cache, route-progress model, MapLibre vehicle map and stop-level arrival information.",
-      "evidence": "Route tests cover reversals, outlying fixes and branch stops. Map markers are estimates; stop countdowns come from official arrival data.",
+      "evidence": "Live-site captures show citywide vehicle clusters and a Neihu Main Line stop. The vehicle report and the official stop estimate carry separate timestamps.",
       "walkthrough": {
         "title": "Vehicle position estimates between GPS updates",
         "steps": [

@@ -31,8 +31,13 @@ Only source images that remain useful and readable at page size are included.
 | SKY130 Counter | KLayout metal and via plan view | Full 80 by 80 micrometre layout, not a die photograph |
 | SKY130 Counter | KLayout 2.5D power grid detail | Via arrays connect five metal layers; this is not an IR drop analysis |
 | SKY130 Counter | Post-route OpenSTA chart | Worst setup and hold slack per corner at 20 ns, plotted from the archived report |
+| ThermoPatch-nRF54L15 | R35 assembly, lid and skin sides | Localized CAD view of the sensor, side button, LEDs and charging contacts |
+| ThermoPatch-nRF54L15 | R35 exploded assembly | Board retention and seal geometry, not waterproofing or a photograph of a finished unit |
+| Taipei Bus Live | Citywide live-site view | Marker clustering and counts at one point in time |
+| Taipei Bus Live | Neihu Main Line and Dahu Park | Route, vehicle report and stop-level arrival estimate with independent timestamps |
 
-There are twenty-four selected images across twenty projects. The photographs and
+There are 28 figures per language across 22 projects. The two R35 figures
+each have Chinese and English callouts, giving 30 image files in total. The photographs and
 screenshots retain their source pixels; the dashboard uses a crop of the summary and chart.
 The BMC, LDAC and SKY130 plots present stored records rather than new trials.
 Three of the four images from the earlier Office review are byte-for-byte
@@ -92,15 +97,16 @@ at 205/235, 285/295 and 345/351 ns were checked against the VCD. The conversion 
 is not a simulation-run date. No RTL was rerun for this image, and the testbench
 time scale is not the default 500 ms hardware configuration.
 
-## Remaining image gaps
+## Device and live map figures
 
-Two pages have no selected photograph or screenshot: nRF54L15/MLX90614 and
-Taipei Bus Live. Their purpose, architecture, workflow, results, analysis and scope
-remain available in both languages. nRF54 candidates were mainly dense wiring,
-very long UI captures, stale companion-app states and later CAD candidates that
-do not match the documented public firmware revision. No suitable own-project
-Taipei Bus screenshot was found; images from unrelated commercial bus apps are
-not substituted. These gaps are retained rather than filled with weak evidence.
+The wearable entry now covers the R2 board and R35 enclosure. The R35 figures
+are static design views. They are separate from the R2 board checks and the
+ThermoPatch V2 phone interface. No native design, firmware or test logs are included.
+
+Both map views came from [Taipei Bus Live](https://taipei-bus-live.onrender.com/)
+on 17 December 2026, Taiwan time. The station view excludes the vehicle plate.
+The captures preserve the transit and basemap credits. Vehicle counts, report
+ages and arrival estimates refer only to the moments shown.
 
 ## Not selected
 
@@ -126,7 +132,8 @@ Public README files were checked through the GitHub connector. Source snapshots:
 - ThermoPatch `6c0871d`; archived v1.0.1 release/test material.
 - SpaceCellCam `f78a64a`; capture sequence and configuration.
 - Space BMC `5117feb`; published 15-check Questa simulation record.
-- nRF54L15/MLX90614 `6a502ab`; hardware, BLE and power-analysis documents.
+- ThermoPatch-nRF54L15: R2 IR 1.4.3 first-board and phone records, separate
+  IMU diagnostics, and R35 enclosure drawings and simulation notes.
 - Galaxy Watch `6a75d5f`; tracker lifecycle and SDK requirements.
 - Taipei Bus `6d9db5e`; data, route model, UI and tests.
 - Medical imaging `f80beaf`; historical metrics and reviewed aggregate plots.

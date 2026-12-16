@@ -155,14 +155,13 @@
         <a class="project-link" href="./projects/space-bmc/">READ CASE STUDY →</a>
         </article>
         <article class="project-card reveal" data-category="embedded bio wearables">
-          <div class="project-card__top"><span class="project-number">04</span><lumen-badge class="project-state" variant="outline">PUBLIC / ZEPHYR</lumen-badge></div>
-          <div><p class="project-domain">LOW-POWER SENSING</p><h3>nRF54L15 × MLX90614</h3><p>The XIAO nRF54L15 keeps Bluetooth available between infrared readings. A phone can request an early sample, and the firmware averages a short series of MLX90614 readings before sending the object temperature.</p></div>
-          <p class="project-proof"><strong>Evidence</strong>An early supply-side record shows about 5.02 V and 3.5 mA. The power budget is a separate estimate. System ON idle keeps phone control available.</p>
-          <ul class="tag-list"><li>C</li><li>Zephyr</li><li>nRF54L15</li></ul>
-          <a class="focus-link" href="./projects/nrf54l15-mlx90614/#engineering">On-demand reads and sampling cadence <span aria-hidden="true">→</span></a>
-          <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>A phone cannot request a reading over the existing connection if the entire board powers down between samples. The design keeps Bluetooth ready for commands while limiting work on the infrared sensor and its bus to the acquisition period.</dd></div><div><dt>Approach</dt><dd>Periodic and on-demand sampling on the XIAO nRF54L15, paired infrared readings and BLE notifications.</dd></div><div><dt>Scope</dt><dd>This standalone XIAO example does not inherit ThermoPatch V2 history or recovery results. Average power with the switch fitted, battery runtime and infrared measurement error each need separate bench evidence.</dd></div></dl></details>
-          <a class="project-link" href="https://github.com/peianchen/nRF54L15_MLX90614/blob/master/README.md" aria-label="nRF54L15 × MLX90614: Project documentation">Project documentation ↗</a>
-        <a class="project-link project-link--case" href="./projects/nrf54l15-mlx90614/">Explore the complete project →</a>
+          <div class="project-card__top"><span class="project-number">04</span><lumen-badge class="project-state" variant="outline">PROTOTYPE / HARDWARE</lumen-badge></div>
+          <div><p class="project-domain">WEARABLE HARDWARE</p><h3>ThermoPatch-nRF54L15</h3><p>The custom R2 board logs infrared temperature every minute and transfers its history when the phone reconnects. The R35 exploded view shows how the board, sensor and seals fit together.</p></div>
+          <p class="project-proof"><strong>Evidence</strong>Board and phone records can be compared by sequence number. CAD views show the assembly, while simulations compare lid deflection under matched loading.</p>
+          <ul class="tag-list"><li>nRF54L15</li><li>Zephyr</li><li>BLE</li><li>SolidWorks</li></ul>
+          <a class="focus-link" href="./projects/thermopatch-nrf54l15/#engineering">What happens to the seal if the lid lifts by 0.03 mm? <span aria-hidden="true">→</span></a>
+          <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>A break in Bluetooth connectivity should not interrupt a surface temperature record. With limited storage, the patch must tell a returning phone which samples remain available and which timestamps can no longer be reconstructed reliably.</dd></div><div><dt>Approach</dt><dd>An nRF54L15 temperature logger with offline storage, BLE firmware and an R35 wearable enclosure design.</dd></div><div><dt>Scope</dt><dd>This prototype records surface temperature trends. The first R2 board checks do not establish temperature accuracy, battery life during wear, water resistance or latch durability in the R35 assembly.</dd></div></dl></details>
+        <a class="project-link project-link--case" href="./projects/thermopatch-nrf54l15/">Explore the complete project →</a>
 
         </article>
         <article class="project-card reveal" data-category="bio embedded wearables" data-delay="2">
@@ -179,11 +178,11 @@
         <article class="project-card reveal" id="taipei-bus" data-category="web algorithms">
           <div class="project-card__top"><span class="project-number">06</span><lumen-badge class="project-state" variant="outline">PUBLIC / BETA</lumen-badge></div>
           <div><p class="project-domain">LIVE TRANSPORT DATA</p><h3>Taipei Bus Live</h3><p>Bus markers follow bends in Taipei’s routes between reports. Select a bus to see the age of its last fix, or a stop to see the official arrival estimate for that route.</p></div>
-          <p class="project-proof"><strong>Evidence</strong>Route tests cover reversals, outlying fixes and branch stops. Map markers are estimates; stop countdowns come from official arrival data.</p>
+          <p class="project-proof"><strong>Evidence</strong>Live-site captures show citywide vehicle clusters and a Neihu Main Line stop. The vehicle report and the official stop estimate carry separate timestamps.</p>
           <ul class="tag-list"><li>JavaScript</li><li>Node.js</li><li>MapLibre GL JS</li></ul>
           <a class="focus-link" href="./projects/taipei-bus/#engineering">Which segment owns a shared coordinate? <span aria-hidden="true">→</span></a>
           <details class="project-details"><summary>Purpose, approach, and scope</summary><dl><div><dt>Purpose</dt><dd>A rider needs to know which way a bus is going, whether its branch serves the stop and how fresh the information is. Those questions call for a vehicle report, a branch stop list and a timestamp. The closest marker alone cannot answer them.</dd></div><div><dt>Approach</dt><dd>A shared data cache, route-progress model, MapLibre vehicle map and stop-level arrival information.</dd></div><div><dt>Scope</dt><dd>This map is in development. Without a reliable route match, the display may fall back to speed and bearing. The software cases do not establish on-road positioning error or arrival accuracy.</dd></div></dl></details>
-          <a class="project-link" href="https://github.com/peianchen/taipei-bus-live/blob/main/README.md" aria-label="Taipei Bus Live: Project documentation">Project documentation ↗</a>
+          <a class="project-link" href="https://taipei-bus-live.onrender.com/" aria-label="Taipei Bus Live: Open live map">Open live map ↗</a>
         <a class="project-link project-link--case" href="./projects/taipei-bus/">Explore the complete project →</a>
 
         </article>
@@ -421,7 +420,7 @@
             <a href="./projects/biosignal-dashboard/">Wearable signal dashboard →</a>
             <a href="./projects/thermopatch/">ThermoPatch temperature patches →</a>
             <a href="./projects/pressible/">PressiBLE sweat-pressure platform →</a>
-            <a href="./projects/nrf54l15-mlx90614/">nRF54L15 sensing firmware →</a>
+            <a href="./projects/thermopatch-nrf54l15/">ThermoPatch-nRF54L15 hardware →</a>
             <a href="./projects/galaxy-watch/">Galaxy Watch sensing →</a>
           </nav>
         </article>
